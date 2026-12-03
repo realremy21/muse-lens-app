@@ -84,6 +84,10 @@ async function refreshData() {
 /* ---------- Rendering ---------- */
 
 function renderDashboard() {
+  const versionEl = document.getElementById("versionTag");
+  if (versionEl) {
+    versionEl.textContent = "v4";
+  }
   const data = currentData || loadData();
   document.getElementById("nextTitle").textContent = data.nextJob.title;
   document.getElementById("nextDetail").textContent = data.nextJob.detail;

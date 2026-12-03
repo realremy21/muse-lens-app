@@ -9,13 +9,13 @@
   <meta name="mrbd-web-app-capable" content="yes">
   <title>Muse Today</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <main class="screen" aria-label="Muse Today dashboard">
 
     <header class="header">
-      <div class="brand">MUSE TODAY</div>
+      <div class="brand">MUSE TODAY <span id="versionTag"></span></div>
       <div class="date" id="dateLine">—</div>
     </header>
 
@@ -52,6 +52,6 @@
     <button class="refresh-btn" id="refreshBtn" type="button">Refresh</button>
 
   </main>
-  <script src="app.js"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
