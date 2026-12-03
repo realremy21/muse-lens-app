@@ -4,54 +4,66 @@
   <meta charset="UTF-8">
   <!-- Meta Ray-Ban Display (MRBD) Web App — required head tags per Meta's Web Apps docs -->
   <meta name="viewport" content="width=600, height=600, initial-scale=1.0">
-  <meta name="description" content="Muse Today — Jeremy's lens dashboard: next job, the open decision, weather, and the time.">
+  <meta name="description" content="Muse Today — Jeremy's lens chat with Muse: messages, decisions, next up, and weather.">
   <!-- Identifies this page as a Meta Display Glasses (MRBD) compatible web app. Keep content="yes" verbatim. -->
   <meta name="mrbd-web-app-capable" content="yes">
-  <title>Muse Today</title>
+  <title>Muse</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
-  <main class="screen" aria-label="Muse Today dashboard">
+  <main class="screen" aria-label="Muse chat">
 
-    <header class="header">
-      <div class="brand">MUSE TODAY <span id="versionTag"></span></div>
-      <div class="date" id="dateLine">—</div>
+    <!-- Chat header — like the Muse app: avatar, name, live status, time -->
+    <header class="chat-header">
+      <div class="avatar" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="34" height="34">
+          <circle cx="20" cy="20" r="17" fill="#F4F1EA"/>
+          <circle cx="14.5" cy="18" r="2.1" fill="#20242a"/>
+          <circle cx="25.5" cy="18" r="2.1" fill="#20242a"/>
+          <path d="M14.5 24.5 Q20 29 25.5 24.5" stroke="#20242a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="header-text">
+        <div class="header-name">Muse <span id="versionTag"></span></div>
+        <div class="header-status"><span class="status-dot"></span>Here with you</div>
+      </div>
+      <div class="header-clock">
+        <span id="clock">--:--</span> <span id="clockAmpm"></span>
+      </div>
     </header>
 
-    <section class="clock-block" aria-label="Current time">
-      <div class="clock" id="clock">--:--</div>
-      <div class="clock-ampm" id="clockAmpm"></div>
+    <div class="date-line" id="dateLine">—</div>
+
+    <!-- Next up strip -->
+    <section class="next-strip" aria-label="Next job or appointment">
+      <span class="strip-label">NEXT UP</span>
+      <span class="strip-title" id="nextTitle">—</span>
+      <span class="strip-detail" id="nextDetail">—</span>
     </section>
 
-    <section class="card" aria-label="Next job or appointment">
-      <div class="card-label">NEXT UP</div>
-      <div class="card-title" id="nextTitle">—</div>
-      <div class="card-detail" id="nextDetail">—</div>
-    </section>
-
-    <section class="card" aria-label="Current open decision">
+    <!-- Decision card — styled like the decision cards in the Muse chat -->
+    <section class="decision-card" id="decisionCard" aria-label="Decision waiting">
       <div class="card-label">DECISION WAITING</div>
-      <div class="card-text" id="decisionText">—</div>
+      <div class="decision-text" id="decisionText"></div>
       <div class="decision-question" id="decisionQuestion"></div>
       <div class="decision-note" id="decisionNote"></div>
       <div class="decision-options" id="decisionOptions"></div>
       <div class="decision-status" id="decisionStatus" role="status"></div>
     </section>
 
-    <section class="card" aria-label="Weather">
-      <div class="card-label">WEATHER</div>
-      <div class="card-text" id="weatherText">—</div>
-    </section>
-
-    <section class="card" aria-label="Messages">
-      <div class="card-label">MESSAGES</div>
+    <!-- Conversation thread — the main surface, like the Muse chat -->
+    <section class="thread-wrap" aria-label="Messages with Muse">
       <div class="thread-list" id="threadList"></div>
     </section>
 
-    <button class="refresh-btn" id="refreshBtn" type="button">Refresh</button>
+    <!-- Footer: weather + refresh -->
+    <footer class="footer-bar">
+      <div class="weather-line"><span class="strip-label">WEATHER</span> <span id="weatherText">—</span></div>
+      <button class="refresh-btn" id="refreshBtn" type="button">Refresh</button>
+    </footer>
 
   </main>
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
