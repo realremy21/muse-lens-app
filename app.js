@@ -17,7 +17,8 @@ const MUSE_DATA = {
     detail: "Your next appointment will appear here once live data is wired in"
   },
   decision: "Open decision — see Muse app",
-  weather: "Weather summary will appear here once live data is wired in"
+  weather: "Weather summary will appear here once live data is wired in",
+  thread: []
 };
 
 /* The data currently on screen. Starts as the fallback chain;
@@ -75,6 +76,44 @@ function renderDashboard() {
   document.getElementById("nextDetail").textContent = data.nextJob.detail;
   document.getElementById("decisionText").textContent = data.decision;
   document.getElementById("weatherText").textContent = data.weather;
+  renderThread(data.thread);
+}
+
+/* Message thread — chat-style bubbles. Muse left, Jeremy right,
+   each with a small time label. Missing/empty thread renders an
+   empty list so older data.json copies never break the dashboard. */
+function renderThread(thread) {
+  const list = document.getElementById("threadList");
+  if (!list) {
+    return;
+  }
+  list.textContent = "";
+  if (!Array.isArray(thread)) {
+    return;
+  }
+  thread.forEach(function (msg) {
+    if (!msg || typeof msg.text !== "string") {
+      return;
+    }
+    const row = document.createElement("div");
+    row.className = "msg-row " + (msg.from === "jeremy" ? "msg-jeremy" : "msg-muse");
+
+    const bubble = document.createElement("div");
+    bubble.className = "msg-bubble";
+    bubble.textContent = msg.text;
+    row.appendChild(bubble);
+
+    if (msg.time) {
+      const time = document.createElement("div");
+      time.className = "msg-time";
+      time.textContent = msg.time;
+      row.appendChild(time);
+    }
+
+    list.appendChild(row);
+  });
+  /* Keep the newest message in view. */
+  list.scrollTop = list.scrollHeight;
 }
 
 /* Clock — always 12-hour with AM/PM. Updates once per second while visible. */
