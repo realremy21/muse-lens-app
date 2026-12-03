@@ -1,0 +1,136 @@
+/* Muse Today — Meta Ray-Ban Display Web App styles.
+   Display rules per Meta's Web Apps design constraints:
+   - 600x600 canvas, 8dp safe margin (584x584 usable)
+   - Additive display: pure black (#000000) is transparent — page background stays black,
+     visible surfaces use dark gray #1C1E21
+   - Text: #FFFFFF primary, #E4E6EB secondary, #B0B3B8 muted (4.5:1 contrast minimum)
+   - Focus-based D-pad navigation only — no cursor, no touch
+*/
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 600px;
+  height: 600px;
+  overflow: hidden;
+  background: #000000; /* transparent on the additive display — the real world shows through */
+  color: #ffffff;
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.screen {
+  width: 600px;
+  height: 600px;
+  padding: 8px; /* safe zone margin */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Header */
+.header {
+  padding: 16px 12px 0 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.brand {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #b0b3b8;
+}
+
+.date {
+  font-size: 16px;
+  color: #e4e6eb;
+}
+
+/* Clock */
+.clock-block {
+  text-align: center;
+  padding: 2px 0 4px 0;
+}
+
+.clock {
+  font-size: 84px;
+  font-weight: 700;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.clock-ampm {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #e4e6eb;
+  min-height: 26px;
+}
+
+/* Cards */
+.card {
+  background: #1c1e21;
+  border-radius: 16px;
+  padding: 14px 18px;
+}
+
+.card-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #b0b3b8;
+  margin-bottom: 6px;
+}
+
+.card-title {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.card-detail {
+  font-size: 16px;
+  color: #e4e6eb;
+  margin-top: 4px;
+}
+
+.card-text {
+  font-size: 20px;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+/* Refresh button — the one focusable control.
+   D-pad arrows move focus; pinch / Enter activates. */
+.refresh-btn {
+  margin-top: auto;
+  height: 88px; /* documented button height for the display */
+  border: none;
+  border-radius: 16px;
+  background: #1c1e21;
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  opacity: 0.8;
+  cursor: pointer;
+}
+
+.refresh-btn:focus {
+  outline: 4px solid #ffffff;
+  outline-offset: -4px;
+  opacity: 1;
+  transform: scale(0.98);
+}
+
+.refresh-btn:active {
+  opacity: 1;
+  background: #2a2d31;
+}
