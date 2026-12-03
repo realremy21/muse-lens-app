@@ -1,4 +1,7 @@
-/* Muse Today — Meta Ray-Ban Display Web App styles.
+/* Muse — Meta Ray-Ban Display Web App styles (v5, chat-first).
+   Design: mirror the Muse chat — a conversation thread as the main
+   surface, Muse's cream avatar in the header, warm cream bubbles for
+   Jeremy, decision cards styled like the in-chat option cards.
    Display rules per Meta's Web Apps design constraints:
    - 600x600 canvas, 8dp safe margin (584x584 usable)
    - Additive display: pure black (#000000) is transparent — page background stays black,
@@ -29,97 +32,151 @@ body {
   padding: 8px; /* safe zone margin */
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
-/* Header */
-.header {
-  padding: 16px 12px 0 12px;
+/* ---------- Chat header ---------- */
+.chat-header {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 10px 2px 10px;
 }
 
-.brand {
-  font-size: 14px;
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #26282c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.header-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.header-name {
+  font-size: 24px;
   font-weight: 700;
-  letter-spacing: 3px;
-  color: #b0b3b8;
+  line-height: 1.1;
+  color: #ffffff;
 }
 
 #versionTag {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
-  letter-spacing: 1px;
-  color: #e4e6eb;
-  opacity: 0.6;
+  color: #b0b3b8;
 }
 
-.date {
-  font-size: 16px;
-  color: #e4e6eb;
+.header-status {
+  font-size: 14px;
+  color: #b0b3b8;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
 }
 
-/* Clock */
-.clock-block {
-  text-align: center;
-  padding: 2px 0 4px 0;
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #7ee2a0;
+  flex: none;
 }
 
-.clock {
-  font-size: 84px;
-  font-weight: 700;
-  line-height: 1;
-  color: #ffffff;
-}
-
-.clock-ampm {
+.header-clock {
   font-size: 22px;
   font-weight: 700;
-  letter-spacing: 4px;
-  color: #e4e6eb;
-  min-height: 26px;
+  color: #ffffff;
+  white-space: nowrap;
 }
 
-/* Cards */
-.card {
+.header-clock #clockAmpm {
+  font-size: 14px;
+  font-weight: 600;
+  color: #b0b3b8;
+}
+
+.date-line {
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: #b0b3b8;
+  padding-bottom: 2px;
+}
+
+/* ---------- Next up strip ---------- */
+.next-strip {
   background: #1c1e21;
-  border-radius: 16px;
-  padding: 14px 18px;
+  border-radius: 14px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
 }
 
-.card-label {
-  font-size: 12px;
+.strip-label {
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 2px;
   color: #b0b3b8;
-  margin-bottom: 6px;
+  flex: none;
 }
 
-.card-title {
-  font-size: 28px;
-  font-weight: 700;
-  line-height: 1.15;
-  color: #ffffff;
-}
-
-.card-detail {
-  font-size: 16px;
-  color: #e4e6eb;
-  margin-top: 4px;
-}
-
-.card-text {
+.strip-title {
   font-size: 20px;
-  line-height: 1.25;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.strip-detail {
+  font-size: 15px;
+  color: #e4e6eb;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Decision card ---------- */
+.decision-card {
+  background: #1c1e21;
+  border: 2px solid #3a3f45;
+  border-radius: 16px;
+  padding: 12px 16px;
+}
+
+.decision-card:empty {
+  display: none;
+}
+
+.card-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #d9a441;
+  margin-bottom: 5px;
+}
+
+.decision-text {
+  font-size: 18px;
+  line-height: 1.3;
   color: #ffffff;
 }
 
-/* Decision card — question, note, stacked option buttons, status.
-   Buttons are real <button> elements: D-pad focus + pinch clicks,
-   same as Refresh. */
+.decision-text:empty {
+  display: none;
+}
+
 .decision-question {
-  font-size: 22px;
+  font-size: 21px;
   font-weight: 700;
   line-height: 1.25;
   color: #ffffff;
@@ -130,10 +187,10 @@ body {
 }
 
 .decision-note {
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.3;
   color: #e4e6eb;
-  margin-top: 4px;
+  margin-top: 3px;
 }
 
 .decision-note:empty {
@@ -143,8 +200,8 @@ body {
 .decision-options {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-top: 10px;
+  gap: 7px;
+  margin-top: 9px;
 }
 
 .decision-options:empty {
@@ -154,13 +211,13 @@ body {
 
 .decision-btn {
   width: 100%;
-  min-height: 56px;
-  padding: 10px 14px;
-  border: none;
-  border-radius: 12px;
-  background: #2a2d31;
+  min-height: 50px;
+  padding: 9px 14px;
+  border: 2px solid #4a4e54;
+  border-radius: 14px;
+  background: #26282c;
   color: #ffffff;
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 600;
   line-height: 1.25;
   text-align: left;
@@ -168,14 +225,14 @@ body {
 }
 
 .decision-btn:focus {
-  outline: 4px solid #ffffff;
-  outline-offset: -4px;
-  background: #3a3f45;
+  outline: none;
+  border-color: #f4f1ea;
+  background: #33373d;
   transform: scale(0.98);
 }
 
 .decision-btn:active {
-  background: #3a3f45;
+  background: #33373d;
 }
 
 .decision-btn:disabled {
@@ -184,11 +241,11 @@ body {
 }
 
 .decision-status {
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 600;
   line-height: 1.3;
-  color: #e4e6eb;
-  margin-top: 8px;
+  color: #7ee2a0;
+  margin-top: 7px;
 }
 
 .decision-status:empty {
@@ -196,20 +253,29 @@ body {
   margin-top: 0;
 }
 
-/* Messages thread — chat bubbles inside the MESSAGES card.
-   The list scrolls vertically when the thread outgrows its space. */
+/* ---------- Conversation thread ---------- */
+.thread-wrap {
+  flex: 1;
+  min-height: 0;
+  background: #141518;
+  border-radius: 16px;
+  padding: 12px 12px 6px 12px;
+  display: flex;
+}
+
 .thread-list {
-  max-height: 150px;
+  flex: 1;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
+  padding-right: 2px;
 }
 
 .msg-row {
   display: flex;
   flex-direction: column;
-  max-width: 85%;
+  max-width: 86%;
 }
 
 .msg-muse {
@@ -222,55 +288,81 @@ body {
   align-items: flex-end;
 }
 
+.msg-sender {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #b0b3b8;
+  margin: 0 4px 3px 4px;
+}
+
 .msg-bubble {
-  border-radius: 16px;
+  border-radius: 18px;
   padding: 10px 14px;
   font-size: 18px;
-  line-height: 1.3;
-  color: #ffffff;
+  line-height: 1.32;
+  overflow-wrap: break-word;
 }
 
 .msg-muse .msg-bubble {
-  background: #2a2d31;
+  background: #26282c;
+  color: #ffffff;
   border-bottom-left-radius: 6px;
 }
 
 .msg-jeremy .msg-bubble {
-  background: #3a3f45;
+  background: #f4f1ea;
+  color: #20242a;
   border-bottom-right-radius: 6px;
 }
 
 .msg-time {
-  font-size: 12px;
+  font-size: 11px;
   color: #b0b3b8;
   margin-top: 3px;
   padding: 0 4px;
 }
 
-/* Refresh button — the one focusable control.
-   D-pad arrows move focus; pinch / Enter activates. */
+/* ---------- Footer ---------- */
+.footer-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.weather-line {
+  flex: 1;
+  min-width: 0;
+  background: #1c1e21;
+  border-radius: 14px;
+  padding: 12px 16px;
+  font-size: 15px;
+  color: #e4e6eb;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .refresh-btn {
-  margin-top: auto;
-  height: 88px; /* documented button height for the display */
-  border: none;
-  border-radius: 16px;
+  flex: none;
+  height: 52px;
+  padding: 0 22px;
+  border: 2px solid #3a3f45;
+  border-radius: 14px;
   background: #1c1e21;
   color: #ffffff;
-  font-size: 22px;
+  font-size: 17px;
   font-weight: 700;
-  letter-spacing: 1px;
-  opacity: 0.8;
   cursor: pointer;
 }
 
 .refresh-btn:focus {
-  outline: 4px solid #ffffff;
-  outline-offset: -4px;
-  opacity: 1;
-  transform: scale(0.98);
+  outline: none;
+  border-color: #f4f1ea;
+  background: #2a2d31;
+  transform: scale(0.97);
 }
 
 .refresh-btn:active {
-  opacity: 1;
   background: #2a2d31;
 }
