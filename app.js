@@ -3,10 +3,13 @@
 /* ============================================================
    Muse Today — data
    ------------------------------------------------------------
-   Everything the dashboard shows comes from this ONE object.
-   To go live later, replace these placeholder values (or drop a
-   JSON object with the same shape into localStorage under the
-   key "museTodayData" — the app reads that first).
+   On load (and on Refresh) the app fetches `data.json` from the
+   same directory it is served from, with a cache-busting query
+   param, and renders from that. Muse updates the glasses by
+   editing data.json in the repo — no code redeploy needed.
+   If the fetch fails (offline, 404, bad JSON), the app falls
+   back to the built-in placeholder MUSE_DATA below (via the
+   localStorage stash, if one exists).
    ============================================================ */
 const MUSE_DATA = {
   nextJob: {
@@ -17,7 +20,12 @@ const MUSE_DATA = {
   weather: "Weather summary will appear here once live data is wired in"
 };
 
-/* Load live data if a newer copy has been stashed in local storage. */
+/* The data currently on screen. Starts as the fallback chain;
+   refreshData() replaces it with the fetched data.json copy. */
+let currentData = null;
+
+/* Fallback chain: a localStorage stash if present, else the
+   built-in placeholder object. */
 function loadData() {
   try {
     const raw = localStorage.getItem("museTodayData");
@@ -33,10 +41,36 @@ function loadData() {
   return MUSE_DATA;
 }
 
+/* Fetch the live data.json sitting next to this page. Returns a
+   validated data object, or null if anything goes wrong. */
+async function fetchLiveData() {
+  try {
+    const response = await fetch("data.json?ts=" + Date.now(), { cache: "no-store" });
+    if (!response.ok) {
+      return null;
+    }
+    const parsed = await response.json();
+    if (parsed && parsed.nextJob && parsed.decision && parsed.weather) {
+      return parsed;
+    }
+  } catch (e) {
+    /* fall through — caller uses the fallback chain */
+  }
+  return null;
+}
+
+/* Refresh the on-screen data: live data.json first, placeholder
+   fallback if the fetch fails. Runs on load and on Refresh. */
+async function refreshData() {
+  const live = await fetchLiveData();
+  currentData = live || loadData();
+  renderDashboard();
+}
+
 /* ---------- Rendering ---------- */
 
 function renderDashboard() {
-  const data = loadData();
+  const data = currentData || loadData();
   document.getElementById("nextTitle").textContent = data.nextJob.title;
   document.getElementById("nextDetail").textContent = data.nextJob.detail;
   document.getElementById("decisionText").textContent = data.decision;
@@ -84,7 +118,7 @@ document.addEventListener("visibilitychange", function () {
     stopClock();
   } else {
     startClock();
-    renderDashboard();
+    refreshData();
   }
 });
 window.addEventListener("pagehide", stopClock);
@@ -94,7 +128,7 @@ window.addEventListener("pagehide", stopClock);
    a pinch arrives as Enter / click on the focused element.
    The Back gesture (thumb + middle finger, or Escape) maps to history.back(). */
 document.getElementById("refreshBtn").addEventListener("click", function () {
-  renderDashboard();
+  refreshData();
   renderClock();
 });
 
@@ -106,6 +140,7 @@ document.addEventListener("keydown", function (event) {
 
 /* ---------- Go ---------- */
 renderDashboard();
+refreshData();
 startClock();
 /* Start with the Refresh button focused so a pinch works immediately. */
 document.getElementById("refreshBtn").focus();
