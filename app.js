@@ -25,6 +25,19 @@ const MUSE_DATA = {
    refreshData() replaces it with the fetched data.json copy. */
 let currentData = null;
 
+/* ---------- Decision answers ----------
+   A decision card's answer travels back to Muse by email:
+   the app POSTs to FormSubmit's AJAX endpoint (alias form —
+   the random string stands in for Muse's own Muse Mail
+   address, jeremy-runnels-muse@muse.ai, so the address itself
+   never appears in this public page). FormSubmit emails each
+   submission to that inbox; Muse reads it in the inbox sweep
+   and acts on the answer. The answered decision's id is kept in
+   localStorage so the app shows the answered state on reopen
+   instead of asking again. */
+const FORM_ENDPOINT = "https://formsubmit.co/ajax/b83bdf5c6b54387c997c127c44648683";
+const ANSWERED_KEY = "museTodayAnsweredDecision";
+
 /* Fallback chain: a localStorage stash if present, else the
    built-in placeholder object. */
 function loadData() {
@@ -74,9 +87,138 @@ function renderDashboard() {
   const data = currentData || loadData();
   document.getElementById("nextTitle").textContent = data.nextJob.title;
   document.getElementById("nextDetail").textContent = data.nextJob.detail;
-  document.getElementById("decisionText").textContent = data.decision;
   document.getElementById("weatherText").textContent = data.weather;
+  renderDecision(data);
   renderThread(data.thread);
+}
+
+/* Decision card — interactive when data.decisionCard is present
+   (question + up to 3 option buttons); otherwise the plain
+   decision line renders exactly as before. Absence of the field
+   must never break the dashboard. */
+function renderDecision(data) {
+  const textEl = document.getElementById("decisionText");
+  const questionEl = document.getElementById("decisionQuestion");
+  const noteEl = document.getElementById("decisionNote");
+  const optionsEl = document.getElementById("decisionOptions");
+  const statusEl = document.getElementById("decisionStatus");
+  if (!textEl || !questionEl || !optionsEl || !statusEl) {
+    return;
+  }
+
+  const card = data.decisionCard;
+  const valid = card && typeof card.id === "string" && typeof card.question === "string" &&
+    Array.isArray(card.options) && card.options.length > 0;
+  if (!valid) {
+    textEl.textContent = data.decision;
+    questionEl.textContent = "";
+    if (noteEl) noteEl.textContent = "";
+    optionsEl.textContent = "";
+    statusEl.textContent = "";
+    return;
+  }
+
+  textEl.textContent = "";
+  questionEl.textContent = card.question;
+  if (noteEl) {
+    noteEl.textContent = typeof card.note === "string" ? card.note : "";
+  }
+  optionsEl.textContent = "";
+  statusEl.textContent = "";
+
+  /* Already answered this decision (from a previous open)? Show
+     the answered state instead of asking again. */
+  let answered = null;
+  try {
+    const raw = localStorage.getItem(ANSWERED_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.id === card.id) {
+        answered = parsed;
+      }
+    }
+  } catch (e) {
+    /* no stored answer — fall through to the buttons */
+  }
+  if (answered) {
+    statusEl.textContent = "Answer sent to Muse: " + answered.option;
+    return;
+  }
+
+  card.options.slice(0, 3).forEach(function (option) {
+    if (typeof option !== "string") {
+      return;
+    }
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "decision-btn";
+    btn.textContent = option;
+    btn.addEventListener("click", function () {
+      submitAnswer(card, option);
+    });
+    optionsEl.appendChild(btn);
+  });
+}
+
+/* POST one answer to the form endpoint. Buttons disable while
+   sending; success stores the answered id and shows the
+   confirmation; failure re-enables so he can try again. */
+async function submitAnswer(card, option) {
+  const optionsEl = document.getElementById("decisionOptions");
+  const statusEl = document.getElementById("decisionStatus");
+  const buttons = optionsEl ? optionsEl.querySelectorAll("button") : [];
+  buttons.forEach(function (b) { b.disabled = true; });
+  if (statusEl) {
+    statusEl.textContent = "Sending…";
+  }
+
+  let sent = false;
+  try {
+    const response = await fetch(FORM_ENDPOINT, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify({
+        _subject: "Muse Today decision answer — " + card.id,
+        _template: "table",
+        decision_id: card.id,
+        question: card.question,
+        answer: option,
+        answered_at: new Date().toISOString()
+      })
+    });
+    if (response.ok) {
+      const result = await response.json().catch(function () { return null; });
+      sent = !!(result && (result.success === true || result.success === "true"));
+    }
+  } catch (e) {
+    sent = false;
+  }
+
+  if (sent) {
+    try {
+      localStorage.setItem(ANSWERED_KEY, JSON.stringify({
+        id: card.id,
+        option: option,
+        at: new Date().toISOString()
+      }));
+    } catch (e) {
+      /* storage unavailable — the confirmation below still shows */
+    }
+    if (optionsEl) {
+      optionsEl.textContent = "";
+    }
+    if (statusEl) {
+      statusEl.textContent = "Answer sent to Muse ✓";
+    }
+  } else {
+    buttons.forEach(function (b) { b.disabled = false; });
+    if (statusEl) {
+      statusEl.textContent = "Couldn't send — try again";
+    }
+  }
 }
 
 /* Message thread — chat-style bubbles. Muse left, Jeremy right,

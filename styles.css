@@ -107,6 +107,87 @@ body {
   color: #ffffff;
 }
 
+/* Decision card — question, note, stacked option buttons, status.
+   Buttons are real <button> elements: D-pad focus + pinch clicks,
+   same as Refresh. */
+.decision-question {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.decision-question:empty {
+  display: none;
+}
+
+.decision-note {
+  font-size: 16px;
+  line-height: 1.3;
+  color: #e4e6eb;
+  margin-top: 4px;
+}
+
+.decision-note:empty {
+  display: none;
+}
+
+.decision-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.decision-options:empty {
+  display: none;
+  margin-top: 0;
+}
+
+.decision-btn {
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 12px;
+  background: #2a2d31;
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+}
+
+.decision-btn:focus {
+  outline: 4px solid #ffffff;
+  outline-offset: -4px;
+  background: #3a3f45;
+  transform: scale(0.98);
+}
+
+.decision-btn:active {
+  background: #3a3f45;
+}
+
+.decision-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.decision-status {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #e4e6eb;
+  margin-top: 8px;
+}
+
+.decision-status:empty {
+  display: none;
+  margin-top: 0;
+}
+
 /* Messages thread — chat bubbles inside the MESSAGES card.
    The list scrolls vertically when the thread outgrows its space. */
 .thread-list {
