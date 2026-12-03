@@ -86,7 +86,7 @@ async function refreshData() {
 function renderDashboard() {
   const versionEl = document.getElementById("versionTag");
   if (versionEl) {
-    versionEl.textContent = "v4";
+    versionEl.textContent = "v5";
   }
   const data = currentData || loadData();
   document.getElementById("nextTitle").textContent = data.nextJob.title;
@@ -113,13 +113,20 @@ function renderDecision(data) {
   const card = data.decisionCard;
   const valid = card && typeof card.id === "string" && typeof card.question === "string" &&
     Array.isArray(card.options) && card.options.length > 0;
+  const section = document.getElementById("decisionCard");
   if (!valid) {
     textEl.textContent = data.decision;
     questionEl.textContent = "";
     if (noteEl) noteEl.textContent = "";
     optionsEl.textContent = "";
     statusEl.textContent = "";
+    if (section) {
+      section.style.display = data.decision ? "" : "none";
+    }
     return;
+  }
+  if (section) {
+    section.style.display = "";
   }
 
   textEl.textContent = "";
@@ -244,6 +251,13 @@ function renderThread(thread) {
     const row = document.createElement("div");
     row.className = "msg-row " + (msg.from === "jeremy" ? "msg-jeremy" : "msg-muse");
 
+    if (msg.from !== "jeremy") {
+      const sender = document.createElement("div");
+      sender.className = "msg-sender";
+      sender.textContent = "Muse";
+      row.appendChild(sender);
+    }
+
     const bubble = document.createElement("div");
     bubble.className = "msg-bubble";
     bubble.textContent = msg.text;
@@ -325,7 +339,14 @@ document.addEventListener("keydown", function (event) {
 
 /* ---------- Go ---------- */
 renderDashboard();
-refreshData();
+refreshData().then(function () {
+  /* Start focus on the first decision button when one is showing,
+     so a pinch answers immediately; otherwise on Refresh. */
+  const firstBtn = document.querySelector(".decision-btn");
+  if (firstBtn) {
+    firstBtn.focus();
+  } else {
+    document.getElementById("refreshBtn").focus();
+  }
+});
 startClock();
-/* Start with the Refresh button focused so a pinch works immediately. */
-document.getElementById("refreshBtn").focus();
