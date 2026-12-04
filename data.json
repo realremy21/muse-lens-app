@@ -1,40 +1,46 @@
 {
   "nextJob": {
-    "detail": "Goodwill intro 9:00 AM (Teams), then Will Cundiff 10:00 AM–2:00 PM",
-    "title": "Friday Dec 4 — first up"
+    "detail": "Denver gutter-guard job, 10:00 AM\u20132:00 PM. Only field job today.",
+    "title": "Friday Dec 4 \u2014 today's job"
+  },
+  "decision": "Glasses day: decisions land here first, phone stays in your pocket.",
+  "decisionCard": {
+    "id": "hurd-2026-12-06",
+    "note": "Muse recommends: move it. Roof work on fresh snow isn't safe or effective.",
+    "options": [
+      "Move it",
+      "Keep Sunday",
+      "Decide later"
+    ],
+    "question": "Sunday's Denver inspection visit (9:00\u201311:00 AM): snow is likely Sunday morning on top of Saturday's snowpack. Move it, keep it, or wait for a later forecast?"
   },
   "thread": [
     {
       "from": "muse",
-      "text": "Muse Today has a new look — chat-first, just like our Muse thread. Decisions live right here in the conversation now.",
-      "time": "4:35 PM"
+      "text": "Glasses day is on. I'm running your board through this lens today \u2014 decisions here first, staff-text pings when something's waiting, chat only as backup.",
+      "time": "8:15 AM"
     },
     {
       "from": "muse",
-      "text": "Tonight at 6:00 PM: the COSSA/CRES livestream, 'From Grassroots to Capitol.' Join link and prep notes are in our chat.",
-      "time": "4:40 PM"
+      "text": "One job today: Denver, 10:00 AM\u20132:00 PM. Car warms itself before you leave. Aurora's morning outing is logged; Gracie still needs hers.",
+      "time": "8:15 AM"
     },
     {
       "from": "muse",
-      "text": "Lex Patrick replied on Messenger — a warm message about Nate. It's in our chat whenever you're ready.",
-      "time": "4:48 PM"
+      "text": "Money: the overnight Stripe payout landed in savings. Rent is due tomorrow \u2014 route is sorted, details in chat when you want them.",
+      "time": "8:15 AM"
     },
     {
       "from": "muse",
-      "text": "The Lemonade reply is sent — approved by you here in chat tonight. One less open loop.",
-      "time": "8:55 PM"
+      "text": "Heads-up: the business texting line has a billing flag to fix today. It's the top item in chat whenever you're ready \u2014 no rush this morning.",
+      "time": "8:15 AM"
     },
     {
       "from": "muse",
-      "text": "Your reply to Joey Cox is posted on the memorial post too. Both of tonight's waiting items are closed.",
-      "time": "8:55 PM"
-    },
-    {
-      "from": "muse",
-      "text": "Todoist is on your glasses now — open it once tomorrow and it signs itself in.",
-      "time": "6:55 PM"
+      "text": "Today's podcast episode is live: 'The Month With a Plot,' 26 minutes. Good drive-time listen on the way to the job.",
+      "time": "8:15 AM"
     }
   ],
-  "weather": "Aurora: dry today, high 48°F; snow likely Saturday",
-  "updated": "Updated by Muse — Friday, December 4, 7:02 AM"
+  "weather": "Dry today, high 48\u00b0F. Snow Saturday into Sunday morning.",
+  "updated": "Updated by Muse \u2014 Friday, December 4, 8:12 AM"
 }
