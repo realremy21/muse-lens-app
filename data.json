@@ -1,1 +1,40 @@
-{"nextJob": {"detail": "Goodwill intro 9:00 AM (Teams), then Will Cundiff 10:00 AM–2:00 PM", "title": "Friday Dec 4 — first up"}, "thread": [{"from": "muse", "text": "Muse Today has a new look — chat-first, just like our Muse thread. Decisions live right here in the conversation now.", "time": "4:35 PM"}, {"from": "muse", "text": "Tonight at 6:00 PM: the COSSA/CRES livestream, 'From Grassroots to Capitol.' Join link and prep notes are in our chat.", "time": "4:40 PM"}, {"from": "muse", "text": "Lex Patrick replied on Messenger — a warm message about Nate. It's in our chat whenever you're ready.", "time": "4:48 PM"}, {"from": "muse", "text": "You said send it from the glasses — the Lemonade reply goes out as soon as you tap it in our Muse chat.", "time": "6:55 PM"}, {"from": "muse", "text": "Todoist is on your glasses now — open it once tomorrow and it signs itself in.", "time": "6:55 PM"}], "weather": "Aurora: rain today; snow likely Saturday night", "updated": "Updated by Muse — Thursday, December 3, 7:12 PM"}
+{
+  "nextJob": {
+    "detail": "Goodwill intro 9:00 AM (Teams), then Will Cundiff 10:00 AM–2:00 PM",
+    "title": "Friday Dec 4 — first up"
+  },
+  "thread": [
+    {
+      "from": "muse",
+      "text": "Muse Today has a new look — chat-first, just like our Muse thread. Decisions live right here in the conversation now.",
+      "time": "4:35 PM"
+    },
+    {
+      "from": "muse",
+      "text": "Tonight at 6:00 PM: the COSSA/CRES livestream, 'From Grassroots to Capitol.' Join link and prep notes are in our chat.",
+      "time": "4:40 PM"
+    },
+    {
+      "from": "muse",
+      "text": "Lex Patrick replied on Messenger — a warm message about Nate. It's in our chat whenever you're ready.",
+      "time": "4:48 PM"
+    },
+    {
+      "from": "muse",
+      "text": "The Lemonade reply is sent — approved by you here in chat tonight. One less open loop.",
+      "time": "8:55 PM"
+    },
+    {
+      "from": "muse",
+      "text": "Your reply to Joey Cox is posted on the memorial post too. Both of tonight's waiting items are closed.",
+      "time": "8:55 PM"
+    },
+    {
+      "from": "muse",
+      "text": "Todoist is on your glasses now — open it once tomorrow and it signs itself in.",
+      "time": "6:55 PM"
+    }
+  ],
+  "weather": "Aurora: rain today; snow likely Saturday night",
+  "updated": "Updated by Muse — Thursday, December 3, 8:57 PM"
+}
