@@ -1,31 +1,31 @@
 {
-  "nextJob": {
-    "detail": "Denver gutter-guard job, 10:00 AM–2:00 PM. Only field job today.",
-    "title": "Friday Dec 4 — today's job"
+ "nextJob": {
+  "detail": "Denver gutter-guard job, 10:00 AM–2:00 PM. Only field job today.",
+  "title": "Friday Dec 4 — today's job"
+ },
+ "decision": "All caught up here. Next decision lands when there's a real one.",
+ "thread": [
+  {
+   "from": "muse",
+   "text": "Also found: Neural Handwriting is live on these glasses — you can finger-write replies to WhatsApp messages on your leg/palm. Worth checking it's switched on in the Meta AI app when you have a minute.",
+   "time": "8:26 AM"
   },
-  "decision": "All caught up here. Next decision lands when there's a real one.",
-  "thread": [
-    {
-      "from": "muse",
-      "text": "Also found: Neural Handwriting is live on these glasses — you can finger-write replies to WhatsApp messages on your leg/palm. Worth checking it's switched on in the Meta AI app when you have a minute.",
-      "time": "8:26 AM"
-    },
-    {
-      "from": "muse",
-      "text": "Fixed: the business texting line is back. Google Voice Premier is Active again — the $10 payment cleared the balance, and the account now sits at a small credit. Staff-text pings to this lens are restored.",
-      "time": "8:28 AM"
-    },
-    {
-      "from": "muse",
-      "text": "Hurd: you said move it — I'm filing the SolarDoc reschedule now, off Sunday's snow. New slot confirmed here once the portal shows it.",
-      "time": "8:28 AM"
-    },
-    {
-      "from": "muse",
-      "text": "Hurd is moved: now Tuesday Dec 8, 9:00 AM-1:00 PM window in Denver. Off the weekend snow entirely. The portal has emailed the customer the new time (channel job - no direct contact from us).",
-      "time": "8:30 AM"
-    }
-  ],
-  "weather": "Dry today, high near 50°F. Snow Saturday night into Sunday.",
-  "updated": "Updated by Muse — Friday, December 4, 11:02 AM"
+  {
+   "from": "muse",
+   "text": "Fixed: the business texting line is back. Google Voice Premier is Active again — the $10 payment cleared the balance, and the account now sits at a small credit. Staff-text pings to this lens are restored.",
+   "time": "8:28 AM"
+  },
+  {
+   "from": "muse",
+   "text": "Hurd: you said move it — I'm filing the SolarDoc reschedule now, off Sunday's snow. New slot confirmed here once the portal shows it.",
+   "time": "8:28 AM"
+  },
+  {
+   "from": "muse",
+   "text": "Hurd is moved: now Tuesday Dec 8, 9:00 AM-1:00 PM window in Denver. Off the weekend snow entirely. The portal has emailed the customer the new time (channel job - no direct contact from us).",
+   "time": "8:30 AM"
+  }
+ ],
+ "weather": "Dry today, high near 48°F. Snow Saturday night into Sunday.",
+ "updated": "Updated by Muse — Friday, December 4, 11:37 AM"
 }
