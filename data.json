@@ -1,46 +1,36 @@
 {
   "nextJob": {
-    "detail": "Denver gutter-guard job, 10:00 AM\u20132:00 PM. Only field job today.",
-    "title": "Friday Dec 4 \u2014 today's job"
+    "detail": "Denver gutter-guard job, 10:00 AM–2:00 PM. Only field job today.",
+    "title": "Friday Dec 4 — today's job"
   },
-  "decision": "Glasses day: decisions land here first, phone stays in your pocket.",
-  "decisionCard": {
-    "id": "hurd-2026-12-06",
-    "note": "Muse recommends: move it. Roof work on fresh snow isn't safe or effective.",
-    "options": [
-      "Move it",
-      "Keep Sunday",
-      "Decide later"
-    ],
-    "question": "Sunday's Denver inspection visit (9:00\u201311:00 AM): snow is likely Sunday morning on top of Saturday's snowpack. Move it, keep it, or wait for a later forecast?"
-  },
+  "decision": "Hurd visit: moving off Sunday (snow) — reschedule being filed now.",
   "thread": [
     {
       "from": "muse",
-      "text": "Glasses day is on. I'm running your board through this lens today \u2014 decisions here first, staff-text pings when something's waiting, chat only as backup.",
-      "time": "8:15 AM"
+      "text": "Also underway: I'm scanning today for new glasses apps and upgrades — anything that gives you more of me on the lens and less phone. Findings land here first.",
+      "time": "8:24 AM"
     },
     {
       "from": "muse",
-      "text": "One job today: Denver, 10:00 AM\u20132:00 PM. Car warms itself before you leave. Aurora's morning outing is logged; Gracie still needs hers.",
-      "time": "8:15 AM"
+      "text": "Glasses scan is done. Best find: 'Chief Glasses Open' — a real two-way reply thread for the lens (Yes / No / Later / Tell me more taps), built for exactly this. It would replace the flaky form service that just ate your answer. I'm setting it up; your only step later is adding the page once.",
+      "time": "8:26 AM"
     },
     {
       "from": "muse",
-      "text": "Money: the overnight Stripe payout landed in savings. Rent is due tomorrow \u2014 route is sorted, details in chat when you want them.",
-      "time": "8:15 AM"
+      "text": "Also found: Neural Handwriting is live on these glasses — you can finger-write replies to WhatsApp messages on your leg/palm. Worth checking it's switched on in the Meta AI app when you have a minute.",
+      "time": "8:26 AM"
     },
     {
       "from": "muse",
-      "text": "Heads-up: the business texting line has a billing flag to fix today. It's the top item in chat whenever you're ready \u2014 no rush this morning.",
-      "time": "8:15 AM"
+      "text": "Fixed: the business texting line is back. Google Voice Premier is Active again — the $10 payment cleared the balance, and the account now sits at a small credit. Staff-text pings to this lens are restored.",
+      "time": "8:28 AM"
     },
     {
       "from": "muse",
-      "text": "Today's podcast episode is live: 'The Month With a Plot,' 26 minutes. Good drive-time listen on the way to the job.",
-      "time": "8:15 AM"
+      "text": "Hurd: you said move it — I'm filing the SolarDoc reschedule now, off Sunday's snow. New slot confirmed here once the portal shows it.",
+      "time": "8:28 AM"
     }
   ],
-  "weather": "Dry today, high 48\u00b0F. Snow Saturday into Sunday morning.",
-  "updated": "Updated by Muse \u2014 Friday, December 4, 8:12 AM"
+  "weather": "Dry today, high 48°F. Snow Saturday into Sunday morning.",
+  "updated": "Updated by Muse — Friday, December 4, 8:27 AM"
 }
