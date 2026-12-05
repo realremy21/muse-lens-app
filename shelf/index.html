@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Muse Shelf</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { background:#0d100e; color:#f4f1ea; font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  body { max-width:600px; margin:0 auto; padding:20px 16px 28px; }
+  header { text-align:center; padding:10px 0 18px; }
+  header h1 { font-size:34px; font-weight:700; letter-spacing:.5px; }
+  header h1 .gold { color:#c9a227; }
+  header p { font-size:17px; color:#b9bdb9; margin-top:4px; }
+  h2 { font-size:19px; text-transform:uppercase; letter-spacing:2px; color:#c9a227; margin:20px 2px 10px; }
+  a.app { display:flex; align-items:center; gap:14px; text-decoration:none; color:#f4f1ea;
+          background:#171c18; border:1px solid #2a322b; border-radius:16px;
+          padding:14px 16px; margin-bottom:10px; min-height:84px; }
+  a.app:active { background:#212922; }
+  .tile { flex:0 0 56px; width:56px; height:56px; border-radius:14px; display:flex;
+          align-items:center; justify-content:center; font-size:22px; font-weight:700; color:#0d100e; }
+  .t-muse { background:#c9a227; } .t-game { background:#7fb069; }
+  .t-tool { background:#6fa8dc; } .t-more { background:#b9bdb9; }
+  .meta { flex:1; min-width:0; }
+  .name { font-size:24px; font-weight:600; line-height:1.15; }
+  .desc { font-size:16px; color:#b9bdb9; margin-top:2px; line-height:1.25; }
+  .arrow { font-size:26px; color:#5c665c; }
+  footer { text-align:center; color:#5c665c; font-size:14px; margin-top:22px; line-height:1.5; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Muse <span class="gold">Shelf</span></h1>
+  <p>Your apps, curated by Muse</p>
+</header>
+
+<h2>Muse</h2>
+<a class="app" href="https://realremy21.github.io/chief-glasses/">
+  <div class="tile t-muse">Ch</div>
+  <div class="meta"><div class="name">Chief Glasses</div><div class="desc">Decisions and messages with Muse</div></div>
+  <div class="arrow">&#8250;</div>
+</a>
+<a class="app" href="https://realremy21.github.io/muse-lens-app/">
+  <div class="tile t-muse">To</div>
+  <div class="meta"><div class="name">Muse Today</div><div class="desc">Your day at a glance — next job, weather</div></div>
+  <div class="arrow">&#8250;</div>
+</a>
+
+<h2>Games &amp; Fun</h2>
+<a class="app" href="https://timur.cool/doom">
+  <div class="tile t-game">DO</div>
+  <div class="meta"><div class="name">DOOM</div><div class="desc">The 1993 classic, playable in the lens</div></div>
+  <div class="arrow">&#8250;</div>
+</a>
+
+<h2>Tools</h2>
+<a class="app" href="https://getmightymouse.com/">
+  <div class="tile t-tool">MM</div>
+  <div class="meta"><div class="name">MightyMouse</div><div class="desc">Your Mac screen and controls in the lens</div></div>
+  <div class="arrow">&#8250;</div>
+</a>
+<a class="app" href="https://agent.public.computer/">
+  <div class="tile t-tool">AL</div>
+  <div class="meta"><div class="name">Ambient Link</div><div class="desc">Live agent sessions and HUD events</div></div>
+  <div class="arrow">&#8250;</div>
+</a>
+
+<h2>Browse More</h2>
+<a class="app" href="https://www.metaglass.dev/">
+  <div class="tile t-more">Rg</div>
+  <div class="meta"><div class="name">App Registry</div><div class="desc">378 community apps — Muse curates from here</div></div>
+  <div class="arrow">&#8250;</div>
+</a>
+
+<footer>Muse Shelf v1 · Dec 4, 2026<br/>New picks land here as Muse finds them.</footer>
+</body>
+</html>
