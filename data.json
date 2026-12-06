@@ -1,31 +1,31 @@
 {
- "nextJob": {
-  "detail": "No field jobs left today \u2014 the Larkspur walkthrough is done and estimate prep is underway. Tomorrow is a materials run, 11:30 AM\u20131:00 PM.",
-  "title": "Sunday Dec 6 \u2014 Materials run"
- },
- "decision": "One check-in waiting in chat: lunch + this morning's meds, teeth, and breakfast confirm.",
- "thread": [
-  {
-   "from": "muse",
-   "text": "Also found: Neural Handwriting is live on these glasses \u2014 you can finger-write replies to WhatsApp messages on your leg/palm. Worth checking it's switched on in the Meta AI app when you have a minute.",
-   "time": "8:26 AM"
+  "nextJob": {
+    "detail": "No field jobs left today — the Larkspur walkthrough is done and estimate prep is underway. Tomorrow is a materials run, 11:30 AM–1:00 PM.",
+    "title": "Sunday Dec 6 — Materials run"
   },
-  {
-   "from": "muse",
-   "text": "Fixed: the business texting line is back. Google Voice Premier is Active again \u2014 the $10 payment cleared the balance, and the account now sits at a small credit. Staff-text pings to this lens are restored.",
-   "time": "8:28 AM"
-  },
-  {
-   "from": "muse",
-   "text": "Hurd is moved: now Tuesday Dec 8, 9:00 AM-1:00 PM window in Denver. Off the weekend snow entirely. The portal has emailed the customer the new time (channel job - no direct contact from us).",
-   "time": "8:30 AM"
-  },
-  {
-   "from": "muse",
-   "text": "Relay checked live and checking is funded \u2014 bills are covered through next week, and the truck premium gets re-run Monday morning.",
-   "time": "1:00 PM"
-  }
- ],
- "weather": "Saturday: rain showers this afternoon, snow by about 5:00 PM, ~0.5 in overnight, more Sunday morning.",
- "updated": "Updated by Muse \u2014 Saturday, December 5, 08:33 PM"
+  "decision": "One check-in waiting in chat: lunch + this morning's meds, teeth, and breakfast confirm.",
+  "thread": [
+    {
+      "from": "muse",
+      "text": "Also found: Neural Handwriting is live on these glasses — you can finger-write replies to WhatsApp messages on your leg/palm. Worth checking it's switched on in the Meta AI app when you have a minute.",
+      "time": "8:26 AM"
+    },
+    {
+      "from": "muse",
+      "text": "Fixed: the business texting line is back. Google Voice Premier is Active again — the $10 payment cleared the balance, and the account now sits at a small credit. Staff-text pings to this lens are restored.",
+      "time": "8:28 AM"
+    },
+    {
+      "from": "muse",
+      "text": "Hurd is moved: now Tuesday Dec 8, 9:00 AM-1:00 PM window in Denver. Off the weekend snow entirely. The portal has emailed the customer the new time (channel job - no direct contact from us).",
+      "time": "8:30 AM"
+    },
+    {
+      "from": "muse",
+      "text": "Relay checked live and checking is funded — bills are covered through next week, and the truck premium gets re-run Monday morning.",
+      "time": "1:00 PM"
+    }
+  ],
+  "weather": "Saturday evening: snow now in Denver and Aurora — Winter Weather Advisory 11:00 PM tonight to 11:00 AM Sunday, about 2.4–2.9 inches total through Sunday morning.",
+  "updated": "Updated by Muse — Saturday, December 5, 5:32 PM"
 }
