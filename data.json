@@ -3,18 +3,15 @@
     "detail": "On site now in Parker — panel remount, window runs to 1:00 PM. Tomorrow: Aurora job 9:00 AM–12:00 PM, then Kelly Berry in Denver 12:00–3:00 PM.",
     "title": "Wednesday Dec 9 — Joey Parker remount, in progress"
   },
-  "decision": "AIT Procedure Runner: skipped (Jeremy's call, Muse agrees — lens web-app slots are limited and Muse Today already serves checklists per job). Next decisions land with the job wrap around 1:00 PM.",
+  "decision": "URGENT: NEXT Insurance — the payment method on the General Liability policy failed; it must be updated by Dec 11 or coverage is pro-rata canceled. Comms audit done: 12 threads waiting on us, drafts ready for all. Decision waiting: send Kelly Berry the confirmation text for tomorrow?",
+  "decisionCard": {
+    "options": [
+      "Send the Kelly confirmation",
+      "Hold it"
+    ],
+    "question": "Send Kelly Berry the Thursday confirmation text?"
+  },
   "thread": [
-    {
-      "from": "jeremy",
-      "text": "Post the CSU piece to Google Business Profile.",
-      "time": "10:46 AM"
-    },
-    {
-      "from": "muse",
-      "text": "CSU GBP post published and render-verified — the five-piece CSU series is complete, 5 of 5.",
-      "time": "10:50 AM"
-    },
     {
       "from": "jeremy",
       "text": "I'll call DeFino today.",
@@ -32,10 +29,20 @@
     },
     {
       "from": "muse",
-      "text": "Agreed and skipped. Your checklists ride through Muse Today instead, tailored per job.",
+      "text": "Agreed and skipped. Your checklists ride through Muse Today instead.",
       "time": "10:55 AM"
+    },
+    {
+      "from": "muse",
+      "text": "Comms audit complete: 12 threads waiting on us, drafts ready. Urgent: NEXT Insurance payment method failed — update by Dec 11 or the GL policy cancels pro-rata.",
+      "time": "11:05 AM"
+    },
+    {
+      "from": "muse",
+      "text": "First decision served: Kelly Berry's last text said 'Let's go Thursday' and we never confirmed in the thread — send the confirmation for tomorrow?",
+      "time": "11:05 AM"
     }
   ],
   "weather": "Wednesday: sunny and windy — Parker gusts into the mid-30s mph midday, easing after 1:00 PM.",
-  "updated": "Updated by Muse — Wednesday, December 9, 10:57 AM"
+  "updated": "Updated by Muse — Wednesday, December 9, 11:07 AM"
 }
