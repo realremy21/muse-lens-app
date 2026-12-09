@@ -3,41 +3,36 @@
     "detail": "On site now in Parker — panel remount, window runs to 1:00 PM. Tomorrow: Aurora job 9:00 AM–12:00 PM, then Kelly Berry in Denver 12:00–3:00 PM.",
     "title": "Wednesday Dec 9 — Joey Parker remount, in progress"
   },
-  "decision": "Kelly confirmation text is being sent now. NEXT Insurance payment update (due Dec 11) rides tonight's list. Decision waiting: send Helen Peng at Blue Revive the close-out email? She answered our recycling RFQ in full on Nov 30 and never heard back — 9 days.",
+  "decision": "Chris McDonald courtesy close is sending now (with a verify-all-threads check first, after the Brockway catch). Decision waiting: send Mike Foote at COSSA the short thank-you? He replied yesterday — plaintiffs set, no seat for us, he'll keep us in mind.",
   "decisionCard": {
     "options": [
-      "Send the close-out",
-      "Skip Helen"
+      "Send the thank-you",
+      "Skip Foote"
     ],
-    "question": "Send Helen Peng (Blue Revive) the close-out email?"
+    "question": "Send Mike Foote (COSSA) the thank-you email?"
   },
   "thread": [
     {
       "from": "muse",
-      "text": "Comms audit complete: 12 threads waiting on us, drafts ready. Urgent: NEXT Insurance payment method failed — update by Dec 11 or the GL policy cancels pro-rata.",
-      "time": "11:05 AM"
-    },
-    {
-      "from": "muse",
-      "text": "First decision served: Kelly Berry's last text said 'Let's go Thursday' and we never confirmed in the thread — send the confirmation for tomorrow?",
-      "time": "11:05 AM"
+      "text": "Brockway was NOT emailed — already closed Nov 30 (Xcel confirmed rollover since 2019). The audit missed that thread; item struck.",
+      "time": "11:17 AM"
     },
     {
       "from": "jeremy",
-      "text": "Send the Kelly confirmation text.",
-      "time": "11:08 AM"
+      "text": "Send the podcast courtesy close.",
+      "time": "11:18 AM"
     },
     {
       "from": "muse",
-      "text": "Kelly confirmation is sending now, verified against her thread first.",
-      "time": "11:08 AM"
+      "text": "Chris McDonald's courtesy close is sending now, with a full-thread check first.",
+      "time": "11:18 AM"
     },
     {
       "from": "muse",
-      "text": "Next decision served: Helen Peng's close-out email — 9 days waiting.",
-      "time": "11:08 AM"
+      "text": "Next decision served: Mike Foote thank-you — 1 day waiting.",
+      "time": "11:18 AM"
     }
   ],
   "weather": "Wednesday: sunny and windy — Parker gusts into the mid-30s mph midday, easing after 1:00 PM.",
-  "updated": "Updated by Muse — Wednesday, December 9, 11:12 AM"
+  "updated": "Updated by Muse — Wednesday, December 9, 11:17 AM"
 }
