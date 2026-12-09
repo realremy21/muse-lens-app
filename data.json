@@ -3,18 +3,8 @@
     "detail": "On site now in Parker — panel remount, window runs to 1:00 PM. Tomorrow: Aurora job 9:00 AM–12:00 PM, then Kelly Berry in Denver 12:00–3:00 PM.",
     "title": "Wednesday Dec 9 — Joey Parker remount, in progress"
   },
-  "decision": "DeFino: Jeremy will call today (script ready, 60 seconds). CSU GBP post is LIVE and verified — the five-piece CSU series is complete, 5 of 5. Nothing else needs him on site right now.",
+  "decision": "AIT Procedure Runner: skipped (Jeremy's call, Muse agrees — lens web-app slots are limited and Muse Today already serves checklists per job). Next decisions land with the job wrap around 1:00 PM.",
   "thread": [
-    {
-      "from": "jeremy",
-      "text": "Yes, retire the Chime check.",
-      "time": "10:43 AM"
-    },
-    {
-      "from": "muse",
-      "text": "Chime check retired. New Roof Plus follow-up sent and verified in Sent.",
-      "time": "10:45 AM"
-    },
     {
       "from": "jeremy",
       "text": "Post the CSU piece to Google Business Profile.",
@@ -32,10 +22,20 @@
     },
     {
       "from": "muse",
-      "text": "Noted — DeFino call is yours today; the 60-second script is in your files when you're ready.",
+      "text": "Noted — and a 2:00 PM reminder is set so the DeFino call doesn't slip.",
       "time": "10:51 AM"
+    },
+    {
+      "from": "jeremy",
+      "text": "Skip the procedure runner — web app slots are limited.",
+      "time": "10:55 AM"
+    },
+    {
+      "from": "muse",
+      "text": "Agreed and skipped. Your checklists ride through Muse Today instead, tailored per job.",
+      "time": "10:55 AM"
     }
   ],
   "weather": "Wednesday: sunny and windy — Parker gusts into the mid-30s mph midday, easing after 1:00 PM.",
-  "updated": "Updated by Muse — Wednesday, December 9, 10:53 AM"
+  "updated": "Updated by Muse — Wednesday, December 9, 10:57 AM"
 }
