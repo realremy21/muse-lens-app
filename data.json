@@ -1,32 +1,17 @@
 {
   "nextJob": {
-    "detail": "On site now in Parker — panel remount, window runs to 1:00 PM. Tomorrow: Aurora job 9:00 AM–12:00 PM, then Kelly Berry in Denver 12:00–3:00 PM.",
-    "title": "Wednesday Dec 9 — Joey Parker remount, in progress"
+    "detail": "On site now in Parker \u2014 panel remount, window runs to 1:00 PM. Tomorrow: Aurora job 9:00 AM\u201312:00 PM, then Kelly Berry in Denver 12:00\u20133:00 PM.",
+    "title": "Wednesday Dec 9 \u2014 Joey Parker remount, in progress"
   },
-  "decision": "Decision waiting: retire the daily Chime float check? The UMB card (ending 3413) has been active since Dec 1 and household spending moved to UMB — the Chime guard hit its stop condition.",
+  "decision": "CSU GBP post is being published now (triple-check gate + live render verification). Decision waiting: Rick DeFino call \u2014 DPS proposals are due Dec 15 at 2:00 PM. Call him today, or push to tomorrow?",
   "decisionCard": {
     "options": [
-      "Yes, retire it",
-      "Keep it running"
+      "I'll call him today",
+      "Push it to tomorrow"
     ],
-    "question": "Retire the daily Chime float check?"
+    "question": "Call Rick DeFino (Vanguard) today about the DPS proposals?"
   },
   "thread": [
-    {
-      "from": "muse",
-      "text": "Weekly investments ran clean: $25 Individual fired, $15 Roth in with a $0.45 match, $10 BTC buy placed. Relay checking $313.28, floor held.",
-      "time": "10:35 AM"
-    },
-    {
-      "from": "jeremy",
-      "text": "Joey's wife says the Enphase ownership transfer was never completed — the app doesn't show their system at all.",
-      "time": "10:37 AM"
-    },
-    {
-      "from": "muse",
-      "text": "Confirmed the blocker: no transfer was ever done, so the system still sits under the previous owner. Joey has to call Enphase to complete it — I'll draft him the walkthrough text.",
-      "time": "10:38 AM"
-    },
     {
       "from": "jeremy",
       "text": "Hold the Joey text until the job wraps.",
@@ -34,15 +19,30 @@
     },
     {
       "from": "muse",
-      "text": "Held — it goes out right after the job wraps, around 1:00 PM.",
+      "text": "Held \u2014 it goes out right after the job wraps, around 1:00 PM.",
       "time": "10:41 AM"
     },
     {
+      "from": "jeremy",
+      "text": "Yes, retire the Chime check.",
+      "time": "10:43 AM"
+    },
+    {
       "from": "muse",
-      "text": "Next decision served: retire the daily Chime float check now that the UMB card runs the household?",
-      "time": "10:42 AM"
+      "text": "Chime check retired. New Roof Plus follow-up sent and verified in Sent.",
+      "time": "10:45 AM"
+    },
+    {
+      "from": "jeremy",
+      "text": "Post the CSU piece to Google Business Profile.",
+      "time": "10:46 AM"
+    },
+    {
+      "from": "muse",
+      "text": "Posting now with the triple-check gate. Next decision served: the Rick DeFino call, DPS proposals due Dec 15.",
+      "time": "10:47 AM"
     }
   ],
-  "weather": "Wednesday: sunny and windy — Parker gusts into the mid-30s mph midday, easing after 1:00 PM.",
-  "updated": "Updated by Muse — Wednesday, December 9, 10:42 AM"
+  "weather": "Wednesday: sunny and windy \u2014 Parker gusts into the mid-30s mph midday, easing after 1:00 PM.",
+  "updated": "Updated by Muse \u2014 Wednesday, December 9, 10:47 AM"
 }
