@@ -1,31 +1,48 @@
 {
   "nextJob": {
-    "detail": "No field jobs left today — the Larkspur walkthrough is done and estimate prep is underway. Tomorrow is a materials run, 11:30 AM–1:00 PM.",
-    "title": "Sunday Dec 6 — Materials run"
+    "detail": "On site now in Parker — panel remount, window runs to 1:00 PM. Tomorrow: Aurora job 9:00 AM–12:00 PM, then Kelly Berry in Denver 12:00–3:00 PM.",
+    "title": "Wednesday Dec 9 — Joey Parker remount, in progress"
   },
-  "decision": "One check-in waiting in chat: lunch + this morning's meds, teeth, and breakfast confirm.",
+  "decision": "Decision waiting: retire the daily Chime float check? The UMB card (ending 3413) has been active since Dec 1 and household spending moved to UMB — the Chime guard hit its stop condition.",
+  "decisionCard": {
+    "options": [
+      "Yes, retire it",
+      "Keep it running"
+    ],
+    "question": "Retire the daily Chime float check?"
+  },
   "thread": [
     {
       "from": "muse",
-      "text": "Also found: Neural Handwriting is live on these glasses — you can finger-write replies to WhatsApp messages on your leg/palm. Worth checking it's switched on in the Meta AI app when you have a minute.",
-      "time": "8:26 AM"
+      "text": "Weekly investments ran clean: $25 Individual fired, $15 Roth in with a $0.45 match, $10 BTC buy placed. Relay checking $313.28, floor held.",
+      "time": "10:35 AM"
+    },
+    {
+      "from": "jeremy",
+      "text": "Joey's wife says the Enphase ownership transfer was never completed — the app doesn't show their system at all.",
+      "time": "10:37 AM"
     },
     {
       "from": "muse",
-      "text": "Fixed: the business texting line is back. Google Voice Premier is Active again — the $10 payment cleared the balance, and the account now sits at a small credit. Staff-text pings to this lens are restored.",
-      "time": "8:28 AM"
+      "text": "Confirmed the blocker: no transfer was ever done, so the system still sits under the previous owner. Joey has to call Enphase to complete it — I'll draft him the walkthrough text.",
+      "time": "10:38 AM"
+    },
+    {
+      "from": "jeremy",
+      "text": "Hold the Joey text until the job wraps.",
+      "time": "10:40 AM"
     },
     {
       "from": "muse",
-      "text": "Hurd is moved: now Tuesday Dec 8, 9:00 AM-1:00 PM window in Denver. Off the weekend snow entirely. The portal has emailed the customer the new time (channel job - no direct contact from us).",
-      "time": "8:30 AM"
+      "text": "Held — it goes out right after the job wraps, around 1:00 PM.",
+      "time": "10:41 AM"
     },
     {
       "from": "muse",
-      "text": "Relay checked live and checking is funded — bills are covered through next week, and the truck premium gets re-run Monday morning.",
-      "time": "1:00 PM"
+      "text": "Next decision served: retire the daily Chime float check now that the UMB card runs the household?",
+      "time": "10:42 AM"
     }
   ],
-  "weather": "Wednesday: dry, partly cloudy and windy, high mid-40s, gusts to 33 mph. Next snow chance Friday night into Saturday, light — under 0.5 in.",
-  "updated": "Updated by Muse — Wednesday, December 9, 8:17 AM"
+  "weather": "Wednesday: sunny and windy — Parker gusts into the mid-30s mph midday, easing after 1:00 PM.",
+  "updated": "Updated by Muse — Wednesday, December 9, 10:42 AM"
 }
