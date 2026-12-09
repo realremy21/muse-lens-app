@@ -1,25 +1,21 @@
 {
   "nextJob": {
-    "detail": "Joey Parker remount wrapping now. Tomorrow: Aurora job 9:00 AM–12:00 PM, then Kelly Berry in Denver 12:00–3:00 PM.",
-    "title": "Wednesday Dec 9 — Joey Parker remount, finishing"
+    "detail": "Joey Parker remount wrapping now. Tomorrow: Aurora job 9:00 AM\u201312:00 PM, then Kelly Berry in Denver 12:00\u20133:00 PM.",
+    "title": "Wednesday Dec 9 \u2014 Joey Parker remount, finishing"
   },
-  "decision": "Crew is back on site in Parker reattaching the panel — wrap-up next. Everything Jeremy asked for today is done or in motion. One decision waiting: the COSSA thank-you email to Mike Foote.",
+  "decision": "Tom Fuhr asked for an update on the Tri-State demo. The December dates passed while Tri-State legal reviewed warranty items; Randi has been silent since Nov 18. Decision waiting: reply to Tom and nudge Randi, reply to Tom only, or hold.",
   "decisionCard": {
     "options": [
-      "Send the COSSA thank-you to Mike Foote",
-      "Skip it"
+      "Reply to Tom and nudge Randi today",
+      "Reply to Tom only",
+      "Hold both"
     ],
-    "question": "Send the COSSA thank-you email to Mike Foote? It thanks him for the quick reply, says no worries on MHSC joining the suit, and offers our customer stories if that ever helps."
+    "question": "Tom Fuhr is asking about the Tri-State demo \u2014 the December dates passed in Tri-State legal review. Reply to Tom with that update and nudge Randi for January dates?"
   },
   "thread": [
     {
       "from": "muse",
-      "text": "Helen Peng replied warmly to the close-out — loop closed on good terms.",
-      "time": "12:37 PM"
-    },
-    {
-      "from": "muse",
-      "text": "Your email to Tributary Colorado is delayed — their server timed out, Gmail is retrying.",
+      "text": "Your email to Tributary Colorado is delayed \u2014 their server timed out, Gmail is retrying.",
       "time": "12:58 PM"
     },
     {
@@ -29,15 +25,20 @@
     },
     {
       "from": "muse",
-      "text": "Joey's Enphase transfer text and invoice are ready for wrap-up.",
-      "time": "12:59 PM"
+      "text": "Decision served: send the COSSA thank-you to Mike Foote?",
+      "time": "1:02 PM"
     },
     {
       "from": "muse",
-      "text": "Decision served: send the COSSA thank-you to Mike Foote?",
-      "time": "1:02 PM"
+      "text": "Tom Fuhr emailed asking for a Tri-State demo update \u2014 the December dates passed in legal review.",
+      "time": "1:10 PM"
+    },
+    {
+      "from": "muse",
+      "text": "Decision served: reply to Tom and nudge Randi, reply to Tom only, or hold?",
+      "time": "1:10 PM"
     }
   ],
-  "weather": "Wednesday: sunny and windy — Parker gusts into the mid-30s mph midday, easing after 1:00 PM.",
-  "updated": "Updated by Muse — Wednesday, December 9, 1:02 PM"
+  "weather": "Wednesday: sunny and windy \u2014 Parker gusts into the mid-30s mph midday, easing after 1:00 PM.",
+  "updated": "Updated by Muse \u2014 Wednesday, December 9, 1:12 PM"
 }
