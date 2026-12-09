@@ -1,38 +1,43 @@
 {
   "nextJob": {
-    "detail": "On site now in Parker — panel remount, window runs to 1:00 PM. Tomorrow: Aurora job 9:00 AM–12:00 PM, then Kelly Berry in Denver 12:00–3:00 PM.",
-    "title": "Wednesday Dec 9 — Joey Parker remount, in progress"
+    "detail": "Parker remount paused for a parts run to Greentech (Denver) — back ~12:30–12:55 PM to finish today. Tomorrow: Aurora job 9:00 AM–12:00 PM, then Kelly Berry in Denver 12:00–3:00 PM.",
+    "title": "Wednesday Dec 9 — Joey Parker remount, parts run in progress"
   },
-  "decision": "Chris McDonald courtesy close is sending now (with a verify-all-threads check first, after the Brockway catch). Decision waiting: send Mike Foote at COSSA the short thank-you? He replied yesterday — plaintiffs set, no seat for us, he'll keep us in mind.",
+  "decision": "Crew left Parker ~11:23 AM for the Greentech warehouse — two bottom bracket pieces missing. Return ETA ~12:30–12:55 PM runs past the 1:00 PM window. Decision waiting: text Joey a parts-run heads-up now?",
   "decisionCard": {
     "options": [
-      "Send the thank-you",
-      "Skip Foote"
+      "Text Joey the heads-up",
+      "Hold — no text"
     ],
-    "question": "Send Mike Foote (COSSA) the thank-you email?"
+    "question": "Text Joey about the parts run and later finish?"
   },
   "thread": [
     {
       "from": "muse",
-      "text": "Brockway was NOT emailed — already closed Nov 30 (Xcel confirmed rollover since 2019). The audit missed that thread; item struck.",
-      "time": "11:17 AM"
+      "text": "Chris McDonald replied warmly to the courtesy close — loop closed, nothing needed.",
+      "time": "11:28 AM"
+    },
+    {
+      "from": "muse",
+      "text": "SuretyNow asked about a bid bond for the McMeen DPS bid (due Dec 15) — folded into the DeFino prep.",
+      "time": "11:37 AM"
     },
     {
       "from": "jeremy",
-      "text": "Send the podcast courtesy close.",
-      "time": "11:18 AM"
+      "text": "What's the name of that solar warehouse we went to?",
+      "time": "11:25 AM"
     },
     {
       "from": "muse",
-      "text": "Chris McDonald's courtesy close is sending now, with a full-thread check first.",
-      "time": "11:18 AM"
+      "text": "Greentech Renewables, 2475 West 4th Avenue, Denver.",
+      "time": "11:25 AM"
     },
     {
       "from": "muse",
-      "text": "Next decision served: Mike Foote thank-you — 1 day waiting.",
-      "time": "11:18 AM"
+      "text": "Decision served: text Joey a heads-up about the parts run?",
+      "time": "11:49 AM"
     }
   ],
   "weather": "Wednesday: sunny and windy — Parker gusts into the mid-30s mph midday, easing after 1:00 PM.",
-  "updated": "Updated by Muse — Wednesday, December 9, 11:17 AM"
+  "updated": "Updated by Muse — Wednesday, December 9, 11:52 AM"
 }
