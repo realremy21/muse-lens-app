@@ -3,35 +3,15 @@
     "detail": "On site now in Parker — panel remount, window runs to 1:00 PM. Tomorrow: Aurora job 9:00 AM–12:00 PM, then Kelly Berry in Denver 12:00–3:00 PM.",
     "title": "Wednesday Dec 9 — Joey Parker remount, in progress"
   },
-  "decision": "URGENT: NEXT Insurance — the payment method on the General Liability policy failed; it must be updated by Dec 11 or coverage is pro-rata canceled. Comms audit done: 12 threads waiting on us, drafts ready for all. Decision waiting: send Kelly Berry the confirmation text for tomorrow?",
+  "decision": "Kelly confirmation text is being sent now. NEXT Insurance payment update (due Dec 11) rides tonight's list. Decision waiting: send Helen Peng at Blue Revive the close-out email? She answered our recycling RFQ in full on Nov 30 and never heard back — 9 days.",
   "decisionCard": {
     "options": [
-      "Send the Kelly confirmation",
-      "Hold it"
+      "Send the close-out",
+      "Skip Helen"
     ],
-    "question": "Send Kelly Berry the Thursday confirmation text?"
+    "question": "Send Helen Peng (Blue Revive) the close-out email?"
   },
   "thread": [
-    {
-      "from": "jeremy",
-      "text": "I'll call DeFino today.",
-      "time": "10:50 AM"
-    },
-    {
-      "from": "muse",
-      "text": "Noted — and a 2:00 PM reminder is set so the DeFino call doesn't slip.",
-      "time": "10:51 AM"
-    },
-    {
-      "from": "jeremy",
-      "text": "Skip the procedure runner — web app slots are limited.",
-      "time": "10:55 AM"
-    },
-    {
-      "from": "muse",
-      "text": "Agreed and skipped. Your checklists ride through Muse Today instead.",
-      "time": "10:55 AM"
-    },
     {
       "from": "muse",
       "text": "Comms audit complete: 12 threads waiting on us, drafts ready. Urgent: NEXT Insurance payment method failed — update by Dec 11 or the GL policy cancels pro-rata.",
@@ -41,8 +21,23 @@
       "from": "muse",
       "text": "First decision served: Kelly Berry's last text said 'Let's go Thursday' and we never confirmed in the thread — send the confirmation for tomorrow?",
       "time": "11:05 AM"
+    },
+    {
+      "from": "jeremy",
+      "text": "Send the Kelly confirmation text.",
+      "time": "11:08 AM"
+    },
+    {
+      "from": "muse",
+      "text": "Kelly confirmation is sending now, verified against her thread first.",
+      "time": "11:08 AM"
+    },
+    {
+      "from": "muse",
+      "text": "Next decision served: Helen Peng's close-out email — 9 days waiting.",
+      "time": "11:08 AM"
     }
   ],
   "weather": "Wednesday: sunny and windy — Parker gusts into the mid-30s mph midday, easing after 1:00 PM.",
-  "updated": "Updated by Muse — Wednesday, December 9, 11:07 AM"
+  "updated": "Updated by Muse — Wednesday, December 9, 11:12 AM"
 }
