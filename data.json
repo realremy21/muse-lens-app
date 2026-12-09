@@ -1,43 +1,43 @@
 {
   "nextJob": {
-    "detail": "Joey Parker remount still finishing — crew about to power the system on to test. Tomorrow: Aurora job 9:00 AM–12:00 PM, then Kelly Berry in Denver 12:00–3:00 PM.",
-    "title": "Wednesday Dec 9 — Joey Parker remount, finishing"
+    "detail": "Joey job complete and paid. Tomorrow: Aurora job 9:00 AM–12:00 PM, then Kelly Berry in Denver 12:00–3:00 PM. Dogs due out first thing when the crew gets home.",
+    "title": "Wednesday Dec 9 — Joey job complete, crew heading home"
   },
-  "decision": "2:00 PM reminder Jeremy asked for: call Rick DeFino at Vanguard, (720) 909-8899, about the Denver Public Schools solar proposals due Dec 15 at 2:00 PM. The 60-second script is in the Vanguard outreach package. Parker job still finishing — system test next.",
+  "decision": "Joey job DONE — paid in full: 300 dollars cash + 100 dollars check. Crew heading to the dispensary, then depositing the cash, then McDonald's and home. Decision waiting: send Joey the Enphase transfer text now that the job has wrapped (held since 10:40 AM for exactly this moment).",
   "decisionCard": {
     "options": [
-      "Calling him now",
-      "Remind me again this evening"
+      "Send Joey the Enphase transfer text",
+      "Hold it for now"
     ],
-    "question": "Time for the DeFino call you committed to this morning — Rick DeFino, Vanguard, (720) 909-8899, DPS proposals due Dec 15. Call now or be reminded this evening?"
+    "question": "Job's wrapped — send Joey the Enphase transfer text? It tells him the remount is done and producing, that his Enphase app access never transferred, to call Enphase at (877) 797-4743 for the ownership transfer, and flags Enphase's one-time 199 dollar fee as his cost."
   },
   "thread": [
-    {
-      "from": "jeremy",
-      "text": "Reply to Tom and nudge Randi today.",
-      "time": "1:29 PM"
-    },
-    {
-      "from": "muse",
-      "text": "Done — replied to Tom and nudged Randi for January dates, both verified in Sent.",
-      "time": "1:31 PM"
-    },
-    {
-      "from": "muse",
-      "text": "Decision served: text Nick at PeopleReady the reply?",
-      "time": "1:31 PM"
-    },
-    {
-      "from": "muse",
-      "text": "Mystery caller (720) 716-7752 called again at 1:43 PM — decision served on texting back.",
-      "time": "1:48 PM"
-    },
     {
       "from": "muse",
       "text": "Reminder served: DeFino call — now or this evening?",
       "time": "2:00 PM"
+    },
+    {
+      "from": "muse",
+      "text": "Betty Schultz texted — she'll wait until after Jan 1 for the guidelines; warm-hold reply served.",
+      "time": "1:58 PM"
+    },
+    {
+      "from": "muse",
+      "text": "The girls are due out — 4 hours 40 minutes since their last outing.",
+      "time": "2:06 PM"
+    },
+    {
+      "from": "jeremy",
+      "text": "Job went great — Joey paid 300 cash and 100 by check. Heading to the dispensary, then deposit, then McDonald's, then home.",
+      "time": "2:09 PM"
+    },
+    {
+      "from": "muse",
+      "text": "Decision served: send Joey the Enphase transfer text now the job's wrapped?",
+      "time": "2:10 PM"
     }
   ],
   "weather": "Wednesday: sunny and windy — Parker gusts into the mid-30s mph midday, easing after 1:00 PM.",
-  "updated": "Updated by Muse — Wednesday, December 9, 1:57 PM"
+  "updated": "Updated by Muse — Wednesday, December 9, 2:12 PM"
 }
