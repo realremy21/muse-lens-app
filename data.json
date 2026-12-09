@@ -1,43 +1,43 @@
 {
   "nextJob": {
-    "detail": "Parker remount paused for a parts run to Greentech (Denver) — back ~12:30–12:55 PM to finish today. Tomorrow: Aurora job 9:00 AM–12:00 PM, then Kelly Berry in Denver 12:00–3:00 PM.",
-    "title": "Wednesday Dec 9 — Joey Parker remount, parts run in progress"
+    "detail": "Joey Parker remount wrapping now. Tomorrow: Aurora job 9:00 AM–12:00 PM, then Kelly Berry in Denver 12:00–3:00 PM.",
+    "title": "Wednesday Dec 9 — Joey Parker remount, finishing"
   },
-  "decision": "Crew left Parker ~11:23 AM for the Greentech warehouse — two bottom bracket pieces missing. Return ETA ~12:30–12:55 PM runs past the 1:00 PM window. Decision waiting: text Joey a parts-run heads-up now?",
+  "decision": "Crew is back on site in Parker reattaching the panel — wrap-up next. Everything Jeremy asked for today is done or in motion. One decision waiting: the COSSA thank-you email to Mike Foote.",
   "decisionCard": {
     "options": [
-      "Text Joey the heads-up",
-      "Hold — no text"
+      "Send the COSSA thank-you to Mike Foote",
+      "Skip it"
     ],
-    "question": "Text Joey about the parts run and later finish?"
+    "question": "Send the COSSA thank-you email to Mike Foote? It thanks him for the quick reply, says no worries on MHSC joining the suit, and offers our customer stories if that ever helps."
   },
   "thread": [
     {
       "from": "muse",
-      "text": "Chris McDonald replied warmly to the courtesy close — loop closed, nothing needed.",
-      "time": "11:28 AM"
+      "text": "Helen Peng replied warmly to the close-out — loop closed on good terms.",
+      "time": "12:37 PM"
     },
     {
       "from": "muse",
-      "text": "SuretyNow asked about a bid bond for the McMeen DPS bid (due Dec 15) — folded into the DeFino prep.",
-      "time": "11:37 AM"
+      "text": "Your email to Tributary Colorado is delayed — their server timed out, Gmail is retrying.",
+      "time": "12:58 PM"
     },
     {
       "from": "jeremy",
-      "text": "What's the name of that solar warehouse we went to?",
-      "time": "11:25 AM"
+      "text": "We will be reattaching the panel here soon and heading home after.",
+      "time": "12:59 PM"
     },
     {
       "from": "muse",
-      "text": "Greentech Renewables, 2475 West 4th Avenue, Denver.",
-      "time": "11:25 AM"
+      "text": "Joey's Enphase transfer text and invoice are ready for wrap-up.",
+      "time": "12:59 PM"
     },
     {
       "from": "muse",
-      "text": "Decision served: text Joey a heads-up about the parts run?",
-      "time": "11:49 AM"
+      "text": "Decision served: send the COSSA thank-you to Mike Foote?",
+      "time": "1:02 PM"
     }
   ],
   "weather": "Wednesday: sunny and windy — Parker gusts into the mid-30s mph midday, easing after 1:00 PM.",
-  "updated": "Updated by Muse — Wednesday, December 9, 11:52 AM"
+  "updated": "Updated by Muse — Wednesday, December 9, 1:02 PM"
 }
