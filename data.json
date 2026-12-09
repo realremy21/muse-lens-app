@@ -1,28 +1,17 @@
 {
   "nextJob": {
-    "detail": "Joey Parker remount wrapping now. Tomorrow: Aurora job 9:00 AM\u201312:00 PM, then Kelly Berry in Denver 12:00\u20133:00 PM.",
-    "title": "Wednesday Dec 9 \u2014 Joey Parker remount, finishing"
+    "detail": "Joey Parker remount wrapping now. Tomorrow: Aurora job 9:00 AM–12:00 PM, then Kelly Berry in Denver 12:00–3:00 PM.",
+    "title": "Wednesday Dec 9 — Joey Parker remount, finishing"
   },
-  "decision": "Tom Fuhr asked for an update on the Tri-State demo. The December dates passed while Tri-State legal reviewed warranty items; Randi has been silent since Nov 18. Decision waiting: reply to Tom and nudge Randi, reply to Tom only, or hold.",
+  "decision": "Tri-State handled: Tom Fuhr replied to and Randi Prime nudged for January dates, both verified in Sent at 1:29 PM. Next decision waiting: the PeopleReady text to Nick (waiting since Dec 4) — it also closes the Ian Clark pricing loop.",
   "decisionCard": {
     "options": [
-      "Reply to Tom and nudge Randi today",
-      "Reply to Tom only",
-      "Hold both"
+      "Text Nick at PeopleReady the reply",
+      "Skip Nick for now"
     ],
-    "question": "Tom Fuhr is asking about the Tri-State demo \u2014 the December dates passed in Tri-State legal review. Reply to Tom with that update and nudge Randi for January dates?"
+    "question": "Text Nick at PeopleReady? Draft: Hi Nick — Jeremy Runnels with Mile High Solar Care. Ian passed my info along, and I did find the pricing email from him, so no spam-folder casualty. I'm reviewing it now and I'll come back to you both with any questions. Appreciate the follow-up."
   },
   "thread": [
-    {
-      "from": "muse",
-      "text": "Your email to Tributary Colorado is delayed \u2014 their server timed out, Gmail is retrying.",
-      "time": "12:58 PM"
-    },
-    {
-      "from": "jeremy",
-      "text": "We will be reattaching the panel here soon and heading home after.",
-      "time": "12:59 PM"
-    },
     {
       "from": "muse",
       "text": "Decision served: send the COSSA thank-you to Mike Foote?",
@@ -30,15 +19,25 @@
     },
     {
       "from": "muse",
-      "text": "Tom Fuhr emailed asking for a Tri-State demo update \u2014 the December dates passed in legal review.",
+      "text": "Tom Fuhr emailed asking for a Tri-State demo update — the December dates passed in legal review.",
       "time": "1:10 PM"
     },
     {
+      "from": "jeremy",
+      "text": "Reply to Tom and nudge Randi today.",
+      "time": "1:29 PM"
+    },
+    {
       "from": "muse",
-      "text": "Decision served: reply to Tom and nudge Randi, reply to Tom only, or hold?",
-      "time": "1:10 PM"
+      "text": "Done — replied to Tom and nudged Randi for January dates, both verified in Sent.",
+      "time": "1:31 PM"
+    },
+    {
+      "from": "muse",
+      "text": "Decision served: text Nick at PeopleReady the reply?",
+      "time": "1:31 PM"
     }
   ],
-  "weather": "Wednesday: sunny and windy \u2014 Parker gusts into the mid-30s mph midday, easing after 1:00 PM.",
-  "updated": "Updated by Muse \u2014 Wednesday, December 9, 1:12 PM"
+  "weather": "Wednesday: sunny and windy — Parker gusts into the mid-30s mph midday, easing after 1:00 PM.",
+  "updated": "Updated by Muse — Wednesday, December 9, 1:32 PM"
 }
