@@ -1,35 +1,28 @@
 {
   "nextJob": {
-    "detail": "Joey job complete and paid. Tomorrow: Aurora job 9:00 AM–12:00 PM, then Kelly Berry in Denver 12:00–3:00 PM. Dogs due out first thing when the crew gets home.",
-    "title": "Wednesday Dec 9 — Joey job complete, crew heading home"
+    "detail": "Joey job complete and paid. Tomorrow: Aurora job 9:00 AM\u201312:00 PM, then Kelly Berry in Denver 12:00\u20133:00 PM. Dogs due out first thing when the crew gets home.",
+    "title": "Wednesday Dec 9 \u2014 Joey job complete, crew heading home"
   },
-  "decision": "Joey job DONE — paid in full: 300 dollars cash + 100 dollars check. Crew heading to the dispensary, then depositing the cash, then McDonald's and home. Decision waiting: send Joey the Enphase transfer text now that the job has wrapped (held since 10:40 AM for exactly this moment).",
-  "decisionCard": {
-    "options": [
-      "Send Joey the Enphase transfer text",
-      "Hold it for now"
-    ],
-    "question": "Job's wrapped — send Joey the Enphase transfer text? It tells him the remount is done and producing, that his Enphase app access never transferred, to call Enphase at (877) 797-4743 for the ownership transfer, and flags Enphase's one-time 199 dollar fee as his cost."
-  },
+  "decision": "Joey job DONE \u2014 paid in full: 300 dollars cash + 100 dollars check. Crew heading to the dispensary, then depositing the cash, then McDonald's and home. Decision waiting: send Joey the Enphase transfer text now that the job has wrapped (held since 10:40 AM for exactly this moment).",
   "thread": [
     {
       "from": "muse",
-      "text": "Reminder served: DeFino call — now or this evening?",
+      "text": "Reminder served: DeFino call \u2014 now or this evening?",
       "time": "2:00 PM"
     },
     {
       "from": "muse",
-      "text": "Betty Schultz texted — she'll wait until after Jan 1 for the guidelines; warm-hold reply served.",
+      "text": "Betty Schultz texted \u2014 she'll wait until after Jan 1 for the guidelines; warm-hold reply served.",
       "time": "1:58 PM"
     },
     {
       "from": "muse",
-      "text": "The girls are due out — 4 hours 40 minutes since their last outing.",
+      "text": "The girls are due out \u2014 4 hours 40 minutes since their last outing.",
       "time": "2:06 PM"
     },
     {
       "from": "jeremy",
-      "text": "Job went great — Joey paid 300 cash and 100 by check. Heading to the dispensary, then deposit, then McDonald's, then home.",
+      "text": "Job went great \u2014 Joey paid 300 cash and 100 by check. Heading to the dispensary, then deposit, then McDonald's, then home.",
       "time": "2:09 PM"
     },
     {
@@ -38,6 +31,13 @@
       "time": "2:10 PM"
     }
   ],
-  "weather": "Thursday: sunny and dry — Aurora high 53°F, Denver high 54°F; next snow Fri night, light snow likely.",
-  "updated": "Updated by Muse — Wednesday, December 9, 9:37 PM"
+  "weather": "Thursday: sunny and dry \u2014 Aurora high 54\u00b0F, Denver high 55\u00b0F, calm. Next snow: light snow likely Friday night after 11:00 PM, under half an inch.",
+  "updated": "Updated by Muse \u2014 Thursday, December 10, 7:02 AM",
+  "decisionCard": {
+    "options": [
+      "Send Joey the Enphase transfer text",
+      "Hold it for now"
+    ],
+    "question": "Job's wrapped \u2014 send Joey the Enphase transfer text? It tells him the remount is done and producing, that his Enphase app access never transferred, to call Enphase at (877) 797-4743 for the ownership transfer, and flags Enphase's one-time 199 dollar fee as his cost."
+  }
 }
