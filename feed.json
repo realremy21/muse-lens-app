@@ -1,6 +1,38 @@
 {
- "updated": "Updated by Muse — Friday, December 11, 11:56 AM",
+ "updated": "Updated by Muse — Friday, December 11, 4:42 PM",
  "units": [
+  {
+   "day": "Friday afternoon — Dec 11",
+   "kicker": "A pause, unconfirmed",
+   "title": "Trump says Putin agreed to a holiday ceasefire",
+   "category": "Ukraine",
+   "why": "You were born in Ukraine, and a pause over the holidays lands differently when the place is home, not a headline.",
+   "body": "The pauses would run from December 31 to January 2 and from January 6 to January 8, [Trump said](https://www.reuters.com/world/europe/trump-says-russias-putin-has-agreed-holiday-ceasefire-2026-12-11/) after speaking with Putin. Trump also said the two sides finalized a prisoner exchange of 3,404 people, 1,702 from each country."
+  },
+  {
+   "day": "Friday afternoon — Dec 11",
+   "kicker": "The adjuster's first question",
+   "title": "Hail drives 57% of Lemonade's solar claims",
+   "category": "Solar insurance",
+   "why": "Your storm-documentation work sits right where these claims are decided, and a customer who knows their panels are covered still needs the record to prove it.",
+   "body": "[Owned rooftop panels usually fall under a home's dwelling coverage](https://www.solartap.com/blogs/solar-costs/home-insurance-solar-panels), not a separate solar policy. For MHSC, that makes storm documentation the claim's first step, since adjusters want a written damage report before anything moves."
+  },
+  {
+   "day": "Friday afternoon — Dec 11",
+   "kicker": "Batteries, paid to wait",
+   "title": "Xcel pays up to $5,000 for home batteries",
+   "category": "Solar incentives",
+   "why": "You build quotes around what Xcel will actually pay for, and this changes the battery math for the homes you already serve.",
+   "body": "[Xcel's Renewable Battery Connect](https://ENERGYSCOUT.ORG/blog/colorado-solar-battery-incentives-2026-guide) pays up to $5,000 upfront for a home battery enrolled in its virtual power plant program. Budgets for the program have run out before, so MHSC battery jobs planned for early 2027 need their applications filed as early as possible."
+  },
+  {
+   "day": "Friday morning — Dec 11",
+   "kicker": "No backup panel needed",
+   "title": "Enphase IQ Battery 10C pairs 10 kWh with a meter collar",
+   "category": "Battery storage",
+   "why": "Your Enphase work is where this lands, and the combiner question is the one to settle before you quote a retrofit.",
+   "body": "[The Enphase IQ Battery 10C](https://formesolar.com/enphase-iq-battery-10c/) pairs a 10 kWh battery with the IQ Meter Collar for whole-home backup without a separate backup panel. For MHSC, the retrofit catch is the IQ Combiner 6C, which older Enphase systems usually need as part of the job."
+  },
   {
    "day": "Friday morning — Dec 11",
    "kicker": "Guidance slips, cells lag",
@@ -160,38 +192,6 @@
    "category": "Money",
    "why": "The CPI print was the test your trading setup was flat ahead of this morning, and the split inside it is what decides whether borrowing costs keep climbing.",
    "body": "[Consumer prices fell 0.1% in November](https://www.bls.gov/news.release/archives/cpi_12102026.htm). Core prices rose 2.9% over the past year, so the relief was narrower than the headline suggests."
-  },
-  {
-   "day": "Thursday morning — Dec 10",
-   "kicker": "A refrigerator's worth",
-   "title": "Plug-in solar is coming to Colorado balconies",
-   "category": "Plug-in solar",
-   "why": "You're racing Betty's plug-in project to the January 1 line, and the first kits landing in that same window set the pace you'll be measured against.",
-   "body": "[Solar Access Colorado](https://www.cpr.org/2026/12/09/colorado-plug-in-solar-rules-jan-1-booming-market/) will ship regulator-approved plug-in kits in the first few months of 2027. Why it matters for MHSC: a panel starting at $499 opens a solar offer for renters rooftop work can't reach."
-  },
-  {
-   "day": "Thursday morning — Dec 10",
-   "kicker": "Before the switch",
-   "title": "Springs battery program targets March 2027",
-   "category": "Solar policy",
-   "why": "The Springs storage opening now has a launch window to plan around, and the homes it would serve are still mostly without batteries.",
-   "body": "CSU CEO Travas Deal put the [launch target at around March 2027](https://www.callthelocal.com/guides/signing-a-solar-contract-in-colorado-springs-while-the-rate-fight-plays-out) for the utility's battery program for net-metering customers. Why it matters for MHSC: fewer than 400 of roughly 11,000 net-metered Springs homes have storage."
-  },
-  {
-   "day": "Thursday morning — Dec 10",
-   "kicker": "A rival for your frames",
-   "title": "Samsung's Gemini glasses go on sale today",
-   "category": "Smart glasses",
-   "why": "You've been hunting for what's next in the glasses scene, and this non-Meta pair runs on your iPhone.",
-   "body": "[Samsung's Gemini-powered Intelligent Eyewear](https://www.sammobile.com/news/samsung-intelligent-eyewear-smart-glasses-available-launch-price) goes on sale in the US today, starting at $395 through Warby Parker and Gentle Monster. They pair with an iPhone 13 or newer, and with no display in the lens, Gemini answers entirely by voice."
-  },
-  {
-   "day": "Thursday morning — Dec 10",
-   "kicker": "FORTIFIED or nothing",
-   "title": "Draft rule ties Colorado hail-roof grants to FORTIFIED roofs",
-   "category": "Homeowner rules",
-   "why": "Your roof-replacement customers are the first ones this touches, and the standard it names decides which of their jobs could ever qualify for grant money.",
-   "body": "[Colorado's draft rule for its hail-roof grants](https://fairplanguide.com/colorado/) would require an IBHS FORTIFIED roof with high-wind protection and the hail supplement. The board holds its virtual rulemaking hearing today, December 10, and no grant application has opened yet."
   }
  ]
 }
