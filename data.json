@@ -4,6 +4,14 @@
     "title": "Thursday Dec 10 — Aurora job underway, Kelly next"
   },
   "decision": "Aurora critter-guard job is running long — the panels have curved frames with no lip, so the crew is fastening the mesh with frame screws, with the customer's blessing. Kelly's been updated to a 1:30 PM arrival and she's fine with it. Decision waiting: Kelly's invoice once her job wraps.",
+  "decisionCard": {
+    "id": "dc-dc4e6e572019",
+    "options": [
+      "Finalize and send the link",
+      "Hold for now"
+    ],
+    "question": "When Kelly's job wraps, finalize her invoice and text her the payment link?"
+  },
   "thread": [
     {
       "from": "muse",
@@ -31,14 +39,6 @@
       "time": "11:58 AM"
     }
   ],
-  "weather": "Friday: sunny in Aurora/Denver, high 59°F, dry daytime, gusts 19-21 mph; light snow chance overnight (20%).",
-  "updated": "Updated by Muse — Friday, December 11, 4:52 PM",
-  "decisionCard": {
-    "id": "dc-dc4e6e572019",
-    "options": [
-      "Finalize and send the link",
-      "Hold for now"
-    ],
-    "question": "When Kelly's job wraps, finalize her invoice and text her the payment link?"
-  }
+  "weather": "Friday: sunny, high 59°F in Aurora/Denver, dry all day; light snow possible overnight into Saturday.",
+  "updated": "Updated by Muse — Friday, December 11, 04:59 PM"
 }
