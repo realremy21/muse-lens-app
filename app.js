@@ -1,8 +1,22 @@
 "use strict";
 
-/* Build 12-09 (Dec 11, 2026): Muse-app parity + small-screen
+/* Build 12-10 (Dec 11, 2026): carbon-copy pass — the layout now
+   mirrors the Muse phone app's chat screen (header / thread /
+   composer row), same approved palette. What this build adds:
+   - Composer row: a "Message Muse…" pill (tap = quick replies
+     aimed at the newest message) flanked by round Latest and
+     Refresh buttons; weather moves to a slim line under the
+     header and the date into the thread as a divider.
+   - NEXT UP stacks full-width (no more truncated job titles).
+   - Thread scroll position survives re-renders: it sticks to
+     the bottom only when Jeremy was already at the bottom.
+   - Feed reader gains "Message Muse about this" (quick replies
+     with the story as context) — the phone Feed behavior.
+   - No per-message sender labels; version tag moves to the
+     Feed header.
+   Build 12-09 (Dec 11, 2026): Muse-app parity + small-screen
    usability, WITHOUT touching the 12-08 look Jeremy approved.
-   What this build adds:
+   What that build added:
    - Bottom tab bar (Chat / Feed) and a Feed view: stories load
      from feed.json next to the app; a pinch on a story opens it
      in the Reader.
@@ -238,7 +252,7 @@ let sendFailedNote = false;
 function renderDashboard() {
   const versionEl = document.getElementById("versionTag");
   if (versionEl) {
-    versionEl.textContent = "12-09";
+    versionEl.textContent = "12-10";
   }
   const data = currentData || loadData();
   document.getElementById("nextTitle").textContent = data.nextJob.title;
@@ -322,7 +336,7 @@ function renderDecision(data) {
   optionsEl.textContent = "";
   statusEl.textContent = "";
   if (hintEl) {
-    hintEl.textContent = "Tap an answer to select it. Tap it again to send.";
+    hintEl.textContent = "Tap once to select, again to send.";
   }
 
   /* Already answered this decision (from a previous open)? Show
@@ -466,10 +480,17 @@ function splitMessage(text) {
 
 /* Message thread — chat-style bubbles. Muse left, Jeremy right,
    each with a small time label. Long messages render as a run of
-   chunk bubbles (sender label on the first, a "CONTINUED" tick on
-   the rest, the time on the last) so they read in small pieces.
-   The FIRST row of each message takes focus; one pinch on it
-   opens that message's options (Read / Reply / react / Latest).
+   chunk bubbles (a "CONTINUED" tick on chunks after the first,
+   the time on the last) so they read in small pieces. No sender
+   labels (build 12-10): like the phone app, alignment + color
+   say who is speaking. The FIRST row of each message takes
+   focus; one pinch on it opens that message's options (Read /
+   Reply / react / Latest). The date sits at the top of the well
+   as a divider, like the phone app.
+   SCROLL (build 12-10): a re-render preserves Jeremy's reading
+   position — it sticks to the bottom only when he was already
+   at/near the bottom (or on first render). A refresh must never
+   yank him away from a message he scrolled up to read.
    Missing/empty thread renders an empty list so older data.json
    copies never break the dashboard. */
 function renderThread(thread) {
@@ -477,7 +498,20 @@ function renderThread(thread) {
   if (!list) {
     return;
   }
+  const prevTop = list.scrollTop;
+  const prevMax = list.scrollHeight - list.clientHeight;
+  const wasAtBottom = prevMax <= 0 || prevMax - prevTop < 40;
   list.textContent = "";
+
+  const divider = document.createElement("div");
+  divider.className = "date-divider";
+  divider.textContent = new Date().toLocaleDateString("en-US", {
+    weekday: "long",
+    month: "long",
+    day: "numeric"
+  });
+  list.appendChild(divider);
+
   if (!Array.isArray(thread)) {
     return;
   }
@@ -496,7 +530,7 @@ function renderThread(thread) {
         row.tabIndex = 0;
         row.setAttribute("role", "button");
         row.setAttribute("aria-label",
-          (fromJeremy ? "Your message" : "Message from Claude") +
+          (fromJeremy ? "Your message" : "Message from Muse") +
           " — pinch for options");
         row.addEventListener("click", function () {
           openMessageOptions(msg, row);
@@ -509,12 +543,6 @@ function renderThread(thread) {
         });
       }
 
-      if (idx === 0 && !fromJeremy) {
-        const sender = document.createElement("div");
-        sender.className = "msg-sender";
-        sender.textContent = "Muse";
-        row.appendChild(sender);
-      }
       if (idx > 0 && !fromJeremy) {
         const mark = document.createElement("div");
         mark.className = "msg-cont-mark";
@@ -537,8 +565,14 @@ function renderThread(thread) {
       list.appendChild(row);
     });
   });
-  /* Keep the newest message in view. */
-  list.scrollTop = list.scrollHeight;
+  /* Stick to the newest message only when he was already there;
+     otherwise restore his reading position. */
+  if (wasAtBottom) {
+    list.scrollTop = list.scrollHeight;
+  } else {
+    const max = list.scrollHeight - list.clientHeight;
+    list.scrollTop = Math.min(prevTop, Math.max(max, 0));
+  }
 }
 
 /* Jump to the newest message and put focus on it — the dock
@@ -611,14 +645,25 @@ function renderFeed() {
     const card = document.createElement("button");
     card.type = "button";
     card.className = "feed-card";
-    const kickerText = [unit.day, unit.kicker || unit.category]
+    const kickerText = [unit.day, unit.kicker]
       .filter(function (s) { return typeof s === "string" && s; })
       .join(" · ");
-    if (kickerText) {
-      const kicker = document.createElement("div");
-      kicker.className = "feed-kicker";
-      kicker.textContent = kickerText;
-      card.appendChild(kicker);
+    if (kickerText || (typeof unit.category === "string" && unit.category)) {
+      const meta = document.createElement("div");
+      meta.className = "feed-meta";
+      if (kickerText) {
+        const kicker = document.createElement("span");
+        kicker.className = "feed-kicker";
+        kicker.textContent = kickerText;
+        meta.appendChild(kicker);
+      }
+      if (typeof unit.category === "string" && unit.category) {
+        const chip = document.createElement("span");
+        chip.className = "feed-chip";
+        chip.textContent = unit.category;
+        meta.appendChild(chip);
+      }
+      card.appendChild(meta);
     }
     const title = document.createElement("div");
     title.className = "feed-title";
@@ -633,7 +678,10 @@ function renderFeed() {
     card.addEventListener("click", function () {
       const bodyText = typeof unit.body === "string" ? unit.body : "";
       const full = (unit.why ? unit.why + "\n\n" : "") + stripMarkdown(bodyText);
-      openReader(unit.title, full || unit.title, card);
+      openReader(unit.title, full || unit.title, card, {
+        title: unit.title,
+        why: typeof unit.why === "string" ? unit.why : ""
+      });
     });
     list.appendChild(card);
   });
@@ -848,10 +896,15 @@ function sendReaction(reaction, msg) {
 const reader = {
   chunks: [],
   idx: 0,
-  invoker: null
+  invoker: null,
+  replyContext: null
 };
 
-function openReader(title, text, invoker) {
+/* replyContext (build 12-10): when the reader was opened from a
+   Feed story, it carries {title, why} and the reader shows a
+   "Message Muse about this" button — the phone Feed behavior.
+   Message readers pass no context and never show the button. */
+function openReader(title, text, invoker, replyContext) {
   const overlay = document.getElementById("readerOverlay");
   if (!overlay) {
     return;
@@ -862,6 +915,11 @@ function openReader(title, text, invoker) {
   }
   reader.idx = 0;
   reader.invoker = invoker || document.activeElement;
+  reader.replyContext = replyContext || null;
+  const replyBtn = document.getElementById("readerReply");
+  if (replyBtn) {
+    replyBtn.hidden = !reader.replyContext;
+  }
   document.getElementById("readerTitle").textContent = title;
   overlay.hidden = false;
   renderReaderPage();
@@ -901,6 +959,7 @@ function closeReader() {
   if (overlay) {
     overlay.hidden = true;
   }
+  reader.replyContext = null;
   if (reader.invoker && document.contains(reader.invoker)) {
     reader.invoker.focus();
   }
@@ -927,12 +986,16 @@ function renderClock() {
   document.getElementById("clock").textContent = hours + ":" + minutes;
   document.getElementById("clockAmpm").textContent = ampm;
 
-  const dateLine = now.toLocaleDateString("en-US", {
-    weekday: "long",
-    month: "long",
-    day: "numeric"
-  });
-  document.getElementById("dateLine").textContent = dateLine;
+  /* The date lives in the thread as a divider (build 12-10);
+     keep it current across midnight. */
+  const divider = document.querySelector(".date-divider");
+  if (divider) {
+    divider.textContent = now.toLocaleDateString("en-US", {
+      weekday: "long",
+      month: "long",
+      day: "numeric"
+    });
+  }
 }
 
 let clockTimer = null;
@@ -996,6 +1059,39 @@ document.getElementById("readerNext").addEventListener("click", function () {
 });
 document.getElementById("readerDone").addEventListener("click", function () {
   closeReader();
+});
+/* "Message Muse about this" (Feed stories only): quick replies
+   with the story as the context Muse receives. */
+document.getElementById("readerReply").addEventListener("click", function () {
+  const ctx = reader.replyContext;
+  if (!ctx) {
+    return;
+  }
+  const invoker = reader.invoker;
+  closeReader();
+  const pseudoMsg = {
+    from: "muse",
+    text: ("Feed story: " + ctx.title + (ctx.why ? " — " + ctx.why : "")).slice(0, 200)
+  };
+  openQuickReplies(pseudoMsg, invoker);
+});
+/* Composer pill: one tap opens quick replies aimed at the
+   newest message in the thread — the closest a glasses web app
+   gets to the phone composer's reply flow (no keyboard/mic). */
+document.getElementById("composerPill").addEventListener("click", function () {
+  if (sheetIsOpen() || readerIsOpen()) {
+    return;
+  }
+  const data = currentData || loadData();
+  const thread = Array.isArray(data.thread) ? data.thread : [];
+  let latest = null;
+  for (let i = thread.length - 1; i >= 0; i--) {
+    if (thread[i] && typeof thread[i].text === "string") {
+      latest = thread[i];
+      break;
+    }
+  }
+  openQuickReplies(latest || { from: "muse", text: "" }, this);
 });
 
 document.addEventListener("keydown", function (event) {
