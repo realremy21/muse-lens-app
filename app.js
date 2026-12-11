@@ -1,5 +1,15 @@
 "use strict";
 
+/* Build 12-07 (Dec 11, 2026):
+   - Decision cards are TWO-STEP: a first tap only arms (selects)
+     an option; a second tap on the SAME option sends it. A stray
+     tap can never answer a card on its own (Jeremy's directive
+     after a misclick answered a health check-in for him).
+   - Readability pass: Muse-app cream/green/gold palette with
+     dark text on light chips, larger type, wider line spacing,
+     and long thread messages split into clean sentence-aligned
+     chunks so they read in small pieces on the small display. */
+
 /* ============================================================
    Muse Today — data
    ------------------------------------------------------------
@@ -86,7 +96,7 @@ async function refreshData() {
 function renderDashboard() {
   const versionEl = document.getElementById("versionTag");
   if (versionEl) {
-    versionEl.textContent = "v5";
+    versionEl.textContent = "12-07";
   }
   const data = currentData || loadData();
   document.getElementById("nextTitle").textContent = data.nextJob.title;
@@ -96,19 +106,34 @@ function renderDashboard() {
   renderThread(data.thread);
 }
 
+/* The option currently ARMED (selected by a first tap) on the
+   decision card, or null. Arming never sends anything — only a
+   second tap on the same option commits. Reset on every render
+   so a refresh can never leave a stale arm behind. */
+let armedOption = null;
+
 /* Decision card — interactive when data.decisionCard is present
    (question + up to 3 option buttons); otherwise the plain
    decision line renders exactly as before. Absence of the field
-   must never break the dashboard. */
+   must never break the dashboard.
+
+   TWO-STEP CONFIRM (build 12-07, Jeremy's directive Dec 11,
+   2026): a single tap on an option only arms it — the button
+   fills green and the status line names what a second tap will
+   send. A second tap on that same option sends the answer.
+   Tapping a different option moves the arm. No single tap, and
+   no focus landing on a button, can ever submit an answer. */
 function renderDecision(data) {
   const textEl = document.getElementById("decisionText");
   const questionEl = document.getElementById("decisionQuestion");
   const noteEl = document.getElementById("decisionNote");
   const optionsEl = document.getElementById("decisionOptions");
+  const hintEl = document.getElementById("decisionHint");
   const statusEl = document.getElementById("decisionStatus");
   if (!textEl || !questionEl || !optionsEl || !statusEl) {
     return;
   }
+  armedOption = null;
 
   const card = data.decisionCard;
   const valid = card && typeof card.id === "string" && typeof card.question === "string" &&
@@ -119,6 +144,7 @@ function renderDecision(data) {
     questionEl.textContent = "";
     if (noteEl) noteEl.textContent = "";
     optionsEl.textContent = "";
+    if (hintEl) hintEl.textContent = "";
     statusEl.textContent = "";
     if (section) {
       section.style.display = data.decision ? "" : "none";
@@ -136,6 +162,9 @@ function renderDecision(data) {
   }
   optionsEl.textContent = "";
   statusEl.textContent = "";
+  if (hintEl) {
+    hintEl.textContent = "Tap an answer to select it. Tap it again to send.";
+  }
 
   /* Already answered this decision (from a previous open)? Show
      the answered state instead of asking again. */
@@ -152,6 +181,7 @@ function renderDecision(data) {
     /* no stored answer — fall through to the buttons */
   }
   if (answered) {
+    if (hintEl) hintEl.textContent = "";
     statusEl.textContent = "Answer sent to Muse: " + answered.option;
     return;
   }
@@ -165,10 +195,28 @@ function renderDecision(data) {
     btn.className = "decision-btn";
     btn.textContent = option;
     btn.addEventListener("click", function () {
-      submitAnswer(card, option);
+      handleOptionTap(card, option, optionsEl, statusEl);
     });
     optionsEl.appendChild(btn);
   });
+}
+
+/* One tap on a decision option. First tap arms the option (and
+   disarms any other); a tap on the already-armed option is the
+   deliberate confirm and submits. While a send is in flight the
+   buttons are disabled, so taps land nowhere. */
+function handleOptionTap(card, option, optionsEl, statusEl) {
+  if (armedOption !== option) {
+    armedOption = option;
+    optionsEl.querySelectorAll("button").forEach(function (b) {
+      b.classList.toggle("armed", b.textContent === option);
+    });
+    if (statusEl) {
+      statusEl.textContent = "Selected: " + option + " — tap it again to send";
+    }
+    return;
+  }
+  submitAnswer(card, option);
 }
 
 /* POST one answer to the form endpoint. Buttons disable while
@@ -221,6 +269,11 @@ async function submitAnswer(card, option) {
     if (optionsEl) {
       optionsEl.textContent = "";
     }
+    const hintEl = document.getElementById("decisionHint");
+    if (hintEl) {
+      hintEl.textContent = "";
+    }
+    armedOption = null;
     if (statusEl) {
       statusEl.textContent = "Answer sent to Muse ✓";
     }
@@ -232,9 +285,57 @@ async function submitAnswer(card, option) {
   }
 }
 
+/* Split one long message into readable chunks for the small
+   display (build 12-07). Boundaries are clean: chunks break at
+   sentence ends first; a single sentence longer than the cap is
+   split at a comma, then at a space — never mid-word. Short
+   messages come back as a single chunk, unchanged. */
+const CHUNK_MAX = 220;
+function splitMessage(text) {
+  if (text.length <= CHUNK_MAX) {
+    return [text];
+  }
+  const sentences = text.match(/[^.!?]+[.!?]+["']?\s*|[^.!?]+$/g) || [text];
+  const chunks = [];
+  let current = "";
+  sentences.forEach(function (sentence) {
+    let s = sentence;
+    while (s.length > CHUNK_MAX) {
+      let cut = s.lastIndexOf(", ", CHUNK_MAX);
+      if (cut < CHUNK_MAX * 0.4) {
+        cut = s.lastIndexOf(" ", CHUNK_MAX);
+      }
+      if (cut <= 0) {
+        cut = CHUNK_MAX;
+      }
+      if (current) {
+        chunks.push(current);
+        current = "";
+      }
+      chunks.push(s.slice(0, cut + (s[cut] === "," ? 1 : 0)).trim());
+      s = s.slice(cut + 1).trim();
+    }
+    if ((current + " " + s).trim().length <= CHUNK_MAX) {
+      current = (current + " " + s).trim();
+    } else {
+      if (current) {
+        chunks.push(current);
+      }
+      current = s.trim();
+    }
+  });
+  if (current) {
+    chunks.push(current);
+  }
+  return chunks.filter(function (c) { return c.length > 0; });
+}
+
 /* Message thread — chat-style bubbles. Muse left, Jeremy right,
-   each with a small time label. Missing/empty thread renders an
-   empty list so older data.json copies never break the dashboard. */
+   each with a small time label. Long messages render as a run of
+   chunk bubbles (sender label on the first, a "CONTINUED" tick on
+   the rest, the time on the last) so they read in small pieces.
+   Missing/empty thread renders an empty list so older data.json
+   copies never break the dashboard. */
 function renderThread(thread) {
   const list = document.getElementById("threadList");
   if (!list) {
@@ -248,29 +349,40 @@ function renderThread(thread) {
     if (!msg || typeof msg.text !== "string") {
       return;
     }
-    const row = document.createElement("div");
-    row.className = "msg-row " + (msg.from === "jeremy" ? "msg-jeremy" : "msg-muse");
+    const fromJeremy = msg.from === "jeremy";
+    const chunks = splitMessage(msg.text);
+    chunks.forEach(function (chunk, idx) {
+      const row = document.createElement("div");
+      row.className = "msg-row " + (fromJeremy ? "msg-jeremy" : "msg-muse") +
+        (idx > 0 ? " msg-cont" : "");
 
-    if (msg.from !== "jeremy") {
-      const sender = document.createElement("div");
-      sender.className = "msg-sender";
-      sender.textContent = "Muse";
-      row.appendChild(sender);
-    }
+      if (idx === 0 && !fromJeremy) {
+        const sender = document.createElement("div");
+        sender.className = "msg-sender";
+        sender.textContent = "Muse";
+        row.appendChild(sender);
+      }
+      if (idx > 0 && !fromJeremy) {
+        const mark = document.createElement("div");
+        mark.className = "msg-cont-mark";
+        mark.textContent = "CONTINUED";
+        row.appendChild(mark);
+      }
 
-    const bubble = document.createElement("div");
-    bubble.className = "msg-bubble";
-    bubble.textContent = msg.text;
-    row.appendChild(bubble);
+      const bubble = document.createElement("div");
+      bubble.className = "msg-bubble";
+      bubble.textContent = chunk;
+      row.appendChild(bubble);
 
-    if (msg.time) {
-      const time = document.createElement("div");
-      time.className = "msg-time";
-      time.textContent = msg.time;
-      row.appendChild(time);
-    }
+      if (idx === chunks.length - 1 && msg.time) {
+        const time = document.createElement("div");
+        time.className = "msg-time";
+        time.textContent = msg.time;
+        row.appendChild(time);
+      }
 
-    list.appendChild(row);
+      list.appendChild(row);
+    });
   });
   /* Keep the newest message in view. */
   list.scrollTop = list.scrollHeight;
@@ -340,8 +452,9 @@ document.addEventListener("keydown", function (event) {
 /* ---------- Go ---------- */
 renderDashboard();
 refreshData().then(function () {
-  /* Start focus on the first decision button when one is showing,
-     so a pinch answers immediately; otherwise on Refresh. */
+  /* Start focus on the first decision button when one is showing
+     (a pinch there only arms it — a second pinch on it sends);
+     otherwise on Refresh. */
   const firstBtn = document.querySelector(".decision-btn");
   if (firstBtn) {
     firstBtn.focus();
