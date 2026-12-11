@@ -1,15 +1,32 @@
 "use strict";
 
-/* Build 12-08 (Dec 11, 2026): visuals reverted to the pre-12-07
-   look at Jeremy's word (the cream/green/gold restyle was too
-   sweeping); body text runs slightly smaller so more fits the
-   display. UNCHANGED from 12-07, kept on purpose:
-   - Decision cards are TWO-STEP: a first tap only arms (selects)
-     an option; a second tap on the SAME option sends it. A stray
-     tap can never answer a card on its own (Jeremy's directive
-     after a misclick answered a health check-in for him).
-   - Long thread messages split into clean sentence-aligned
-     chunks so they read in small pieces on the small display. */
+/* Build 12-09 (Dec 11, 2026): Muse-app parity + small-screen
+   usability, WITHOUT touching the 12-08 look Jeremy approved.
+   What this build adds:
+   - Bottom tab bar (Chat / Feed) and a Feed view: stories load
+     from feed.json next to the app; a pinch on a story opens it
+     in the Reader.
+   - Messages take focus; ONE pinch on a message opens its
+     options: Read (paged Reader), Reply (quick replies), 👍/❤️
+     reactions, Jump to latest, Close. Replies and reactions ride
+     the same FormSubmit channel as decision answers.
+   - Reader (Style A / Pages): one chunk per page, Prev/Next.
+   - Header status is data-driven (data.json statusText/busy) so
+     the lens reflects what Muse is actually doing.
+   - Decision sends are OPTIMISTIC: the second tap confirms on
+     screen immediately ("Answer sent to Muse ✓") instead of
+     hanging on "Sending…" for the 60–75 s FormSubmit sometimes
+     takes. The POST continues in the background; if it fails,
+     the answer is kept in a local pending queue and retried on
+     the next open/refresh until FormSubmit confirms it — and a
+     decision that still can't be delivered is restored to the
+     card so it can be answered again. (FormSubmit latency was
+     the parked defect from 12-07; the wait is gone, the delivery
+     guarantee is kept by the retry queue.)
+   Kept exactly as 12-08 had them: the dark palette, the two-step
+   decision confirm (first tap arms, second tap sends), and
+   sentence-aligned message chunking (cap eased 220 -> 200 chars
+   so a chunk fits the lens thread without scrolling). */
 
 /* ============================================================
    Muse Today — data
@@ -36,18 +53,20 @@ const MUSE_DATA = {
    refreshData() replaces it with the fetched data.json copy. */
 let currentData = null;
 
-/* ---------- Decision answers ----------
-   A decision card's answer travels back to Muse by email:
-   the app POSTs to FormSubmit's AJAX endpoint (alias form —
-   the random string stands in for Muse's own Muse Mail
+/* ---------- Sending answers / replies / reactions ----------
+   Everything Jeremy sends from the lens travels back to Muse
+   by email: the app POSTs to FormSubmit's AJAX endpoint (alias
+   form — the random string stands in for Muse's own Muse Mail
    address, jeremy-runnels-muse@muse.ai, so the address itself
    never appears in this public page). FormSubmit emails each
    submission to that inbox; Muse reads it in the inbox sweep
-   and acts on the answer. The answered decision's id is kept in
+   and acts on it. The answered decision's id is kept in
    localStorage so the app shows the answered state on reopen
-   instead of asking again. */
+   instead of asking again; undelivered submissions wait in the
+   pending queue (PENDING_KEY) and are retried automatically. */
 const FORM_ENDPOINT = "https://formsubmit.co/ajax/b83bdf5c6b54387c997c127c44648683";
 const ANSWERED_KEY = "museTodayAnsweredDecision";
+const PENDING_KEY = "museTodayPendingSends";
 
 /* Fallback chain: a localStorage stash if present, else the
    built-in placeholder object. */
@@ -85,26 +104,165 @@ async function fetchLiveData() {
 }
 
 /* Refresh the on-screen data: live data.json first, placeholder
-   fallback if the fetch fails. Runs on load and on Refresh. */
+   fallback if the fetch fails. Runs on load and on Refresh.
+   Also gives the pending-send queue another delivery attempt. */
 async function refreshData() {
   const live = await fetchLiveData();
   currentData = live || loadData();
   renderDashboard();
+  flushPending();
 }
+
+/* ---------- Submission delivery (optimistic + retry queue) ---------- */
+
+/* One POST attempt to the form endpoint. Resolves true only when
+   FormSubmit confirms success. A 20 s ceiling keeps a hung
+   request from dangling forever — a timeout counts as "not
+   confirmed" and the payload stays queued for retry. */
+async function postSubmission(body) {
+  let controller = null;
+  let timer = null;
+  try {
+    if (typeof AbortController !== "undefined") {
+      controller = new AbortController();
+      timer = setTimeout(function () { controller.abort(); }, 20000);
+    }
+    const response = await fetch(FORM_ENDPOINT, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify(body),
+      signal: controller ? controller.signal : undefined
+    });
+    if (response.ok) {
+      const result = await response.json().catch(function () { return null; });
+      return !!(result && (result.success === true || result.success === "true"));
+    }
+  } catch (e) {
+    /* network error / timeout — not confirmed */
+  } finally {
+    if (timer) {
+      clearTimeout(timer);
+    }
+  }
+  return false;
+}
+
+function readPending() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(PENDING_KEY) || "[]");
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function writePending(list) {
+  try {
+    localStorage.setItem(PENDING_KEY, JSON.stringify(list));
+  } catch (e) {
+    /* storage unavailable — the on-screen state still stands */
+  }
+}
+
+function queuePending(body) {
+  const list = readPending();
+  list.push(body);
+  writePending(list);
+}
+
+/* Send now; if FormSubmit doesn't confirm, queue for retry.
+   The caller has already updated the UI optimistically. */
+function deliver(body) {
+  postSubmission(body).then(function (ok) {
+    if (!ok) {
+      queuePending(body);
+    }
+  });
+}
+
+/* Retry everything still queued. A decision answer that fails
+   its retry is un-answered on screen (the card comes back with
+   a "couldn't send" note) so Jeremy can answer it again —
+   nothing is ever silently lost. */
+let flushing = false;
+async function flushPending() {
+  if (flushing) {
+    return;
+  }
+  const list = readPending();
+  if (!list.length) {
+    return;
+  }
+  flushing = true;
+  const remaining = [];
+  for (const body of list) {
+    const ok = await postSubmission(body);
+    if (!ok) {
+      remaining.push(body);
+      if (body && body.decision_id) {
+        restoreFailedDecision(body.decision_id);
+      }
+    }
+  }
+  writePending(remaining);
+  flushing = false;
+}
+
+/* Undo the optimistic answered state for one decision after a
+   failed retry, so its card asks again. */
+function restoreFailedDecision(decisionId) {
+  try {
+    const raw = localStorage.getItem(ANSWERED_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.id === decisionId) {
+        localStorage.removeItem(ANSWERED_KEY);
+        sendFailedNote = true;
+        renderDashboard();
+      }
+    }
+  } catch (e) {
+    /* nothing to restore */
+  }
+}
+
+/* Set when a queued decision answer failed delivery; the card
+   shows the note once so he knows to answer again. */
+let sendFailedNote = false;
 
 /* ---------- Rendering ---------- */
 
 function renderDashboard() {
   const versionEl = document.getElementById("versionTag");
   if (versionEl) {
-    versionEl.textContent = "12-08";
+    versionEl.textContent = "12-09";
   }
   const data = currentData || loadData();
   document.getElementById("nextTitle").textContent = data.nextJob.title;
   document.getElementById("nextDetail").textContent = data.nextJob.detail;
   document.getElementById("weatherText").textContent = data.weather;
+  renderStatus(data);
   renderDecision(data);
   renderThread(data.thread);
+}
+
+/* Header status — mirrors what Muse is actually doing, from
+   data.json: statusText names it ("Working on your closeouts",
+   "All caught up"); busy=true turns the dot gold while Muse is
+   working, green when present/idle. Absent fields keep the
+   original "Here with you". */
+function renderStatus(data) {
+  const textEl = document.getElementById("statusText");
+  if (textEl && typeof data.statusText === "string" && data.statusText) {
+    textEl.textContent = data.statusText;
+  }
+  const dot = document.getElementById("statusDot");
+  if (dot) {
+    dot.classList.toggle("busy", data.busy === true);
+  }
 }
 
 /* The option currently ARMED (selected by a first tap) on the
@@ -120,7 +278,7 @@ let armedOption = null;
 
    TWO-STEP CONFIRM (build 12-07, Jeremy's directive Dec 11,
    2026): a single tap on an option only arms it — the button
-   fills green and the status line names what a second tap will
+   fills cream and the status line names what a second tap will
    send. A second tap on that same option sends the answer.
    Tapping a different option moves the arm. No single tap, and
    no focus landing on a button, can ever submit an answer. */
@@ -187,6 +345,11 @@ function renderDecision(data) {
     return;
   }
 
+  if (sendFailedNote) {
+    sendFailedNote = false;
+    statusEl.textContent = "Couldn't send last time — tap your answer again";
+  }
+
   card.options.slice(0, 3).forEach(function (option) {
     if (typeof option !== "string") {
       return;
@@ -204,8 +367,7 @@ function renderDecision(data) {
 
 /* One tap on a decision option. First tap arms the option (and
    disarms any other); a tap on the already-armed option is the
-   deliberate confirm and submits. While a send is in flight the
-   buttons are disabled, so taps land nowhere. */
+   deliberate confirm and submits. */
 function handleOptionTap(card, option, optionsEl, statusEl) {
   if (armedOption !== option) {
     armedOption = option;
@@ -220,70 +382,41 @@ function handleOptionTap(card, option, optionsEl, statusEl) {
   submitAnswer(card, option);
 }
 
-/* POST one answer to the form endpoint. Buttons disable while
-   sending; success stores the answered id and shows the
-   confirmation; failure re-enables so he can try again. */
-async function submitAnswer(card, option) {
+/* Confirm a decision answer. OPTIMISTIC (build 12-09): the
+   confirmation shows the moment he confirms — no "Sending…"
+   wait — and the POST runs in the background via deliver(),
+   which queues a retry if FormSubmit doesn't confirm. */
+function submitAnswer(card, option) {
   const optionsEl = document.getElementById("decisionOptions");
   const statusEl = document.getElementById("decisionStatus");
-  const buttons = optionsEl ? optionsEl.querySelectorAll("button") : [];
-  buttons.forEach(function (b) { b.disabled = true; });
-  if (statusEl) {
-    statusEl.textContent = "Sending…";
-  }
-
-  let sent = false;
   try {
-    const response = await fetch(FORM_ENDPOINT, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Accept": "application/json"
-      },
-      body: JSON.stringify({
-        _subject: "Muse Today decision answer — " + card.id,
-        _template: "table",
-        decision_id: card.id,
-        question: card.question,
-        answer: option,
-        answered_at: new Date().toISOString()
-      })
-    });
-    if (response.ok) {
-      const result = await response.json().catch(function () { return null; });
-      sent = !!(result && (result.success === true || result.success === "true"));
-    }
+    localStorage.setItem(ANSWERED_KEY, JSON.stringify({
+      id: card.id,
+      option: option,
+      at: new Date().toISOString()
+    }));
   } catch (e) {
-    sent = false;
+    /* storage unavailable — the confirmation below still shows */
   }
-
-  if (sent) {
-    try {
-      localStorage.setItem(ANSWERED_KEY, JSON.stringify({
-        id: card.id,
-        option: option,
-        at: new Date().toISOString()
-      }));
-    } catch (e) {
-      /* storage unavailable — the confirmation below still shows */
-    }
-    if (optionsEl) {
-      optionsEl.textContent = "";
-    }
-    const hintEl = document.getElementById("decisionHint");
-    if (hintEl) {
-      hintEl.textContent = "";
-    }
-    armedOption = null;
-    if (statusEl) {
-      statusEl.textContent = "Answer sent to Muse ✓";
-    }
-  } else {
-    buttons.forEach(function (b) { b.disabled = false; });
-    if (statusEl) {
-      statusEl.textContent = "Couldn't send — try again";
-    }
+  if (optionsEl) {
+    optionsEl.textContent = "";
   }
+  const hintEl = document.getElementById("decisionHint");
+  if (hintEl) {
+    hintEl.textContent = "";
+  }
+  armedOption = null;
+  if (statusEl) {
+    statusEl.textContent = "Answer sent to Muse ✓";
+  }
+  deliver({
+    _subject: "Muse Today decision answer — " + card.id,
+    _template: "table",
+    decision_id: card.id,
+    question: card.question,
+    answer: option,
+    answered_at: new Date().toISOString()
+  });
 }
 
 /* Split one long message into readable chunks for the small
@@ -291,7 +424,7 @@ async function submitAnswer(card, option) {
    sentence ends first; a single sentence longer than the cap is
    split at a comma, then at a space — never mid-word. Short
    messages come back as a single chunk, unchanged. */
-const CHUNK_MAX = 220;
+const CHUNK_MAX = 200;
 function splitMessage(text) {
   if (text.length <= CHUNK_MAX) {
     return [text];
@@ -335,6 +468,8 @@ function splitMessage(text) {
    each with a small time label. Long messages render as a run of
    chunk bubbles (sender label on the first, a "CONTINUED" tick on
    the rest, the time on the last) so they read in small pieces.
+   The FIRST row of each message takes focus; one pinch on it
+   opens that message's options (Read / Reply / react / Latest).
    Missing/empty thread renders an empty list so older data.json
    copies never break the dashboard. */
 function renderThread(thread) {
@@ -356,6 +491,23 @@ function renderThread(thread) {
       const row = document.createElement("div");
       row.className = "msg-row " + (fromJeremy ? "msg-jeremy" : "msg-muse") +
         (idx > 0 ? " msg-cont" : "");
+
+      if (idx === 0) {
+        row.tabIndex = 0;
+        row.setAttribute("role", "button");
+        row.setAttribute("aria-label",
+          (fromJeremy ? "Your message" : "Message from Claude") +
+          " — pinch for options");
+        row.addEventListener("click", function () {
+          openMessageOptions(msg, row);
+        });
+        row.addEventListener("keydown", function (event) {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openMessageOptions(msg, row);
+          }
+        });
+      }
 
       if (idx === 0 && !fromJeremy) {
         const sender = document.createElement("div");
@@ -388,6 +540,379 @@ function renderThread(thread) {
   /* Keep the newest message in view. */
   list.scrollTop = list.scrollHeight;
 }
+
+/* Jump to the newest message and put focus on it — the dock
+   "Latest" button and the sheet's "Jump to latest" both land
+   here. In the normal focus flow, never a floating pill. */
+function jumpToLatest() {
+  const list = document.getElementById("threadList");
+  if (!list) {
+    return;
+  }
+  list.scrollTop = list.scrollHeight;
+  const rows = list.querySelectorAll(".msg-row[tabindex]");
+  const last = rows[rows.length - 1];
+  if (last) {
+    last.focus();
+  }
+}
+
+/* ---------- Feed view ---------- */
+
+let feedUnits = null;
+let feedLoaded = false;
+
+/* Feed stories live in feed.json next to the app (written from
+   the same units the Muse app Feed shows). Optional: if the
+   file is missing or empty, the Feed tab shows a quiet note —
+   the tab itself is always there, like the phone app. */
+async function fetchFeed() {
+  try {
+    const response = await fetch("feed.json?ts=" + Date.now(), { cache: "no-store" });
+    if (!response.ok) {
+      return null;
+    }
+    const parsed = await response.json();
+    const units = Array.isArray(parsed) ? parsed : parsed && parsed.units;
+    if (Array.isArray(units)) {
+      return units.filter(function (u) {
+        return u && typeof u.title === "string";
+      });
+    }
+  } catch (e) {
+    /* fall through — placeholder renders */
+  }
+  return null;
+}
+
+async function loadFeed() {
+  if (!feedLoaded) {
+    feedLoaded = true;
+    const units = await fetchFeed();
+    feedUnits = units || [];
+    renderFeed();
+  }
+}
+
+function renderFeed() {
+  const list = document.getElementById("feedList");
+  if (!list) {
+    return;
+  }
+  list.textContent = "";
+  if (!feedUnits || !feedUnits.length) {
+    const empty = document.createElement("div");
+    empty.className = "feed-empty";
+    empty.textContent = "Your Feed syncs here from the Muse app — nothing new right now.";
+    list.appendChild(empty);
+    return;
+  }
+  feedUnits.forEach(function (unit) {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "feed-card";
+    const kickerText = [unit.day, unit.kicker || unit.category]
+      .filter(function (s) { return typeof s === "string" && s; })
+      .join(" · ");
+    if (kickerText) {
+      const kicker = document.createElement("div");
+      kicker.className = "feed-kicker";
+      kicker.textContent = kickerText;
+      card.appendChild(kicker);
+    }
+    const title = document.createElement("div");
+    title.className = "feed-title";
+    title.textContent = unit.title;
+    card.appendChild(title);
+    if (typeof unit.why === "string" && unit.why) {
+      const why = document.createElement("div");
+      why.className = "feed-why";
+      why.textContent = unit.why;
+      card.appendChild(why);
+    }
+    card.addEventListener("click", function () {
+      const bodyText = typeof unit.body === "string" ? unit.body : "";
+      const full = (unit.why ? unit.why + "\n\n" : "") + stripMarkdown(bodyText);
+      openReader(unit.title, full || unit.title, card);
+    });
+    list.appendChild(card);
+  });
+}
+
+/* Feed bodies arrive as light markdown from the Feed pipeline;
+   the lens reads plain text. */
+function stripMarkdown(text) {
+  return text
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/\*([^*]+)\*/g, "$1")
+    .replace(/^#{1,6}\s+/gm, "")
+    .replace(/`([^`]+)`/g, "$1");
+}
+
+/* ---------- Views / tab bar ---------- */
+
+let currentView = "chat";
+
+function showView(name, moveFocus) {
+  currentView = name;
+  const chatView = document.getElementById("chatView");
+  const feedView = document.getElementById("feedView");
+  const tabChat = document.getElementById("tabChat");
+  const tabFeed = document.getElementById("tabFeed");
+  if (chatView) chatView.hidden = name !== "chat";
+  if (feedView) feedView.hidden = name !== "feed";
+  if (tabChat) {
+    tabChat.classList.toggle("active", name === "chat");
+    tabChat.setAttribute("aria-selected", name === "chat" ? "true" : "false");
+  }
+  if (tabFeed) {
+    tabFeed.classList.toggle("active", name === "feed");
+    tabFeed.setAttribute("aria-selected", name === "feed" ? "true" : "false");
+  }
+  if (name === "feed") {
+    loadFeed();
+  }
+  if (moveFocus) {
+    const target = name === "feed"
+      ? document.querySelector(".feed-card") || tabFeed
+      : document.querySelector(".decision-btn") ||
+        document.querySelector(".msg-row[tabindex]") ||
+        document.getElementById("refreshBtn");
+    if (target) {
+      target.focus();
+    }
+  }
+}
+
+/* ---------- Options sheet ---------- */
+
+let sheetInvoker = null;
+
+/* Generic sheet: a title + a stack of big buttons. Focus moves
+   to the first button on open and back to the invoker on close,
+   so focus is never lost or trapped. */
+function openSheet(title, buttons, invoker) {
+  const overlay = document.getElementById("sheetOverlay");
+  const titleEl = document.getElementById("sheetTitle");
+  const box = document.getElementById("sheetButtons");
+  if (!overlay || !titleEl || !box) {
+    return;
+  }
+  sheetInvoker = invoker || document.activeElement;
+  titleEl.textContent = title;
+  box.textContent = "";
+  buttons.forEach(function (spec) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "sheet-btn";
+    btn.textContent = spec.label;
+    btn.addEventListener("click", function () {
+      spec.onPick();
+    });
+    box.appendChild(btn);
+  });
+  overlay.hidden = false;
+  const first = box.querySelector("button");
+  if (first) {
+    first.focus();
+  }
+}
+
+function closeSheet() {
+  const overlay = document.getElementById("sheetOverlay");
+  if (overlay) {
+    overlay.hidden = true;
+  }
+  if (sheetInvoker && document.contains(sheetInvoker)) {
+    sheetInvoker.focus();
+  }
+  sheetInvoker = null;
+}
+
+function sheetIsOpen() {
+  const overlay = document.getElementById("sheetOverlay");
+  return !!(overlay && !overlay.hidden);
+}
+
+/* Brief "Sent ✓" inside the sheet, then close — used by quick
+   replies and reactions (both optimistic, like decisions). */
+function sheetConfirmAndClose(text) {
+  const box = document.getElementById("sheetButtons");
+  if (box) {
+    box.textContent = "";
+    const status = document.createElement("div");
+    status.className = "sheet-status";
+    status.textContent = text;
+    box.appendChild(status);
+  }
+  setTimeout(closeSheet, 900);
+}
+
+/* The options for one message — the Muse-app set: Read, Reply,
+   reactions, plus Jump to latest (Jeremy's standing rule: jump-
+   to-latest lives in every message's options). */
+function openMessageOptions(msg, row) {
+  const fromJeremy = msg.from === "jeremy";
+  const who = fromJeremy ? "You" : "Muse";
+  const excerpt = msg.text.length > 60 ? msg.text.slice(0, 60) + "…" : msg.text;
+  openSheet(who + (msg.time ? " · " + msg.time : ""), [
+    {
+      label: "Read",
+      onPick: function () {
+        closeSheet();
+        openReader(who + (msg.time ? " · " + msg.time : ""), msg.text, row);
+      }
+    },
+    {
+      label: "Reply",
+      onPick: function () {
+        openQuickReplies(msg, row);
+      }
+    },
+    {
+      label: "👍 React",
+      onPick: function () {
+        sendReaction("👍", msg);
+        sheetConfirmAndClose("Reaction sent to Muse ✓");
+      }
+    },
+    {
+      label: "❤️ React",
+      onPick: function () {
+        sendReaction("❤️", msg);
+        sheetConfirmAndClose("Reaction sent to Muse ✓");
+      }
+    },
+    {
+      label: "Jump to latest",
+      onPick: function () {
+        closeSheet();
+        jumpToLatest();
+      }
+    },
+    {
+      label: "Close",
+      onPick: function () {
+        closeSheet();
+      }
+    }
+  ], row);
+  const titleEl = document.getElementById("sheetTitle");
+  if (titleEl) {
+    titleEl.textContent = who + (msg.time ? " · " + msg.time : "") + " — " + excerpt;
+  }
+}
+
+const QUICK_REPLIES = ["Got it", "Yes", "No", "Thanks"];
+
+function openQuickReplies(msg, row) {
+  const buttons = QUICK_REPLIES.map(function (reply) {
+    return {
+      label: "Reply: " + reply,
+      onPick: function () {
+        deliver({
+          _subject: "Muse Today quick reply",
+          _template: "table",
+          type: "quick_reply",
+          reply: reply,
+          in_response_to: msg.text.slice(0, 200),
+          answered_at: new Date().toISOString()
+        });
+        sheetConfirmAndClose("Reply sent to Muse ✓");
+      }
+    };
+  });
+  buttons.push({
+    label: "‹ Back",
+    onPick: function () {
+      openMessageOptions(msg, row);
+    }
+  });
+  openSheet("Reply to Muse", buttons, row);
+}
+
+function sendReaction(reaction, msg) {
+  deliver({
+    _subject: "Muse Today reaction",
+    _template: "table",
+    type: "reaction",
+    reaction: reaction,
+    in_response_to: msg.text.slice(0, 200),
+    answered_at: new Date().toISOString()
+  });
+}
+
+/* ---------- Reader (Style A — Pages) ---------- */
+
+const reader = {
+  chunks: [],
+  idx: 0,
+  invoker: null
+};
+
+function openReader(title, text, invoker) {
+  const overlay = document.getElementById("readerOverlay");
+  if (!overlay) {
+    return;
+  }
+  reader.chunks = splitMessage(text);
+  if (!reader.chunks.length) {
+    reader.chunks = [text];
+  }
+  reader.idx = 0;
+  reader.invoker = invoker || document.activeElement;
+  document.getElementById("readerTitle").textContent = title;
+  overlay.hidden = false;
+  renderReaderPage();
+  const next = document.getElementById("readerNext");
+  const done = document.getElementById("readerDone");
+  if (next && !next.disabled) {
+    next.focus();
+  } else if (done) {
+    done.focus();
+  }
+}
+
+function renderReaderPage() {
+  const textEl = document.getElementById("readerText");
+  const pageEl = document.getElementById("readerPage");
+  const prev = document.getElementById("readerPrev");
+  const next = document.getElementById("readerNext");
+  if (textEl) {
+    textEl.textContent = reader.chunks[reader.idx] || "";
+    textEl.scrollTop = 0;
+  }
+  if (pageEl) {
+    pageEl.textContent = reader.chunks.length > 1
+      ? "Page " + (reader.idx + 1) + " of " + reader.chunks.length
+      : "";
+  }
+  if (prev) {
+    prev.disabled = reader.idx <= 0;
+  }
+  if (next) {
+    next.disabled = reader.idx >= reader.chunks.length - 1;
+  }
+}
+
+function closeReader() {
+  const overlay = document.getElementById("readerOverlay");
+  if (overlay) {
+    overlay.hidden = true;
+  }
+  if (reader.invoker && document.contains(reader.invoker)) {
+    reader.invoker.focus();
+  }
+  reader.invoker = null;
+}
+
+function readerIsOpen() {
+  const overlay = document.getElementById("readerOverlay");
+  return !!(overlay && !overlay.hidden);
+}
+
+/* ---------- Clock ---------- */
 
 /* Clock — always 12-hour with AM/PM. Updates once per second while visible. */
 function renderClock() {
@@ -438,15 +963,50 @@ window.addEventListener("pagehide", stopClock);
 /* ---------- Input ----------
    D-pad (Neural Band / captouch) arrives as arrow-key focus movement;
    a pinch arrives as Enter / click on the focused element.
-   The Back gesture (thumb + middle finger, or Escape) maps to history.back(). */
+   The Back gesture (thumb + middle finger, or Escape) closes an
+   open sheet or reader first; with nothing open it maps to
+   history.back(), as before. */
 document.getElementById("refreshBtn").addEventListener("click", function () {
   refreshData();
   renderClock();
 });
+document.getElementById("latestBtn").addEventListener("click", function () {
+  jumpToLatest();
+});
+document.getElementById("tabChat").addEventListener("click", function () {
+  showView("chat", true);
+});
+document.getElementById("tabFeed").addEventListener("click", function () {
+  showView("feed", true);
+});
+document.getElementById("readerPrev").addEventListener("click", function () {
+  if (reader.idx > 0) {
+    reader.idx -= 1;
+    renderReaderPage();
+  }
+});
+document.getElementById("readerNext").addEventListener("click", function () {
+  if (reader.idx < reader.chunks.length - 1) {
+    reader.idx += 1;
+    renderReaderPage();
+    if (reader.idx >= reader.chunks.length - 1) {
+      document.getElementById("readerDone").focus();
+    }
+  }
+});
+document.getElementById("readerDone").addEventListener("click", function () {
+  closeReader();
+});
 
 document.addEventListener("keydown", function (event) {
   if (event.key === "Escape") {
-    history.back();
+    if (readerIsOpen()) {
+      closeReader();
+    } else if (sheetIsOpen()) {
+      closeSheet();
+    } else {
+      history.back();
+    }
   }
 });
 

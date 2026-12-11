@@ -9,7 +9,7 @@
   <meta name="mrbd-web-app-capable" content="yes">
   <title>Muse</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
   <main class="screen" aria-label="Muse chat">
@@ -26,45 +26,95 @@
       </div>
       <div class="header-text">
         <div class="header-name">Muse <span id="versionTag"></span></div>
-        <div class="header-status"><span class="status-dot"></span>Here with you</div>
+        <div class="header-status"><span class="status-dot" id="statusDot"></span><span id="statusText">Here with you</span></div>
       </div>
       <div class="header-clock">
         <span id="clock">--:--</span> <span id="clockAmpm"></span>
       </div>
     </header>
 
-    <div class="date-line" id="dateLine">—</div>
+    <!-- ============ CHAT VIEW ============ -->
+    <section class="view" id="chatView" aria-label="Chat">
+      <div class="date-line" id="dateLine">—</div>
 
-    <!-- Next up strip -->
-    <section class="next-strip" aria-label="Next job or appointment">
-      <span class="strip-label">NEXT UP</span>
-      <span class="strip-title" id="nextTitle">—</span>
-      <span class="strip-detail" id="nextDetail">—</span>
+      <!-- Next up strip -->
+      <section class="next-strip" aria-label="Next job or appointment">
+        <span class="strip-label">NEXT UP</span>
+        <span class="strip-title" id="nextTitle">—</span>
+        <span class="strip-detail" id="nextDetail">—</span>
+      </section>
+
+      <!-- Decision card — styled like the decision cards in the Muse chat -->
+      <section class="decision-card" id="decisionCard" aria-label="Decision waiting">
+        <div class="card-label">DECISION WAITING</div>
+        <div class="decision-text" id="decisionText"></div>
+        <div class="decision-question" id="decisionQuestion"></div>
+        <div class="decision-note" id="decisionNote"></div>
+        <div class="decision-options" id="decisionOptions"></div>
+        <div class="decision-hint" id="decisionHint"></div>
+        <div class="decision-status" id="decisionStatus" role="status"></div>
+      </section>
+
+      <!-- Conversation thread — the main surface, like the Muse chat.
+           A message row takes focus; one pinch on it opens its options. -->
+      <section class="thread-wrap" aria-label="Messages with Muse">
+        <div class="thread-list" id="threadList"></div>
+      </section>
+
+      <!-- Footer: weather + jump-to-latest + refresh -->
+      <footer class="footer-bar">
+        <div class="weather-line"><span class="strip-label">WEATHER</span> <span id="weatherText">—</span></div>
+        <button class="dock-btn" id="latestBtn" type="button">Latest</button>
+        <button class="dock-btn" id="refreshBtn" type="button">Refresh</button>
+      </footer>
     </section>
 
-    <!-- Decision card — styled like the decision cards in the Muse chat -->
-    <section class="decision-card" id="decisionCard" aria-label="Decision waiting">
-      <div class="card-label">DECISION WAITING</div>
-      <div class="decision-text" id="decisionText"></div>
-      <div class="decision-question" id="decisionQuestion"></div>
-      <div class="decision-note" id="decisionNote"></div>
-      <div class="decision-options" id="decisionOptions"></div>
-      <div class="decision-hint" id="decisionHint"></div>
-      <div class="decision-status" id="decisionStatus" role="status"></div>
+    <!-- ============ FEED VIEW ============ -->
+    <section class="view" id="feedView" aria-label="Feed" hidden>
+      <div class="feed-head">Your Feed — tap a story to read it</div>
+      <section class="feed-wrap" aria-label="Feed stories">
+        <div class="feed-list" id="feedList"></div>
+      </section>
     </section>
 
-    <!-- Conversation thread — the main surface, like the Muse chat -->
-    <section class="thread-wrap" aria-label="Messages with Muse">
-      <div class="thread-list" id="threadList"></div>
-    </section>
+    <!-- Bottom tab bar — exactly two tabs, like the Muse app:
+         Chat and Feed. Real buttons in normal focus order. -->
+    <nav class="tab-bar" aria-label="Views">
+      <button class="tab-btn active" id="tabChat" type="button" aria-selected="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H9l-5 4V6a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span>Chat</span>
+      </button>
+      <button class="tab-btn" id="tabFeed" type="button" aria-selected="false">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 9h8M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>Feed</span>
+      </button>
+    </nav>
 
-    <!-- Footer: weather + refresh -->
-    <footer class="footer-bar">
-      <div class="weather-line"><span class="strip-label">WEATHER</span> <span id="weatherText">—</span></div>
-      <button class="refresh-btn" id="refreshBtn" type="button">Refresh</button>
-    </footer>
+    <!-- Message options sheet — opened by one pinch on a message:
+         Read (paged reader), Reply (quick replies), reactions,
+         jump to latest, close. -->
+    <div class="overlay" id="sheetOverlay" hidden>
+      <div class="sheet-panel" role="dialog" aria-label="Message options">
+        <div class="sheet-title" id="sheetTitle">Message</div>
+        <div class="sheet-buttons" id="sheetButtons"></div>
+      </div>
+    </div>
+
+    <!-- Reader — Style A (Pages): one chunk per page, Prev/Next. -->
+    <div class="overlay" id="readerOverlay" hidden>
+      <div class="reader-panel" role="dialog" aria-label="Reader">
+        <div class="reader-title" id="readerTitle">Muse</div>
+        <div class="reader-text" id="readerText"></div>
+        <div class="reader-page" id="readerPage"></div>
+        <div class="reader-nav">
+          <button class="reader-btn" id="readerPrev" type="button">‹ Prev</button>
+          <button class="reader-btn" id="readerDone" type="button">Done</button>
+          <button class="reader-btn" id="readerNext" type="button">Next ›</button>
+        </div>
+      </div>
+    </div>
 
   </main>
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>
