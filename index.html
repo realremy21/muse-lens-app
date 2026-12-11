@@ -9,7 +9,7 @@
   <meta name="mrbd-web-app-capable" content="yes">
   <title>Muse</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
   <main class="screen" aria-label="Muse chat">
@@ -25,7 +25,7 @@
         </svg>
       </div>
       <div class="header-text">
-        <div class="header-name">Muse <span id="versionTag"></span></div>
+        <div class="header-name">Muse</div>
         <div class="header-status"><span class="status-dot" id="statusDot"></span><span id="statusText">Here with you</span></div>
       </div>
       <div class="header-clock">
@@ -33,15 +33,23 @@
       </div>
     </header>
 
+    <!-- Weather — one slim line under the header (build 12-10: it
+         used to be a chunky pill in the footer; the footer is the
+         composer now, like the phone app). -->
+    <div class="weather-strip"><span class="strip-label">WEATHER</span> <span id="weatherText">—</span></div>
+
     <!-- ============ CHAT VIEW ============ -->
     <section class="view" id="chatView" aria-label="Chat">
-      <div class="date-line" id="dateLine">—</div>
-
-      <!-- Next up strip -->
+      <!-- Next up strip — stacked full-width lines (build 12-10:
+           the two-column split truncated the job title). The date
+           now lives inside the thread as a divider, like the
+           phone app. -->
       <section class="next-strip" aria-label="Next job or appointment">
-        <span class="strip-label">NEXT UP</span>
-        <span class="strip-title" id="nextTitle">—</span>
-        <span class="strip-detail" id="nextDetail">—</span>
+        <div class="next-row1">
+          <span class="strip-label">NEXT UP</span>
+          <span class="strip-title" id="nextTitle">—</span>
+        </div>
+        <div class="strip-detail" id="nextDetail">—</div>
       </section>
 
       <!-- Decision card — styled like the decision cards in the Muse chat -->
@@ -61,17 +69,31 @@
         <div class="thread-list" id="threadList"></div>
       </section>
 
-      <!-- Footer: weather + jump-to-latest + refresh -->
-      <footer class="footer-bar">
-        <div class="weather-line"><span class="strip-label">WEATHER</span> <span id="weatherText">—</span></div>
-        <button class="dock-btn" id="latestBtn" type="button">Latest</button>
-        <button class="dock-btn" id="refreshBtn" type="button">Refresh</button>
+      <!-- Composer row — styled like the Muse phone app's
+           composer: a rounded pill with a send glyph, flanked by
+           the two dock actions (Latest / Refresh) as round
+           buttons. The pill can't take typed text on the glasses
+           (no keyboard/mic in a web app) — one tap on it opens
+           quick replies aimed at the newest message. -->
+      <footer class="composer-bar">
+        <button class="composer-icon-btn" id="latestBtn" type="button" aria-label="Jump to latest">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 4v13m0 0l-6-6m6 6l6-6M5 21h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="composer-pill" id="composerPill" type="button" aria-label="Reply to Muse with a quick reply">
+          <span class="composer-placeholder">Message Muse…</span>
+          <span class="composer-send" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 12L20 4l-4 8 4 8L4 12z" fill="currentColor" stroke="none"/><path d="M16 12H4" stroke="#26282c" stroke-width="1.6"/></svg>
+          </span>
+        </button>
+        <button class="composer-icon-btn" id="refreshBtn" type="button" aria-label="Refresh">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 3v4h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
       </footer>
     </section>
 
     <!-- ============ FEED VIEW ============ -->
     <section class="view" id="feedView" aria-label="Feed" hidden>
-      <div class="feed-head">Your Feed — tap a story to read it</div>
+      <div class="feed-head">Your Feed — tap a story to read it <span id="versionTag"></span></div>
       <section class="feed-wrap" aria-label="Feed stories">
         <div class="feed-list" id="feedList"></div>
       </section>
@@ -106,6 +128,7 @@
         <div class="reader-title" id="readerTitle">Muse</div>
         <div class="reader-text" id="readerText"></div>
         <div class="reader-page" id="readerPage"></div>
+        <button class="reader-reply-btn" id="readerReply" type="button" hidden>Message Muse about this</button>
         <div class="reader-nav">
           <button class="reader-btn" id="readerPrev" type="button">‹ Prev</button>
           <button class="reader-btn" id="readerDone" type="button">Done</button>
@@ -115,6 +138,6 @@
     </div>
 
   </main>
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>
