@@ -1,14 +1,20 @@
-/* Muse — Meta Ray-Ban Display Web App styles (build 12-07).
-   Design: the Muse phone app's look translated to the lens —
-   warm cream surfaces (#F4F1EA) with dark ink text, MHSC dark
-   green for Jeremy's bubbles and confirmed states, gold as the
-   accent. Built for an optical see-through display: dark text on
-   light chips, no low-contrast grays, larger type, wider line
-   spacing, shorter line lengths.
+/* Muse — Meta Ray-Ban Display Web App styles (build 12-08).
+   Build 12-08 (Dec 11, 2026): the pre-12-07 look restored at
+   Jeremy's word — the 12-07 cream/green/gold restyle is gone.
+   Kept from 12-07: the two-step confirm's armed state, the
+   hint line, and the CONTINUED chunk tick, all restyled in
+   this original palette. One tweak on top of the old look:
+   body text runs slightly smaller than the original sizes
+   (bubbles 18px -> 16px, card text 1px down) so more of the
+   conversation fits the small display at a glance.
+   Design: mirror the Muse chat — a conversation thread as the main
+   surface, Muse's cream avatar in the header, warm cream bubbles for
+   Jeremy, decision cards styled like the in-chat option cards.
    Display rules per Meta's Web Apps design constraints:
    - 600x600 canvas, 8dp safe margin (584x584 usable)
-   - Additive display: pure black (#000000) is transparent — page
-     background stays black; visible surfaces are solid chips
+   - Additive display: pure black (#000000) is transparent — page background stays black,
+     visible surfaces use dark gray #1C1E21
+   - Text: #FFFFFF primary, #E4E6EB secondary, #B0B3B8 muted (4.5:1 contrast minimum)
    - Focus-based D-pad navigation only — no cursor, no touch
 */
 
@@ -24,7 +30,7 @@ body {
   height: 600px;
   overflow: hidden;
   background: #000000; /* transparent on the additive display — the real world shows through */
-  color: #20242a;
+  color: #ffffff;
   font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
@@ -37,7 +43,7 @@ body {
   gap: 8px;
 }
 
-/* ---------- Chat header (floats over the transparent page) ---------- */
+/* ---------- Chat header ---------- */
 .chat-header {
   display: flex;
   align-items: center;
@@ -49,7 +55,7 @@ body {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: #f4f1ea;
+  background: #26282c;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -71,12 +77,12 @@ body {
 #versionTag {
   font-size: 12px;
   font-weight: 400;
-  color: #e4e6eb;
+  color: #b0b3b8;
 }
 
 .header-status {
   font-size: 14px;
-  color: #e4e6eb;
+  color: #b0b3b8;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -101,20 +107,20 @@ body {
 .header-clock #clockAmpm {
   font-size: 14px;
   font-weight: 600;
-  color: #e4e6eb;
+  color: #b0b3b8;
 }
 
 .date-line {
   text-align: center;
   font-size: 13px;
   letter-spacing: 1px;
-  color: #e4e6eb;
+  color: #b0b3b8;
   padding-bottom: 2px;
 }
 
 /* ---------- Next up strip ---------- */
 .next-strip {
-  background: #f4f1ea;
+  background: #1c1e21;
   border-radius: 14px;
   padding: 10px 16px;
   display: flex;
@@ -126,14 +132,14 @@ body {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 2px;
-  color: #6d5a1f; /* deep gold — readable on cream */
+  color: #b0b3b8;
   flex: none;
 }
 
 .strip-title {
   font-size: 20px;
   font-weight: 700;
-  color: #20242a;
+  color: #ffffff;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -141,7 +147,7 @@ body {
 
 .strip-detail {
   font-size: 15px;
-  color: #3c4148;
+  color: #e4e6eb;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -149,10 +155,10 @@ body {
 
 /* ---------- Decision card ---------- */
 .decision-card {
-  background: #f4f1ea;
-  border: 3px solid #d9a441; /* gold frame — this card needs a decision */
+  background: #1c1e21;
+  border: 2px solid #3a3f45;
   border-radius: 16px;
-  padding: 14px 16px;
+  padding: 12px 16px;
 }
 
 .decision-card:empty {
@@ -163,14 +169,14 @@ body {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 2px;
-  color: #6d5a1f;
+  color: #d9a441;
   margin-bottom: 5px;
 }
 
 .decision-text {
-  font-size: 19px;
-  line-height: 1.4;
-  color: #20242a;
+  font-size: 17px;
+  line-height: 1.3;
+  color: #ffffff;
 }
 
 .decision-text:empty {
@@ -178,10 +184,10 @@ body {
 }
 
 .decision-question {
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 700;
-  line-height: 1.3;
-  color: #20242a;
+  line-height: 1.25;
+  color: #ffffff;
 }
 
 .decision-question:empty {
@@ -189,10 +195,10 @@ body {
 }
 
 .decision-note {
-  font-size: 16px;
-  line-height: 1.4;
-  color: #3c4148;
-  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.3;
+  color: #e4e6eb;
+  margin-top: 3px;
 }
 
 .decision-note:empty {
@@ -202,8 +208,8 @@ body {
 .decision-options {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-top: 10px;
+  gap: 7px;
+  margin-top: 9px;
 }
 
 .decision-options:empty {
@@ -213,46 +219,53 @@ body {
 
 .decision-btn {
   width: 100%;
-  min-height: 56px;
-  padding: 12px 16px;
-  border: 2px solid #20242a;
+  min-height: 50px;
+  padding: 9px 14px;
+  border: 2px solid #4a4e54;
   border-radius: 14px;
-  background: #ffffff;
-  color: #20242a;
-  font-size: 19px;
+  background: #26282c;
+  color: #ffffff;
+  font-size: 17px;
   font-weight: 600;
-  line-height: 1.3;
+  line-height: 1.25;
   text-align: left;
   cursor: pointer;
 }
 
 .decision-btn:focus {
-  outline: 3px solid #d9a441;
-  outline-offset: 1px;
-  background: #fdfcf8;
+  outline: none;
+  border-color: #f4f1ea;
+  background: #33373d;
+  transform: scale(0.98);
 }
 
-/* Armed = selected by a first tap, NOT yet sent. A second tap on
-   this same button is what commits the answer. The deep-green
-   fill makes the armed state unmistakable at a glance. */
-.decision-btn.armed {
-  background: #1f4d2e;
-  border-color: #1f4d2e;
-  color: #f4f1ea;
+.decision-btn:active {
+  background: #33373d;
 }
 
 .decision-btn:disabled {
-  opacity: 0.55;
+  opacity: 0.5;
   cursor: default;
+}
+
+/* Armed = selected by a first tap, NOT yet sent (two-step
+   confirm, kept from build 12-07). A second tap on this same
+   button is what commits the answer. Styled as a full inversion
+   in this palette — cream fill, dark text — so the armed state
+   is unmistakable at a glance. */
+.decision-btn.armed {
+  background: #f4f1ea;
+  border-color: #f4f1ea;
+  color: #20242a;
 }
 
 /* Two-step hint under the options — always visible while a card
    is unanswered, so the interaction is never a mystery. */
 .decision-hint {
-  font-size: 14px;
-  line-height: 1.35;
-  color: #3c4148;
-  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.3;
+  color: #b0b3b8;
+  margin-top: 7px;
 }
 
 .decision-hint:empty {
@@ -261,11 +274,11 @@ body {
 }
 
 .decision-status {
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.35;
-  color: #1f6b3a;
-  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #7ee2a0;
+  margin-top: 7px;
 }
 
 .decision-status:empty {
@@ -277,7 +290,7 @@ body {
 .thread-wrap {
   flex: 1;
   min-height: 0;
-  background: #f4f1ea;
+  background: #141518;
   border-radius: 16px;
   padding: 12px 12px 6px 12px;
   display: flex;
@@ -295,7 +308,7 @@ body {
 .msg-row {
   display: flex;
   flex-direction: column;
-  max-width: 84%; /* shorter line lengths — easier to read at a glance */
+  max-width: 86%;
 }
 
 .msg-muse {
@@ -310,30 +323,29 @@ body {
 
 .msg-sender {
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.5px;
-  color: #4a4f45;
+  color: #b0b3b8;
   margin: 0 4px 3px 4px;
 }
 
 .msg-bubble {
   border-radius: 18px;
-  padding: 11px 15px;
-  font-size: 19px;
-  line-height: 1.45;
+  padding: 10px 14px;
+  font-size: 16px;
+  line-height: 1.30;
   overflow-wrap: break-word;
 }
 
 .msg-muse .msg-bubble {
-  background: #ffffff;
-  color: #20242a;
-  border: 1px solid #ddd6c4;
+  background: #26282c;
+  color: #ffffff;
   border-bottom-left-radius: 6px;
 }
 
 .msg-jeremy .msg-bubble {
-  background: #1f4d2e;
-  color: #f4f1ea;
+  background: #f4f1ea;
+  color: #20242a;
   border-bottom-right-radius: 6px;
 }
 
@@ -352,13 +364,13 @@ body {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.5px;
-  color: #6d5a1f;
+  color: #d9a441;
   margin: 0 4px 2px 4px;
 }
 
 .msg-time {
   font-size: 11px;
-  color: #4a4f45;
+  color: #b0b3b8;
   margin-top: 3px;
   padding: 0 4px;
 }
@@ -373,11 +385,11 @@ body {
 .weather-line {
   flex: 1;
   min-width: 0;
-  background: #f4f1ea;
+  background: #1c1e21;
   border-radius: 14px;
   padding: 12px 16px;
   font-size: 15px;
-  color: #20242a;
+  color: #e4e6eb;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -387,9 +399,9 @@ body {
   flex: none;
   height: 52px;
   padding: 0 22px;
-  border: 2px solid #f4f1ea;
+  border: 2px solid #3a3f45;
   border-radius: 14px;
-  background: #26282c;
+  background: #1c1e21;
   color: #ffffff;
   font-size: 17px;
   font-weight: 700;
@@ -397,11 +409,12 @@ body {
 }
 
 .refresh-btn:focus {
-  outline: 3px solid #d9a441;
-  outline-offset: 1px;
-  background: #33373d;
+  outline: none;
+  border-color: #f4f1ea;
+  background: #2a2d31;
+  transform: scale(0.97);
 }
 
 .refresh-btn:active {
-  background: #33373d;
+  background: #2a2d31;
 }

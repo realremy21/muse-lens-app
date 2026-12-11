@@ -1,13 +1,14 @@
 "use strict";
 
-/* Build 12-07 (Dec 11, 2026):
+/* Build 12-08 (Dec 11, 2026): visuals reverted to the pre-12-07
+   look at Jeremy's word (the cream/green/gold restyle was too
+   sweeping); body text runs slightly smaller so more fits the
+   display. UNCHANGED from 12-07, kept on purpose:
    - Decision cards are TWO-STEP: a first tap only arms (selects)
      an option; a second tap on the SAME option sends it. A stray
      tap can never answer a card on its own (Jeremy's directive
      after a misclick answered a health check-in for him).
-   - Readability pass: Muse-app cream/green/gold palette with
-     dark text on light chips, larger type, wider line spacing,
-     and long thread messages split into clean sentence-aligned
+   - Long thread messages split into clean sentence-aligned
      chunks so they read in small pieces on the small display. */
 
 /* ============================================================
@@ -96,7 +97,7 @@ async function refreshData() {
 function renderDashboard() {
   const versionEl = document.getElementById("versionTag");
   if (versionEl) {
-    versionEl.textContent = "12-07";
+    versionEl.textContent = "12-08";
   }
   const data = currentData || loadData();
   document.getElementById("nextTitle").textContent = data.nextJob.title;
