@@ -1,6 +1,41 @@
 "use strict";
 
-/* Build 12-12 (Dec 11, 2026): VISUAL-MATCH REBUILD — no behavior
+/* Build 12-13 (Dec 11, 2026): STRIP THE EXTRAS, RESTORE MUSE,
+   MATCH HIS FEED. Jeremy on 12-12: the lens still missed "your
+   usual cute Muse" and had "extra stuff like the time, the
+   weather, next decision" bolted on. So:
+   - REMOVED from the chat view: the header clock, the weather
+     line, and the NEXT UP card. data.json still carries those
+     fields (the sync is untouched) — the chat view simply no
+     longer renders them. The Clock timer code is gone with the
+     display; the in-thread date divider still renders from
+     renderThread on every render.
+   - PRESENCE HEADER (shared by both tabs, from his Feed-page
+     screenshot): Muse's REAL avatar image (avatar.webp — the
+     active Muse avatar, cream creature in hoodie + cap)
+     centered in a circle over a pill with the name "Muse" and
+     the status line. The status machinery is unchanged from
+     12-09: data.json statusText/busy when the sync provides
+     them, the neutral "Here with you" when no activity is
+     known — never a faked activity.
+   - FEED matches his Feed page: big "Feed" title; stories on
+     the bare page with a small category tile, BOLD headline,
+     body whose markdown-link phrases render in the app's blue
+     (styled spans, never anchors — a tap can't navigate the
+     lens away), a LARGE image under the body when the unit
+     carries a stable https image (12-11 rule unchanged), and
+     an action row: heart (sends a ❤️ feed reaction through the
+     same delivery channel) + Discuss (the existing "Message
+     Muse about this" quick replies) at the left, the unit's
+     day at the right where his app shows the relative time
+     (units carry no timestamp — no fake "6m" is invented), and
+     an info button that opens the story in the Reader, where
+     the "why this story" line lives. NO prompt pill: the lens
+     has no feed-brief line of its own, so no fake prompt box.
+   Everything else — theme engine, self-update, two-step
+   decision confirm, optimistic send, options sheet, Reader,
+   scroll preservation — is exactly as 12-12 had it.
+   Build 12-12 (Dec 11, 2026): VISUAL-MATCH REBUILD — no behavior
    change in this file beyond the build tag. Jeremy sent a
    screenshot of his real Muse phone app; the lens CSS/markup
    now match it (tan #857252 Jeremy bubbles, wide #202020 Muse
@@ -102,7 +137,7 @@ const MUSE_DATA = {
 /* The running build tag. The index.html bootstrap sets
    window.__MUSE_BUILD before this file loads; the literal is
    the fallback if app.js is ever served without it. */
-const BUILD = window.__MUSE_BUILD || "12-12";
+const BUILD = window.__MUSE_BUILD || "12-13";
 
 /* ---------- Theme (build 12-11) ----------
    Mirror the Muse phone app: light in the day, dark at night.
@@ -394,9 +429,11 @@ function renderDashboard() {
     versionEl.textContent = BUILD;
   }
   const data = currentData || loadData();
-  document.getElementById("nextTitle").textContent = data.nextJob.title;
-  document.getElementById("nextDetail").textContent = data.nextJob.detail;
-  document.getElementById("weatherText").textContent = data.weather;
+  /* Build 12-13: data.nextJob and data.weather are no longer
+     rendered anywhere (NEXT UP card and weather line removed
+     at Jeremy's word). The fields still arrive in data.json —
+     the sync is untouched — they just don't bolt extra chrome
+     onto his chat view. */
   renderStatus(data);
   renderDecision(data);
   renderThread(data.thread);
@@ -767,6 +804,73 @@ async function loadFeed() {
   }
 }
 
+/* Render one Feed body into an element, his app's way: plain
+   text, with the phrases the unit carries as markdown links
+   shown in the app's blue. They are styled SPANS, never real
+   anchors — a tap on the lens must never navigate away from
+   the app. Bold markdown renders bold; other markdown is
+   stripped, matching the Reader's plain-text rule. */
+function renderRichBody(el, text) {
+  const re = /\[([^\]]+)\]\(([^)]*)\)|\*\*([^*]+)\*\*/g;
+  let last = 0;
+  let m;
+  function plain(segment) {
+    const cleaned = segment
+      .replace(/\*([^*]+)\*/g, "$1")
+      .replace(/`([^`]+)`/g, "$1");
+    if (cleaned) {
+      el.appendChild(document.createTextNode(cleaned));
+    }
+  }
+  while ((m = re.exec(text)) !== null) {
+    plain(text.slice(last, m.index));
+    if (m[1] !== undefined) {
+      const span = document.createElement("span");
+      span.className = "feed-link";
+      span.textContent = m[1];
+      el.appendChild(span);
+    } else if (m[3] !== undefined) {
+      const strong = document.createElement("strong");
+      strong.textContent = m[3];
+      el.appendChild(strong);
+    }
+    last = m.index + m[0].length;
+  }
+  plain(text.slice(last));
+}
+
+/* Open one story in the Reader (the card tap and the info
+   button both land here). The Reader text leads with the
+   kicker and the "why this story" line — his app keeps the
+   why behind the ⓘ, and so does the lens. */
+function openStory(unit, invoker) {
+  const bodyText = typeof unit.body === "string" ? unit.body : "";
+  const head = [unit.kicker, unit.why]
+    .filter(function (s) { return typeof s === "string" && s; })
+    .join("\n\n");
+  const full = (head ? head + "\n\n" : "") + stripMarkdown(bodyText);
+  openReader(unit.title, full || unit.title, invoker, {
+    title: unit.title,
+    why: typeof unit.why === "string" ? unit.why : ""
+  });
+}
+
+/* "Discuss" on a story — the existing "Message Muse about
+   this" action (build 12-10), now on the card's action row
+   like his app: quick replies with the story as context. */
+function discussStory(unit, invoker) {
+  const pseudoMsg = {
+    from: "muse",
+    text: ("Feed story: " + unit.title +
+      (unit.why ? " — " + unit.why : "")).slice(0, 200)
+  };
+  openQuickReplies(pseudoMsg, invoker);
+}
+
+const HEART_SVG = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5.1 5 7.8 5c1.7 0 3.3.9 4.2 2.3C12.9 5.9 14.5 5 16.2 5 18.9 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>';
+const DISCUSS_SVG = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H9l-5 4V6a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+const INFO_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="8" r="1.3" fill="currentColor"/></svg>';
+
 function renderFeed() {
   const list = document.getElementById("feedList");
   if (!list) {
@@ -781,12 +885,52 @@ function renderFeed() {
     return;
   }
   feedUnits.forEach(function (unit) {
-    const card = document.createElement("button");
-    card.type = "button";
+    /* The card is a focusable div (not a <button>) because the
+       action row carries its own real buttons. One pinch on
+       the card body opens the story in the Reader, as before. */
+    const card = document.createElement("div");
     card.className = "feed-card";
-    /* Story image (build 12-11): only a stable https URL from
-       feed.json renders — never a local path or a signed/expiring
-       link. No image field, no <img>: the card is unchanged. */
+    card.tabIndex = 0;
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-label", "Feed story — pinch to read: " + unit.title);
+    card.addEventListener("click", function () {
+      openStory(unit, card);
+    });
+    card.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openStory(unit, card);
+      }
+    });
+
+    /* Headline row: category tile + BOLD headline. */
+    const top = document.createElement("div");
+    top.className = "feed-top";
+    if (typeof unit.category === "string" && unit.category) {
+      const icon = document.createElement("div");
+      icon.className = "feed-icon";
+      icon.setAttribute("aria-hidden", "true");
+      icon.textContent = unit.category.charAt(0).toUpperCase();
+      top.appendChild(icon);
+    }
+    const title = document.createElement("div");
+    title.className = "feed-title";
+    title.textContent = unit.title;
+    top.appendChild(title);
+    card.appendChild(top);
+
+    /* Body — with its link phrases in blue. */
+    if (typeof unit.body === "string" && unit.body) {
+      const body = document.createElement("div");
+      body.className = "feed-body";
+      renderRichBody(body, unit.body);
+      card.appendChild(body);
+    }
+
+    /* Story image (build 12-11 rule, kept): only a stable
+       https URL from feed.json renders — never a local path
+       or a signed/expiring link. Under the body, large, like
+       his Feed. No image field, no <img>. */
     if (typeof unit.image === "string" && unit.image.indexOf("https://") === 0) {
       const img = document.createElement("img");
       img.className = "feed-img";
@@ -795,44 +939,65 @@ function renderFeed() {
       img.loading = "lazy";
       card.appendChild(img);
     }
-    const kickerText = [unit.day, unit.kicker]
-      .filter(function (s) { return typeof s === "string" && s; })
-      .join(" · ");
-    if (kickerText || (typeof unit.category === "string" && unit.category)) {
-      const meta = document.createElement("div");
-      meta.className = "feed-meta";
-      if (kickerText) {
-        const kicker = document.createElement("span");
-        kicker.className = "feed-kicker";
-        kicker.textContent = kickerText;
-        meta.appendChild(kicker);
+
+    /* Action row: heart + Discuss at the left; the unit's day
+       at the right (units carry no timestamp, so no relative
+       time is invented); info opens the story in the Reader. */
+    const actions = document.createElement("div");
+    actions.className = "feed-actions";
+
+    const heart = document.createElement("button");
+    heart.type = "button";
+    heart.className = "feed-action-btn feed-heart";
+    heart.setAttribute("aria-label", "Love this story");
+    heart.innerHTML = HEART_SVG;
+    heart.addEventListener("click", function (event) {
+      event.stopPropagation();
+      if (heart.classList.contains("liked")) {
+        return;
       }
-      if (typeof unit.category === "string" && unit.category) {
-        const chip = document.createElement("span");
-        chip.className = "feed-chip";
-        chip.textContent = unit.category;
-        meta.appendChild(chip);
-      }
-      card.appendChild(meta);
-    }
-    const title = document.createElement("div");
-    title.className = "feed-title";
-    title.textContent = unit.title;
-    card.appendChild(title);
-    if (typeof unit.why === "string" && unit.why) {
-      const why = document.createElement("div");
-      why.className = "feed-why";
-      why.textContent = unit.why;
-      card.appendChild(why);
-    }
-    card.addEventListener("click", function () {
-      const bodyText = typeof unit.body === "string" ? unit.body : "";
-      const full = (unit.why ? unit.why + "\n\n" : "") + stripMarkdown(bodyText);
-      openReader(unit.title, full || unit.title, card, {
-        title: unit.title,
-        why: typeof unit.why === "string" ? unit.why : ""
+      heart.classList.add("liked");
+      deliver({
+        _subject: "Muse Today feed reaction",
+        _template: "table",
+        type: "feed_reaction",
+        reaction: "❤️",
+        story: unit.title,
+        answered_at: new Date().toISOString()
       });
     });
+    actions.appendChild(heart);
+
+    const discuss = document.createElement("button");
+    discuss.type = "button";
+    discuss.className = "feed-action-btn";
+    discuss.setAttribute("aria-label", "Discuss this story with Muse");
+    discuss.innerHTML = DISCUSS_SVG + "<span>Discuss</span>";
+    discuss.addEventListener("click", function (event) {
+      event.stopPropagation();
+      discussStory(unit, card);
+    });
+    actions.appendChild(discuss);
+
+    if (typeof unit.day === "string" && unit.day) {
+      const day = document.createElement("span");
+      day.className = "feed-day";
+      day.textContent = unit.day;
+      actions.appendChild(day);
+    }
+
+    const info = document.createElement("button");
+    info.type = "button";
+    info.className = "feed-action-btn";
+    info.setAttribute("aria-label", "About this story");
+    info.innerHTML = INFO_SVG;
+    info.addEventListener("click", function (event) {
+      event.stopPropagation();
+      openStory(unit, card);
+    });
+    actions.appendChild(info);
+
+    card.appendChild(actions);
     list.appendChild(card);
   });
 }
@@ -1121,57 +1286,18 @@ function readerIsOpen() {
   return !!(overlay && !overlay.hidden);
 }
 
-/* ---------- Clock ---------- */
-
-/* Clock — always 12-hour with AM/PM. Updates once per second while visible. */
-function renderClock() {
-  const now = new Date();
-
-  let hours = now.getHours();
-  const minutes = String(now.getMinutes()).padStart(2, "0");
-  const ampm = hours >= 12 ? "PM" : "AM";
-  hours = hours % 12;
-  if (hours === 0) hours = 12;
-
-  document.getElementById("clock").textContent = hours + ":" + minutes;
-  document.getElementById("clockAmpm").textContent = ampm;
-
-  /* The date lives in the thread as a divider (build 12-10);
-     keep it current across midnight. */
-  const divider = document.querySelector(".date-divider");
-  if (divider) {
-    divider.textContent = now.toLocaleDateString("en-US", {
-      weekday: "long",
-      month: "long",
-      day: "numeric"
-    });
-  }
-}
-
-let clockTimer = null;
-function startClock() {
-  renderClock();
-  if (clockTimer === null) {
-    clockTimer = setInterval(renderClock, 1000);
-  }
-}
-function stopClock() {
-  if (clockTimer !== null) {
-    clearInterval(clockTimer);
-    clockTimer = null;
-  }
-}
-
-/* Pause the clock loop when the app is not on screen (display battery + CPU budget). */
+/* ---------- Clock — REMOVED (build 12-13) ----------
+   Jeremy named the header clock as one of the bolted-on
+   extras; his app's chat view carries no clock, and neither
+   does the lens now. The in-thread date divider (build
+   12-10) still renders — renderThread stamps it from the
+   current date on every render, so no timer is needed to
+   keep it honest. Returning to the app still refreshes. */
 document.addEventListener("visibilitychange", function () {
-  if (document.hidden) {
-    stopClock();
-  } else {
-    startClock();
+  if (!document.hidden) {
     refreshData();
   }
 });
-window.addEventListener("pagehide", stopClock);
 
 /* ---------- Input ----------
    D-pad (Neural Band / captouch) arrives as arrow-key focus movement;
@@ -1181,7 +1307,6 @@ window.addEventListener("pagehide", stopClock);
    history.back(), as before. */
 document.getElementById("refreshBtn").addEventListener("click", function () {
   refreshData();
-  renderClock();
 });
 document.getElementById("latestBtn").addEventListener("click", function () {
   jumpToLatest();
@@ -1270,4 +1395,3 @@ refreshData().then(function () {
     document.getElementById("refreshBtn").focus();
   }
 });
-startClock();
