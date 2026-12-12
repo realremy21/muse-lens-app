@@ -1,22 +1,12 @@
 {
-  "statusText": "Fixing the lens sync",
-  "busy": true,
+  "statusText": "",
+  "busy": false,
   "nextJob": {
     "detail": "Dilan leads both walkthroughs. Aleesha 11:00 AM Aurora (solar + battery, Xcel rebate), Kelly pickup 12:20 PM Denver, Vish 1:30 PM Erie (SunPower activation). Bitter cold — feels-like near 17°F at 11 AM. Car needs a charge tonight: 43% for a 100+ mile loop.",
     "title": "Saturday Dec 12 — Aleesha walkthrough, Aurora"
   },
   "decision": "",
   "thread": [
-    {
-      "from": "jeremy",
-      "text": "I'm in the glasses app and I can actually see messages now. But it's only updated through 8:17 PM, and tapping the messages doesn't really do anything — navigation needs work. Still, I can see messages, so that's better.",
-      "time": "8:54 PM"
-    },
-    {
-      "from": "muse",
-      "text": "Both on me. The 8:17 cutoff was my thread file going stale again — it's refreshed to this moment now, so the next sync brings you current. And the tap fix is underway as the next build: a single tap on a message opens it — full-screen read, reply, reactions — the way the phone app behaves.",
-      "time": "8:55 PM"
-    },
     {
       "from": "jeremy",
       "text": "It also isn't in sync with what you're doing — my phone shows you working, improving navigation, working on a computer, but the glasses show none of that.",
@@ -36,8 +26,18 @@
       "from": "muse",
       "text": "You're right — I checked the live file the glasses read from, and it was still the 8:55 PM snapshot: the push runs every five minutes and my status line is a snapshot I maintain by hand, so it lags what the phone shows live. I forced a push the moment you flagged it and verified the live file now carries this exchange and the current status. I'm also tightening the push to every two minutes so the gap shrinks.",
       "time": "9:09 PM"
+    },
+    {
+      "from": "jeremy",
+      "text": "In prior builds the lens said exactly what you were doing, matching the app. Now it says you're fixing the lens sync, but that's not what the Muse app shows — you're still out of sync.",
+      "time": "9:12 PM"
+    },
+    {
+      "from": "muse",
+      "text": "Fair — and the difference matters. In the earlier builds a build was genuinely running while you looked, and the status named that work, so it matched. Tonight 'Fixing the lens sync' stayed up after the sync was already fixed — a stale label, and stale is a lie. The phone's activity line is generated live by the app from my session; there's no feed I can tap to copy it word-for-word. What I can do — and didn't — is set the status when work starts and clear it the second it ends. It's cleared now: no build is running, so the lens shows no activity, which is the truth. That discipline is the fix, and it's on me every time.",
+      "time": "9:14 PM"
     }
   ],
   "weather": "Friday night: cold and clear. Saturday: high near 36°F, feels-like around 17°F mid-morning, gusty NW wind; snow possible Saturday night.",
-  "updated": "Updated by Muse — Friday, December 11, 9:07 PM"
+  "updated": "Updated by Muse — Friday, December 11, 9:13 PM"
 }
