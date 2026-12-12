@@ -10,7 +10,12 @@
   <title>Muse</title>
   <link rel="icon" href="data:,">
   <script>
-  /* Build 12-15 bootstrap — runs before anything else paints.
+  /* Build 12-16 bootstrap — runs before anything else paints.
+     (12-16 is ONE small change: a muted "Build X" label at the
+     very end of the chat thread and at the bottom of the Feed
+     list, fed from version.json at runtime — Jeremy, after the
+     12-06M cache ordeal, needs to SEE which build he is on.
+     Everything below is as 12-15.)
      (12-15, from Jeremy's first session inside the app at the
      new URL: the header's Latest (download-arrow) and Refresh
      round buttons are GONE — his phone app has no such chrome,
@@ -57,7 +62,7 @@
         bootstrap can never run it — that copy needs one manual
         reopen/re-add on the glasses. */
   (function () {
-    var BUILD = "12-15";
+    var BUILD = "12-16";
     window.__MUSE_BUILD = BUILD;
     function themeNow() {
       try {
@@ -99,7 +104,7 @@
     } catch (e) {}
   })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=15">
+  <link rel="stylesheet" href="styles.css?v=16">
 </head>
 <body>
   <main class="screen" aria-label="Muse chat">
@@ -232,6 +237,6 @@
     </div>
 
   </main>
-  <script src="app.js?v=15"></script>
+  <script src="app.js?v=16"></script>
 </body>
 </html>
