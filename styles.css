@@ -248,6 +248,18 @@ body {
   color: var(--muted);
 }
 
+/* Build stamp (12-16) — the small muted "Build X" label at the
+   very end of the chat thread and the bottom of the Feed list.
+   A plain centered label in the muted palette color: clearly
+   not a message, no bubble, no chrome. */
+.build-stamp {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+  text-align: center;
+  padding: 4px 0 16px 0;
+}
+
 .header-status {
   font-size: 14px;
   color: var(--muted);
