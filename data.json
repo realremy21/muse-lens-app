@@ -1,9 +1,9 @@
 {
   "nextJob": {
-    "detail": "Crew on site in Aurora since about 10:00 AM, wrapping around 1:00 PM. Then Kelly's job in Denver, arriving about 1:30 PM. Dogs went out at 9:14 AM — next outing due about 1:45 PM.",
-    "title": "Thursday Dec 10 — Aurora job underway, Kelly next"
+    "detail": "Crew on site in Aurora since about 10:00 AM, wrapping around 1:00 PM. Then Kelly's job in Denver, arriving about 1:30 PM. Dogs went out at 9:14 AM \u2014 next outing due about 1:45 PM.",
+    "title": "Thursday Dec 10 \u2014 Aurora job underway, Kelly next"
   },
-  "decision": "Aurora critter-guard job is running long — the panels have curved frames with no lip, so the crew is fastening the mesh with frame screws, with the customer's blessing. Kelly's been updated to a 1:30 PM arrival and she's fine with it. Decision waiting: Kelly's invoice once her job wraps.",
+  "decision": "Aurora critter-guard job is running long \u2014 the panels have curved frames with no lip, so the crew is fastening the mesh with frame screws, with the customer's blessing. Kelly's been updated to a 1:30 PM arrival and she's fine with it. Decision waiting: Kelly's invoice once her job wraps.",
   "decisionCard": {
     "id": "dc-dc4e6e572019",
     "options": [
@@ -15,30 +15,30 @@
   "thread": [
     {
       "from": "muse",
-      "text": "Kelly heads-up sent and verified — she replied: no problem, thanks for the heads up.",
+      "text": "Kelly heads-up sent and verified \u2014 she replied: no problem, thanks for the heads up.",
       "time": "10:52 AM"
     },
     {
       "from": "muse",
-      "text": "Tesla preconditioning stopped at your word — you're not leaving Aurora yet.",
+      "text": "Tesla preconditioning stopped at your word \u2014 you're not leaving Aurora yet.",
       "time": "11:23 AM"
     },
     {
       "from": "jeremy",
-      "text": "Customer gave us her blessing — we're drilling into the panel frames with the gutter-guard screws.",
+      "text": "Customer gave us her blessing \u2014 we're drilling into the panel frames with the gutter-guard screws.",
       "time": "11:41 AM"
     },
     {
       "from": "muse",
-      "text": "Checked your screw photo — short hex-head self-tapper, safe in the frame flange. You're good to go.",
+      "text": "Checked your screw photo \u2014 short hex-head self-tapper, safe in the frame flange. You're good to go.",
       "time": "11:42 AM"
     },
     {
       "from": "muse",
-      "text": "Kelly's firmer 1:30 PM update text sent and verified — she liked it.",
+      "text": "Kelly's firmer 1:30 PM update text sent and verified \u2014 she liked it.",
       "time": "11:58 AM"
     }
   ],
-  "weather": "Friday: high 59°F in Aurora/Denver, dry daytime; snow possible tonight after 8:00 PM, under a half inch, low around 25°F.",
-  "updated": "Updated by Muse — Friday, December 11, 6:37 PM"
+  "weather": "Friday: high 59\u00b0F, dry daytime; snow possible tonight after 8:00 PM, low around 26\u00b0F.",
+  "updated": "Updated by Muse \u2014 Friday, December 11, 7:27 PM"
 }
