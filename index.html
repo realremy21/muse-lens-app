@@ -10,7 +10,12 @@
   <title>Muse</title>
   <link rel="icon" href="data:,">
   <script>
-  /* Build 12-11 bootstrap — runs before anything else paints.
+  /* Build 12-12 bootstrap — runs before anything else paints.
+     (12-12 is the visual-match rebuild: the lens now wears the
+     colors and shapes of Jeremy's real Muse phone app, from
+     his own screenshot — tan Jeremy bubbles, wide charcoal
+     Muse bubbles on pure black, dark composer pill, floating
+     nav pill. Behavior is unchanged from 12-11.)
      1) THEME: set data-theme on <html> before first paint so the
         app never flashes the wrong scheme. Like the Muse phone
         app, the device's own light/dark setting wins
@@ -25,7 +30,7 @@
         bootstrap can never run it — that copy needs one manual
         reopen/re-add on the glasses. */
   (function () {
-    var BUILD = "12-11";
+    var BUILD = "12-12";
     window.__MUSE_BUILD = BUILD;
     function themeNow() {
       try {
@@ -67,15 +72,19 @@
     } catch (e) {}
   })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
   <main class="screen" aria-label="Muse chat">
 
-    <!-- Chat header — like the Muse app: avatar, name, live status, time -->
+    <!-- Slim header bar (build 12-12) — Jeremy's real app chat
+         view is just bubbles, so the old avatar header block is
+         gone. One slim bar keeps what the lens needs: small
+         avatar, name + live status, the Latest / Refresh actions
+         (moved up from the old composer row), and the clock. -->
     <header class="chat-header">
       <div class="avatar" aria-hidden="true">
-        <svg viewBox="0 0 40 40" width="34" height="34">
+        <svg viewBox="0 0 40 40" width="24" height="24">
           <circle cx="20" cy="20" r="17" fill="#F4F1EA"/>
           <circle cx="14.5" cy="18" r="2.1" fill="#20242a"/>
           <circle cx="25.5" cy="18" r="2.1" fill="#20242a"/>
@@ -83,17 +92,23 @@
         </svg>
       </div>
       <div class="header-text">
-        <div class="header-name">Muse</div>
-        <div class="header-status"><span class="status-dot" id="statusDot"></span><span id="statusText">Here with you</span></div>
+        <span class="header-name">Muse</span>
+        <span class="header-status"><span class="status-dot" id="statusDot"></span><span id="statusText">Here with you</span></span>
+      </div>
+      <div class="header-actions">
+        <button class="header-icon-btn" id="latestBtn" type="button" aria-label="Jump to latest">
+          <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M12 4v13m0 0l-6-6m6 6l6-6M5 21h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="header-icon-btn" id="refreshBtn" type="button" aria-label="Refresh">
+          <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 3v4h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
       </div>
       <div class="header-clock">
         <span id="clock">--:--</span> <span id="clockAmpm"></span>
       </div>
     </header>
 
-    <!-- Weather — one slim line under the header (build 12-10: it
-         used to be a chunky pill in the footer; the footer is the
-         composer now, like the phone app). -->
+    <!-- Weather — one slim muted line under the header. -->
     <div class="weather-strip"><span class="strip-label">WEATHER</span> <span id="weatherText">—</span></div>
 
     <!-- ============ CHAT VIEW ============ -->
@@ -127,24 +142,20 @@
         <div class="thread-list" id="threadList"></div>
       </section>
 
-      <!-- Composer row — styled like the Muse phone app's
-           composer: a rounded pill with a send glyph, flanked by
-           the two dock actions (Latest / Refresh) as round
-           buttons. The pill can't take typed text on the glasses
-           (no keyboard/mic in a web app) — one tap on it opens
-           quick replies aimed at the newest message. -->
+      <!-- Composer (build 12-12) — Jeremy's real app composer:
+           ONE full-width dark pill, '+' glyph at left, gray
+           "Message" placeholder, microphone glyph at right. The
+           pill can't take typed text on the glasses (no keyboard
+           or mic in a web app) — the look is the reference's, and
+           one tap on it still opens quick replies aimed at the
+           newest message. Latest / Refresh live in the header. -->
       <footer class="composer-bar">
-        <button class="composer-icon-btn" id="latestBtn" type="button" aria-label="Jump to latest">
-          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 4v13m0 0l-6-6m6 6l6-6M5 21h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
         <button class="composer-pill" id="composerPill" type="button" aria-label="Reply to Muse with a quick reply">
-          <span class="composer-placeholder">Message Muse…</span>
-          <span class="composer-send" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 12L20 4l-4 8 4 8L4 12z" fill="currentColor" stroke="none"/><path d="M16 12H4" stroke="#26282c" stroke-width="1.6"/></svg>
+          <span class="composer-plus" aria-hidden="true">+</span>
+          <span class="composer-placeholder">Message</span>
+          <span class="composer-mic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="23" height="23"><rect x="9" y="2.5" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.2M8.8 21.2h6.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
           </span>
-        </button>
-        <button class="composer-icon-btn" id="refreshBtn" type="button" aria-label="Refresh">
-          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 3v4h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
       </footer>
     </section>
@@ -157,16 +168,18 @@
       </section>
     </section>
 
-    <!-- Bottom tab bar — exactly two tabs, like the Muse app:
-         Chat and Feed. Real buttons in normal focus order. -->
+    <!-- Bottom nav (build 12-12) — Jeremy's real app nav is a
+         FLOATING dark pill with white outline icons and no text
+         labels; the active tab sits in a near-black pill
+         highlight. The real app has five icons; the lens keeps
+         its two (Chat / Feed) in the same style. Real buttons in
+         normal focus order; aria-labels carry the names. -->
     <nav class="tab-bar" aria-label="Views">
-      <button class="tab-btn active" id="tabChat" type="button" aria-selected="true">
-        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H9l-5 4V6a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-        <span>Chat</span>
+      <button class="tab-btn active" id="tabChat" type="button" aria-selected="true" aria-label="Chat">
+        <svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H9l-5 4V6a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
       </button>
-      <button class="tab-btn" id="tabFeed" type="button" aria-selected="false">
-        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 9h8M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        <span>Feed</span>
+      <button class="tab-btn" id="tabFeed" type="button" aria-selected="false" aria-label="Feed">
+        <svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 9h8M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       </button>
     </nav>
 
@@ -196,6 +209,6 @@
     </div>
 
   </main>
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>
