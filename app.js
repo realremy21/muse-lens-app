@@ -196,7 +196,39 @@ const MUSE_DATA = {
 /* The running build tag. The index.html bootstrap sets
    window.__MUSE_BUILD before this file loads; the literal is
    the fallback if app.js is ever served without it. */
-const BUILD = window.__MUSE_BUILD || "12-15";
+const BUILD = window.__MUSE_BUILD || "12-16";
+
+/* ---------- Build stamp (build 12-16) ----------
+   Jeremy, after the 12-06M cache ordeal: "I can no longer see
+   the build version that I'm on." A small muted "Build X" label
+   now sits at the very end of the chat thread (below the newest
+   message — where his eyes land when the thread opens at the
+   tail) and at the bottom of the Feed list (below the last
+   story). It is a plain label — never a bubble, never in the
+   header, no button. The text comes from version.json at
+   runtime: checkForUpdate() feeds every fetch through
+   updateBuildStamps(), on load and on every 30 s poll, so a
+   future build shows its own number with no markup change.
+   The running BUILD is only the fallback until the first
+   version.json fetch lands. */
+let stampBuild = BUILD;
+
+function buildStampElement() {
+  const el = document.createElement("div");
+  el.className = "build-stamp";
+  el.textContent = "Build " + stampBuild;
+  return el;
+}
+
+function updateBuildStamps(build) {
+  if (typeof build !== "string" || !build) {
+    return;
+  }
+  stampBuild = build;
+  document.querySelectorAll(".build-stamp").forEach(function (el) {
+    el.textContent = "Build " + build;
+  });
+}
 
 /* ---------- Theme (build 12-11) ----------
    Mirror the Muse phone app: light in the day, dark at night.
@@ -271,6 +303,9 @@ async function checkForUpdate() {
       return;
     }
     const live = await response.json();
+    /* Build stamp (12-16): whatever version.json says is what
+       the end-of-thread / end-of-Feed labels show. */
+    updateBuildStamps(live && live.build);
     if (!live || !live.build || live.build === BUILD) {
       return;
     }
@@ -810,6 +845,7 @@ function renderThread(thread, data) {
   list.appendChild(divider);
 
   if (!Array.isArray(thread)) {
+    list.appendChild(buildStampElement());
     return;
   }
   thread.forEach(function (msg) {
@@ -872,6 +908,12 @@ function renderThread(thread, data) {
       list.appendChild(decisionRow);
     }
   }
+
+  /* Build stamp (12-16): the very last thing in the thread,
+     below the newest message — a small muted label, not a
+     bubble. Appended before the scroll settle so the tail
+     position includes it. */
+  list.appendChild(buildStampElement());
 
   /* Stick to the newest message only when he was already there;
      otherwise restore his reading position. */
@@ -1045,6 +1087,7 @@ function renderFeed() {
     empty.className = "feed-empty";
     empty.textContent = "Your Feed syncs here from the Muse app — nothing new right now.";
     list.appendChild(empty);
+    list.appendChild(buildStampElement());
     return;
   }
   feedUnits.forEach(function (unit) {
@@ -1163,6 +1206,11 @@ function renderFeed() {
     card.appendChild(actions);
     list.appendChild(card);
   });
+
+  /* Build stamp (12-16): the very last thing in the Feed,
+     below the last story — same small muted label as the
+     chat thread. */
+  list.appendChild(buildStampElement());
 }
 
 /* Feed bodies arrive as light markdown from the Feed pipeline;
