@@ -10,7 +10,15 @@
   <title>Muse</title>
   <link rel="icon" href="data:,">
   <script>
-  /* Build 12-16 bootstrap — runs before anything else paints.
+  /* Build 12-17 bootstrap — runs before anything else paints.
+     (12-17 fixes the empty-lens bug: app.js's payload gate
+     required a TRUTHY `decision`, but the sync writes
+     decision:"" whenever no decision is pending — so the real
+     data.json was rejected and the app fell back to the
+     placeholder's empty thread. Validation is now structural
+     (an object with a thread array; decision / decisionCard
+     may be empty or absent), and a failed fetch never blanks
+     content already on screen. Everything below is as 12-16.)
      (12-16 is ONE small change: a muted "Build X" label at the
      very end of the chat thread and at the bottom of the Feed
      list, fed from version.json at runtime — Jeremy, after the
@@ -62,7 +70,7 @@
         bootstrap can never run it — that copy needs one manual
         reopen/re-add on the glasses. */
   (function () {
-    var BUILD = "12-16";
+    var BUILD = "12-17";
     window.__MUSE_BUILD = BUILD;
     function themeNow() {
       try {
@@ -104,7 +112,7 @@
     } catch (e) {}
   })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=16">
+  <link rel="stylesheet" href="styles.css?v=17">
 </head>
 <body>
   <main class="screen" aria-label="Muse chat">
@@ -237,6 +245,6 @@
     </div>
 
   </main>
-  <script src="app.js?v=16"></script>
+  <script src="app.js?v=17"></script>
 </body>
 </html>
