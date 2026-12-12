@@ -9,7 +9,65 @@
   <meta name="mrbd-web-app-capable" content="yes">
   <title>Muse</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css?v=9">
+  <script>
+  /* Build 12-11 bootstrap — runs before anything else paints.
+     1) THEME: set data-theme on <html> before first paint so the
+        app never flashes the wrong scheme. Like the Muse phone
+        app, the device's own light/dark setting wins
+        (prefers-color-scheme); if the browser reports neither,
+        fall back to time of day in America/Denver (light
+        7:00 AM–7:00 PM, dark otherwise). app.js keeps re-checking
+        so the theme flips on its own, no reload needed.
+     2) SELF-UPDATE: fetch version.json with no-store; if the live
+        build differs from the running one, reload once with a
+        cache-busting ?v= so a stale cached copy heals itself.
+        A copy so old that its cached index.html predates this
+        bootstrap can never run it — that copy needs one manual
+        reopen/re-add on the glasses. */
+  (function () {
+    var BUILD = "12-11";
+    window.__MUSE_BUILD = BUILD;
+    function themeNow() {
+      try {
+        if (window.matchMedia) {
+          if (window.matchMedia("(prefers-color-scheme: light)").matches) return "light";
+          if (window.matchMedia("(prefers-color-scheme: dark)").matches) return "dark";
+        }
+      } catch (e) {}
+      try {
+        var parts = new Intl.DateTimeFormat("en-US", {
+          timeZone: "America/Denver", hour: "numeric", hour12: false
+        }).formatToParts(new Date());
+        for (var i = 0; i < parts.length; i++) {
+          if (parts[i].type === "hour") {
+            var h = parseInt(parts[i].value, 10) % 24;
+            return h >= 7 && h < 19 ? "light" : "dark";
+          }
+        }
+      } catch (e) {}
+      return "dark";
+    }
+    document.documentElement.setAttribute("data-theme", themeNow());
+    try {
+      fetch("version.json?ts=" + Date.now(), { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (v) {
+          if (!v || !v.build || v.build === BUILD) return;
+          var key = "museLensReloadedFor";
+          try {
+            if (sessionStorage.getItem(key) === v.build) return;
+            sessionStorage.setItem(key, v.build);
+          } catch (e) {}
+          var url = new URL(location.href);
+          if (url.searchParams.get("v") === v.build) return;
+          url.searchParams.set("v", v.build);
+          location.replace(url.toString());
+        })
+        .catch(function () {});
+    } catch (e) {}
+  })();
+  </script>
+  <link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
   <main class="screen" aria-label="Muse chat">
@@ -138,6 +196,6 @@
     </div>
 
   </main>
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>
