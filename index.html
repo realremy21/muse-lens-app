@@ -4,14 +4,22 @@
   <meta charset="UTF-8">
   <!-- Meta Ray-Ban Display (MRBD) Web App — required head tags per Meta's Web Apps docs -->
   <meta name="viewport" content="width=600, height=600, initial-scale=1.0">
-  <meta name="description" content="Muse Today — Jeremy's lens chat with Muse: messages, decisions, next up, and weather.">
+  <meta name="description" content="Muse Today — Jeremy's lens chat with Muse: messages, decisions, and your Feed.">
   <!-- Identifies this page as a Meta Display Glasses (MRBD) compatible web app. Keep content="yes" verbatim. -->
   <meta name="mrbd-web-app-capable" content="yes">
   <title>Muse</title>
   <link rel="icon" href="data:,">
   <script>
-  /* Build 12-12 bootstrap — runs before anything else paints.
-     (12-12 is the visual-match rebuild: the lens now wears the
+  /* Build 12-13 bootstrap — runs before anything else paints.
+     (12-13 strips the bolted-on extras — clock, weather line,
+     NEXT UP card — and restores Muse's presence: the shared
+     header is now the phone app's avatar block: Muse's real
+     avatar in a circle over a name + status pill, on BOTH tabs,
+     with the Latest / Refresh round buttons flanking it like
+     the app's corner buttons. The Feed tab matches his Feed
+     page: big "Feed" title, stories with bold headline, body
+     with blue link phrases, large image, heart + Discuss row.
+     12-12 was the visual-match rebuild: the lens wears the
      colors and shapes of Jeremy's real Muse phone app, from
      his own screenshot — tan Jeremy bubbles, wide charcoal
      Muse bubbles on pure black, dark composer pill, floating
@@ -30,7 +38,7 @@
         bootstrap can never run it — that copy needs one manual
         reopen/re-add on the glasses. */
   (function () {
-    var BUILD = "12-12";
+    var BUILD = "12-13";
     window.__MUSE_BUILD = BUILD;
     function themeNow() {
       try {
@@ -72,59 +80,43 @@
     } catch (e) {}
   })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
   <main class="screen" aria-label="Muse chat">
 
-    <!-- Slim header bar (build 12-12) — Jeremy's real app chat
-         view is just bubbles, so the old avatar header block is
-         gone. One slim bar keeps what the lens needs: small
-         avatar, name + live status, the Latest / Refresh actions
-         (moved up from the old composer row), and the clock. -->
-    <header class="chat-header">
-      <div class="avatar" aria-hidden="true">
-        <svg viewBox="0 0 40 40" width="24" height="24">
-          <circle cx="20" cy="20" r="17" fill="#F4F1EA"/>
-          <circle cx="14.5" cy="18" r="2.1" fill="#20242a"/>
-          <circle cx="25.5" cy="18" r="2.1" fill="#20242a"/>
-          <path d="M14.5 24.5 Q20 29 25.5 24.5" stroke="#20242a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-        </svg>
+    <!-- Presence header (build 12-13) — SHARED by both tabs,
+         modeled on Jeremy's real Muse app: Muse's avatar
+         centered in a circle, a pill under it with the name
+         "Muse" and a live status line (data.json statusText —
+         what Muse is actually doing; a neutral "Here with you"
+         when no activity is known, never a faked one). The
+         Latest / Refresh round buttons flank it like the app's
+         corner buttons. The avatar is Muse's REAL avatar image
+         (avatar.webp, from the active Muse avatar) — not a
+         placeholder. The clock, weather line, and NEXT UP card
+         are GONE (12-13): the chat view is header, thread,
+         composer, nav — like his app. -->
+    <header class="app-header">
+      <button class="header-icon-btn" id="latestBtn" type="button" aria-label="Jump to latest">
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M12 4v13m0 0l-6-6m6 6l6-6M5 21h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="presence">
+        <div class="presence-avatar">
+          <img src="avatar.webp" alt="" width="88" height="88">
+        </div>
+        <div class="presence-pill">
+          <span class="header-name">Muse</span>
+          <span class="header-status"><span class="status-dot" id="statusDot"></span><span id="statusText">Here with you</span></span>
+        </div>
       </div>
-      <div class="header-text">
-        <span class="header-name">Muse</span>
-        <span class="header-status"><span class="status-dot" id="statusDot"></span><span id="statusText">Here with you</span></span>
-      </div>
-      <div class="header-actions">
-        <button class="header-icon-btn" id="latestBtn" type="button" aria-label="Jump to latest">
-          <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M12 4v13m0 0l-6-6m6 6l6-6M5 21h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <button class="header-icon-btn" id="refreshBtn" type="button" aria-label="Refresh">
-          <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 3v4h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </div>
-      <div class="header-clock">
-        <span id="clock">--:--</span> <span id="clockAmpm"></span>
-      </div>
+      <button class="header-icon-btn" id="refreshBtn" type="button" aria-label="Refresh">
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 3v4h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
     </header>
-
-    <!-- Weather — one slim muted line under the header. -->
-    <div class="weather-strip"><span class="strip-label">WEATHER</span> <span id="weatherText">—</span></div>
 
     <!-- ============ CHAT VIEW ============ -->
     <section class="view" id="chatView" aria-label="Chat">
-      <!-- Next up strip — stacked full-width lines (build 12-10:
-           the two-column split truncated the job title). The date
-           now lives inside the thread as a divider, like the
-           phone app. -->
-      <section class="next-strip" aria-label="Next job or appointment">
-        <div class="next-row1">
-          <span class="strip-label">NEXT UP</span>
-          <span class="strip-title" id="nextTitle">—</span>
-        </div>
-        <div class="strip-detail" id="nextDetail">—</div>
-      </section>
-
       <!-- Decision card — styled like the decision cards in the Muse chat -->
       <section class="decision-card" id="decisionCard" aria-label="Decision waiting">
         <div class="card-label">DECISION WAITING</div>
@@ -162,7 +154,15 @@
 
     <!-- ============ FEED VIEW ============ -->
     <section class="view" id="feedView" aria-label="Feed" hidden>
-      <div class="feed-head">Your Feed — tap a story to read it <span id="versionTag"></span></div>
+      <!-- Feed title (build 12-13) — his Feed page leads with a
+           big "Feed" title under the shared presence header.
+           The version tag rides small at the right. No prompt
+           pill: the lens has no feed-brief line of its own, and
+           a fake prompt box would be a lie. -->
+      <div class="feed-title-row">
+        <h1 class="feed-page-title">Feed</h1>
+        <span id="versionTag"></span>
+      </div>
       <section class="feed-wrap" aria-label="Feed stories">
         <div class="feed-list" id="feedList"></div>
       </section>
@@ -209,6 +209,6 @@
     </div>
 
   </main>
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>
