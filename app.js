@@ -196,7 +196,7 @@ const MUSE_DATA = {
 /* The running build tag. The index.html bootstrap sets
    window.__MUSE_BUILD before this file loads; the literal is
    the fallback if app.js is ever served without it. */
-const BUILD = window.__MUSE_BUILD || "12-16";
+const BUILD = window.__MUSE_BUILD || "12-17";
 
 /* ---------- Build stamp (build 12-16) ----------
    Jeremy, after the 12-06M cache ordeal: "I can no longer see
@@ -348,6 +348,49 @@ const FORM_ENDPOINT = "https://formsubmit.co/ajax/b83bdf5c6b54387c997c127c446486
 const ANSWERED_KEY = "museTodayAnsweredDecision";
 const PENDING_KEY = "museTodayPendingSends";
 
+/* Payload validation (build 12-17 fix). A payload is usable
+   when it is an object carrying a thread ARRAY. Everything
+   else is optional: nextJob / weather may be absent, and
+   `decision` may be an EMPTY STRING — that is the sync's
+   normal "no decision pending" state, and a missing or null
+   decisionCard is equally valid (the decision bubble simply
+   does not render). The old gate required `decision` to be
+   TRUTHY, so every real payload with no pending decision was
+   rejected as invalid and the app fell back to the
+   placeholder's empty thread — the empty-lens bug Jeremy hit
+   on Dec 11, 2026 (build stamp visible, zero messages). The
+   stub harness fixtures always carried a non-empty decision
+   string, which is why no harness run ever saw it. */
+function isValidData(parsed) {
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    return false;
+  }
+  if (!Array.isArray(parsed.thread)) {
+    return false;
+  }
+  if (parsed.nextJob != null && typeof parsed.nextJob !== "object") {
+    return false;
+  }
+  if (parsed.decision != null && typeof parsed.decision !== "string") {
+    return false;
+  }
+  if (parsed.weather != null && typeof parsed.weather !== "string") {
+    return false;
+  }
+  return true;
+}
+
+/* Stash the last good payload so a later cold open (or a
+   failed fetch) can show real content instead of the
+   placeholder. */
+function stashData(data) {
+  try {
+    localStorage.setItem("museTodayData", JSON.stringify(data));
+  } catch (e) {
+    /* storage full/blocked — the in-memory copy still works */
+  }
+}
+
 /* Fallback chain: a localStorage stash if present, else the
    built-in placeholder object. */
 function loadData() {
@@ -355,7 +398,7 @@ function loadData() {
     const raw = localStorage.getItem("museTodayData");
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (parsed && parsed.nextJob && parsed.decision && parsed.weather) {
+      if (isValidData(parsed)) {
         return parsed;
       }
     }
@@ -374,7 +417,7 @@ async function fetchLiveData() {
       return null;
     }
     const parsed = await response.json();
-    if (parsed && parsed.nextJob && parsed.decision && parsed.weather) {
+    if (isValidData(parsed)) {
       return parsed;
     }
   } catch (e) {
@@ -383,16 +426,26 @@ async function fetchLiveData() {
   return null;
 }
 
-/* Refresh the on-screen data: live data.json first, placeholder
-   fallback if the fetch fails. Runs on load and on the 30 s
-   poll (build 12-15 — the Refresh button is gone; freshness is
-   automatic). Also gives the pending-send queue another
-   delivery attempt. */
+/* Refresh the on-screen data: live data.json first; if the
+   fetch fails, the last good content stays on screen (the
+   placeholder is only for a cold open with no stash). Runs on
+   load and on the 30 s poll (build 12-15 — the Refresh button
+   is gone; freshness is automatic). Also gives the
+   pending-send queue another delivery attempt. */
 async function refreshData() {
   applyTheme();
   checkForUpdate();
   const live = await fetchLiveData();
-  currentData = live || loadData();
+  if (live) {
+    currentData = live;
+    stashData(live);
+  } else if (!currentData) {
+    currentData = loadData();
+  }
+  /* Build 12-17 hardening: a failed or unparseable fetch NEVER
+     blanks or downgrades the screen — whatever is already
+     showing stays up, and only a cold open falls back to the
+     stash / placeholder chain. */
   renderDashboard();
   flushPending();
 }
