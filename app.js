@@ -1,6 +1,31 @@
 "use strict";
 
-/* Build 12-15 (Dec 11, 2026): JEREMY'S FIRST SESSION INSIDE
+/* Build 12-18 (Dec 11, 2026): TWO DEFECTS FROM JEREMY'S LIVE
+   12-17 TEST, both reproduced before fixing.
+   - DEAD TAPS: only the FIRST chunk row of each message
+     carried the tap handler / tabindex / role. A message
+     longer than the 200-char chunk cap renders as several
+     bubble rows; every continuation row was inert. The thread
+     opens at the tail, so the part of a long Muse message
+     Jeremy actually sees — and taps — is its LAST chunk: dead
+     surface. Tonight's real thread: 4 of 10 rows dead. A
+     real-coordinate tap harness proved it (first chunk opens
+     the sheet, continuation chunk does nothing). The retained
+     stub suite never tapped a message row at all, which is
+     why no run ever saw it. FIX: EVERY chunk row of every
+     message is now a full tap target (tabindex, role, click +
+     Enter/Space), all opening the same message's options.
+   - NO LIVE ACTIVITY IN CHAT: the header status line exists,
+     but Jeremy's phone app also shows Muse's activity in
+     the conversation flow, and the chat view showed none.
+     FIX: when data carries a non-empty statusText, a small
+     activity row (statusText verbatim + a pulsing gold dot
+     while busy) renders at the tail of the thread, above the
+     build stamp, and re-renders on every 30 s poll. Absent /
+     empty statusText renders NOTHING — the truthful-or-absent
+     rule is unchanged, no placeholder is back.
+   Everything else is exactly as 12-17.
+   Build 12-15 (Dec 11, 2026): JEREMY'S FIRST SESSION INSIDE
    THE APP — his words: "make it easy to use, make it pretty,
    and make it what I'm used to." Four fixes + one directive:
    - HEADER CHROME REMOVED: the Latest (download-arrow) and
@@ -196,7 +221,7 @@ const MUSE_DATA = {
 /* The running build tag. The index.html bootstrap sets
    window.__MUSE_BUILD before this file loads; the literal is
    the fallback if app.js is ever served without it. */
-const BUILD = window.__MUSE_BUILD || "12-17";
+const BUILD = window.__MUSE_BUILD || "12-18";
 
 /* ---------- Build stamp (build 12-16) ----------
    Jeremy, after the 12-06M cache ordeal: "I can no longer see
@@ -228,6 +253,36 @@ function updateBuildStamps(build) {
   document.querySelectorAll(".build-stamp").forEach(function (el) {
     el.textContent = "Build " + build;
   });
+}
+
+/* ---------- Live activity row (build 12-18) ----------
+   Jeremy's phone app shows what Muse is doing IN the
+   conversation, not only under the avatar. When data.json
+   carries a non-empty statusText, the chat thread's tail
+   carries the same line: the statusText VERBATIM, a small dot
+   that pulses gold while busy is true (the header dot's
+   language — gold = working, green = resting), muted text,
+   Muse-side alignment. When statusText is absent or empty
+   this returns null and NOTHING renders — truthful or absent
+   (build 12-15), no placeholder. renderThread rebuilds it on
+   every render, so the 30 s poll keeps it current with no
+   reload, and 12-17's last-good retention means a failed poll
+   leaves the row (and the thread) untouched. */
+function buildActivityRow(data) {
+  if (!data || typeof data.statusText !== "string" || data.statusText.trim() === "") {
+    return null;
+  }
+  const row = document.createElement("div");
+  row.className = "activity-row" + (data.busy === true ? " busy" : "");
+  const dot = document.createElement("span");
+  dot.className = "activity-dot";
+  dot.setAttribute("aria-hidden", "true");
+  row.appendChild(dot);
+  const text = document.createElement("span");
+  text.className = "activity-text";
+  text.textContent = data.statusText;
+  row.appendChild(text);
+  return row;
 }
 
 /* ---------- Theme (build 12-11) ----------
@@ -863,10 +918,13 @@ function splitMessage(text) {
    chunk bubbles (a "CONTINUED" tick on chunks after the first,
    the time on the last) so they read in small pieces. No sender
    labels (build 12-10): like the phone app, alignment + color
-   say who is speaking. The FIRST row of each message takes
-   focus; one pinch on it opens that message's options (Read /
-   Reply / react / Latest). The date sits at the top of the well
-   as a divider, like the phone app.
+   say who is speaking. EVERY row of a message takes focus;
+   one pinch on any of its bubbles opens that message's
+   options (Read / Reply / react / Latest) — build 12-18:
+   through 12-17 only the first chunk row was live, which
+   made the tail of every long message untappable. The date
+   sits at the top of the well as a divider, like the phone
+   app.
    SCROLL (build 12-10): a re-render preserves Jeremy's reading
    position — it sticks to the bottom only when he was already
    at/near the bottom (or on first render). A refresh must never
@@ -912,22 +970,32 @@ function renderThread(thread, data) {
       row.className = "msg-row " + (fromJeremy ? "msg-jeremy" : "msg-muse") +
         (idx > 0 ? " msg-cont" : "");
 
-      if (idx === 0) {
-        row.tabIndex = 0;
-        row.setAttribute("role", "button");
-        row.setAttribute("aria-label",
-          (fromJeremy ? "Your message" : "Message from Muse") +
-          " — pinch for options");
-        row.addEventListener("click", function () {
+      /* EVERY chunk row is a tap target (build 12-18 fix).
+         Through 12-17 only the idx===0 row carried the
+         handler / tabindex / role, so every continuation
+         bubble of a long message was dead surface — and the
+         thread opens at the tail, where the visible part of
+         a long message IS its last chunk. Jeremy, live on
+         12-17: "clicking on the messages doesn't really do
+         anything." Now any bubble of the message — first,
+         middle, or last chunk — opens that message's
+         options, by tap (click) or by focus + pinch
+         (Enter/Space). Temple taps are imprecise, so the
+         whole bubble is the target, never a corner of it. */
+      row.tabIndex = 0;
+      row.setAttribute("role", "button");
+      row.setAttribute("aria-label",
+        (fromJeremy ? "Your message" : "Message from Muse") +
+        " — pinch for options");
+      row.addEventListener("click", function () {
+        openMessageOptions(msg, row);
+      });
+      row.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
           openMessageOptions(msg, row);
-        });
-        row.addEventListener("keydown", function (event) {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            openMessageOptions(msg, row);
-          }
-        });
-      }
+        }
+      });
 
       if (idx > 0 && !fromJeremy) {
         const mark = document.createElement("div");
@@ -959,6 +1027,18 @@ function renderThread(thread, data) {
     const decisionRow = buildDecisionRow(data);
     if (decisionRow) {
       list.appendChild(decisionRow);
+    }
+  }
+
+  /* Live activity (build 12-18): Muse's current activity at
+     the tail of the thread, above the build stamp — the same
+     statusText the header line shows, rendered in the flow
+     like his phone app. Null (nothing appended) when the data
+     carries no real statusText. */
+  if (data) {
+    const activityRow = buildActivityRow(data);
+    if (activityRow) {
+      list.appendChild(activityRow);
     }
   }
 
