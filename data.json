@@ -1,17 +1,12 @@
 {
-  "statusText": "Restoring the live fork app",
-  "busy": true,
+  "statusText": "",
+  "busy": false,
   "nextJob": {
     "detail": "Dilan leads both walkthroughs. Aleesha 11:00 AM Aurora (solar + battery, Xcel rebate), Kelly pickup 12:20 PM Denver, Vish 1:30 PM Erie (SunPower activation). Bitter cold — feels-like near 17°F at 11 AM. Car needs a charge tonight: 43% for a 100+ mile loop.",
     "title": "Saturday Dec 12 — Aleesha walkthrough, Aurora"
   },
   "decision": "",
   "thread": [
-    {
-      "from": "jeremy",
-      "text": "In prior builds the lens said exactly what you were doing, matching the app. Now it says you're fixing the lens sync, but that's not what the Muse app shows — you're still out of sync.",
-      "time": "9:12 PM"
-    },
     {
       "from": "muse",
       "text": "Fair — and the difference matters. In the earlier builds a build was genuinely running while you looked, and the status named that work, so it matched. Tonight 'Fixing the lens sync' stayed up after the sync was already fixed — a stale label, and stale is a lie. The phone's activity line is generated live by the app from my session; there's no feed I can tap to copy it word-for-word. What I can do — and didn't — is set the status when work starts and clear it the second it ends. It's cleared now: no build is running, so the lens shows no activity, which is the truth. That discipline is the fix, and it's on me every time.",
@@ -36,8 +31,13 @@
       "from": "muse",
       "text": "Understood — the fork is the app again, full stop. Work is already moving: prepping the QR re-add in case the tile's gone, auditing what the fork's last build has versus the phone app, and writing the build order to close the gaps. The goal stays exactly what you set: this conversation, live, in a smaller form.",
       "time": "9:31 PM"
+    },
+    {
+      "from": "muse",
+      "text": "Restoration prep is done. The re-add QR is ready if the fork tile is gone from your glasses. I audited the fork's last build against the phone app: live avatar and status, decisions in the thread, tap-anywhere messages, reply, tabs — all present. Only two gaps: no two-step confirm on answers yet, and no heart check-off in the Feed. Build order is written: your in-lens verdict on the current build first, then the confirm step, then the Feed heart.",
+      "time": "9:36 PM"
     }
   ],
   "weather": "Friday night: cold and clear. Saturday: high near 36°F, feels-like around 17°F mid-morning, gusty NW wind; snow possible Saturday night.",
-  "updated": "Updated by Muse — Friday, December 11, 9:31 PM"
+  "updated": "Updated by Muse — Friday, December 11, 9:36 PM"
 }
