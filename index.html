@@ -10,7 +10,13 @@
   <title>Muse</title>
   <link rel="icon" href="data:,">
   <script>
-  /* Build 12-13 bootstrap — runs before anything else paints.
+  /* Build 12-14 bootstrap — runs before anything else paints.
+     (12-14 removes the standalone decision card: in Jeremy's
+     real Muse app there is no "decision waiting" element —
+     Muse asks a question as an ordinary message in the thread
+     and the options ride inside that message. The lens now
+     does the same; the decision bubble is built by app.js at
+     the end of the thread. Everything else is as 12-13.)
      (12-13 strips the bolted-on extras — clock, weather line,
      NEXT UP card — and restores Muse's presence: the shared
      header is now the phone app's avatar block: Muse's real
@@ -38,7 +44,7 @@
         bootstrap can never run it — that copy needs one manual
         reopen/re-add on the glasses. */
   (function () {
-    var BUILD = "12-13";
+    var BUILD = "12-14";
     window.__MUSE_BUILD = BUILD;
     function themeNow() {
       try {
@@ -80,7 +86,7 @@
     } catch (e) {}
   })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=12">
+  <link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body>
   <main class="screen" aria-label="Muse chat">
@@ -117,19 +123,13 @@
 
     <!-- ============ CHAT VIEW ============ -->
     <section class="view" id="chatView" aria-label="Chat">
-      <!-- Decision card — styled like the decision cards in the Muse chat -->
-      <section class="decision-card" id="decisionCard" aria-label="Decision waiting">
-        <div class="card-label">DECISION WAITING</div>
-        <div class="decision-text" id="decisionText"></div>
-        <div class="decision-question" id="decisionQuestion"></div>
-        <div class="decision-note" id="decisionNote"></div>
-        <div class="decision-options" id="decisionOptions"></div>
-        <div class="decision-hint" id="decisionHint"></div>
-        <div class="decision-status" id="decisionStatus" role="status"></div>
-      </section>
-
-      <!-- Conversation thread — the main surface, like the Muse chat.
-           A message row takes focus; one pinch on it opens its options. -->
+      <!-- Conversation thread — the ONLY surface, like the Muse
+           chat. A message row takes focus; one pinch on it opens
+           its options. Build 12-14: there is NO standalone
+           decision card above the thread anymore — a pending
+           decision renders as a normal Muse message bubble at
+           the end of this thread, options inside the bubble,
+           exactly where the question sits in the conversation. -->
       <section class="thread-wrap" aria-label="Messages with Muse">
         <div class="thread-list" id="threadList"></div>
       </section>
@@ -209,6 +209,6 @@
     </div>
 
   </main>
-  <script src="app.js?v=12"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>
