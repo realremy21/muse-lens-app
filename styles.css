@@ -1,4 +1,17 @@
-/* Muse — Meta Ray-Ban Display Web App styles (build 12-10).
+/* Muse — Meta Ray-Ban Display Web App styles (build 12-11).
+   Build 12-11 (Dec 11, 2026): theme adaptation + feed images.
+   - The app now mirrors the Muse phone app's light/dark
+     behavior: colors live in CSS variables; the DARK theme is
+     the approved pre-12-07 palette, unchanged (black page,
+     #141518 well, #26282C Muse bubbles, cream #F4F1EA Jeremy
+     bubbles); the LIGHT theme is the same layout in the phone
+     app's light-mode colors. data-theme on <html> is set by the
+     index.html bootstrap (device prefers-color-scheme first,
+     America/Denver time-of-day fallback) and kept current by
+     app.js. Layout, spacing, components: untouched.
+   - Feed cards render a story image when feed.json carries an
+     https "image" URL (.feed-img); cards without one render
+     exactly as before.
    Build 12-10 (Dec 11, 2026): carbon-copy pass — same approved
    palette, but the layout now mirrors the Muse phone app's chat
    screen: header, thread owning the middle, a COMPOSER row at the
@@ -20,11 +33,55 @@
    Jeremy, decision cards styled like the in-chat option cards.
    Display rules per Meta's Web Apps design constraints:
    - 600x600 canvas, 8dp safe margin (584x584 usable)
-   - Additive display: pure black (#000000) is transparent — page background stays black,
-     visible surfaces use dark gray #1C1E21
-   - Text: #FFFFFF primary, #E4E6EB secondary, #B0B3B8 muted (4.5:1 contrast minimum)
+   - Additive display: pure black (#000000) is transparent — in the
+     dark theme the page background stays black and visible
+     surfaces use dark gray #1C1E21
+   - Text contrast 4.5:1 minimum in both themes
    - Focus-based D-pad navigation only — no cursor, no touch
 */
+
+/* ---------- Theme variables ----------
+   Dark is the default (the approved palette, verbatim). Light
+   overrides only colors — never layout. */
+:root {
+  color-scheme: dark;
+  --page-bg: #000000; /* transparent on the additive display */
+  --text: #ffffff;
+  --text-2: #e4e6eb;
+  --muted: #b0b3b8;
+  --well: #141518;
+  --surface: #1c1e21;
+  --surface-2: #26282c;
+  --surface-3: #33373d;
+  --border: #3a3f45;
+  --border-2: #4a4e54;
+  --accent: #d9a441;
+  --ok: #7ee2a0;
+  --invert-bg: #f4f1ea;
+  --invert-text: #20242a;
+  --focus: #f4f1ea;
+  --overlay-bg: rgba(8, 8, 10, 0.9);
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --page-bg: #ffffff;
+  --text: #20242a;
+  --text-2: #3f444b;
+  --muted: #6b7078;
+  --well: #f4f2ed;
+  --surface: #ffffff;
+  --surface-2: #efede8;
+  --surface-3: #e3e0d9;
+  --border: #ddd9d1;
+  --border-2: #c9c4ba;
+  --accent: #96690f;
+  --ok: #177245;
+  --invert-bg: #26282c;
+  --invert-text: #f4f1ea;
+  --focus: #20242a;
+  --overlay-bg: rgba(250, 249, 246, 0.94);
+}
 
 * {
   box-sizing: border-box;
@@ -37,8 +94,8 @@ body {
   width: 600px;
   height: 600px;
   overflow: hidden;
-  background: #000000; /* transparent on the additive display — the real world shows through */
-  color: #ffffff;
+  background: var(--page-bg);
+  color: var(--text);
   font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
@@ -77,7 +134,7 @@ body {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: #26282c;
+  background: var(--surface-2);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -93,18 +150,18 @@ body {
   font-size: 24px;
   font-weight: 700;
   line-height: 1.1;
-  color: #ffffff;
+  color: var(--text);
 }
 
 #versionTag {
   font-size: 12px;
   font-weight: 400;
-  color: #b0b3b8;
+  color: var(--muted);
 }
 
 .header-status {
   font-size: 14px;
-  color: #b0b3b8;
+  color: var(--muted);
   display: flex;
   align-items: center;
   gap: 6px;
@@ -115,7 +172,7 @@ body {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #7ee2a0;
+  background: var(--ok);
   flex: none;
 }
 
@@ -123,27 +180,27 @@ body {
    Driven by data.json (statusText / busy) so the lens reflects
    what Muse is actually doing — idle reads idle. */
 .status-dot.busy {
-  background: #d9a441;
+  background: var(--accent);
 }
 
 .header-clock {
   font-size: 22px;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--text);
   white-space: nowrap;
 }
 
 .header-clock #clockAmpm {
   font-size: 14px;
   font-weight: 600;
-  color: #b0b3b8;
+  color: var(--muted);
 }
 
 /* Weather — one slim line under the header (build 12-10). */
 .weather-strip {
   font-size: 13px;
   line-height: 1.3;
-  color: #e4e6eb;
+  color: var(--text-2);
   padding: 0 12px;
   white-space: nowrap;
   overflow: hidden;
@@ -160,7 +217,7 @@ body {
   align-self: center;
   font-size: 12px;
   letter-spacing: 1px;
-  color: #b0b3b8;
+  color: var(--muted);
   padding: 2px 0 0 0;
 }
 
@@ -170,7 +227,7 @@ body {
    to ~52% width and truncated it mid-thought ("Western Animal
    Clinic …"); full-width lines wrap instead. */
 .next-strip {
-  background: #1c1e21;
+  background: var(--surface);
   border-radius: 14px;
   padding: 8px 16px 10px 16px;
   display: flex;
@@ -188,7 +245,7 @@ body {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 2px;
-  color: #b0b3b8;
+  color: var(--muted);
   flex: none;
 }
 
@@ -196,7 +253,7 @@ body {
   font-size: 19px;
   font-weight: 700;
   line-height: 1.2;
-  color: #ffffff;
+  color: var(--text);
   flex: 1;
   min-width: 0;
   display: -webkit-box;
@@ -208,7 +265,7 @@ body {
 .strip-detail {
   font-size: 14px;
   line-height: 1.25;
-  color: #e4e6eb;
+  color: var(--text-2);
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 1;
@@ -217,8 +274,8 @@ body {
 
 /* ---------- Decision card ---------- */
 .decision-card {
-  background: #1c1e21;
-  border: 2px solid #3a3f45;
+  background: var(--surface);
+  border: 2px solid var(--border);
   border-radius: 16px;
   padding: 10px 14px;
 }
@@ -231,14 +288,14 @@ body {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 2px;
-  color: #d9a441;
+  color: var(--accent);
   margin-bottom: 5px;
 }
 
 .decision-text {
   font-size: 17px;
   line-height: 1.3;
-  color: #ffffff;
+  color: var(--text);
 }
 
 .decision-text:empty {
@@ -249,7 +306,7 @@ body {
   font-size: 20px;
   font-weight: 700;
   line-height: 1.25;
-  color: #ffffff;
+  color: var(--text);
 }
 
 .decision-question:empty {
@@ -259,7 +316,7 @@ body {
 .decision-note {
   font-size: 14px;
   line-height: 1.3;
-  color: #e4e6eb;
+  color: var(--text-2);
   margin-top: 3px;
 }
 
@@ -287,10 +344,10 @@ body {
 .reader-btn,
 .reader-reply-btn,
 .composer-icon-btn {
-  border: 2px solid #4a4e54;
+  border: 2px solid var(--border-2);
   border-radius: 14px;
-  background: #26282c;
-  color: #ffffff;
+  background: var(--surface-2);
+  color: var(--text);
   font-weight: 600;
   line-height: 1.25;
   cursor: pointer;
@@ -302,8 +359,8 @@ body {
 .reader-reply-btn:focus,
 .composer-icon-btn:focus {
   outline: none;
-  border-color: #f4f1ea;
-  background: #33373d;
+  border-color: var(--focus);
+  background: var(--surface-3);
 }
 
 .decision-btn:active,
@@ -311,7 +368,7 @@ body {
 .reader-btn:active,
 .reader-reply-btn:active,
 .composer-icon-btn:active {
-  background: #33373d;
+  background: var(--surface-3);
 }
 
 .decision-btn:disabled,
@@ -338,12 +395,13 @@ body {
 /* Armed = selected by a first tap, NOT yet sent (two-step
    confirm, kept from build 12-07). A second tap on this same
    button is what commits the answer. Styled as a full inversion
-   in this palette — cream fill, dark text — so the armed state
-   is unmistakable at a glance. */
+   in both themes — in dark: cream fill, dark text; in light:
+   charcoal fill, cream text — so the armed state is
+   unmistakable at a glance. */
 .decision-btn.armed {
-  background: #f4f1ea;
-  border-color: #f4f1ea;
-  color: #20242a;
+  background: var(--invert-bg);
+  border-color: var(--invert-bg);
+  color: var(--invert-text);
 }
 
 /* Two-step hint under the options — always visible while a card
@@ -351,7 +409,7 @@ body {
 .decision-hint {
   font-size: 13px;
   line-height: 1.3;
-  color: #b0b3b8;
+  color: var(--muted);
   margin-top: 7px;
 }
 
@@ -364,7 +422,7 @@ body {
   font-size: 15px;
   font-weight: 600;
   line-height: 1.3;
-  color: #7ee2a0;
+  color: var(--ok);
   margin-top: 7px;
 }
 
@@ -377,7 +435,7 @@ body {
 .thread-wrap {
   flex: 1;
   min-height: 0;
-  background: #141518;
+  background: var(--well);
   border-radius: 16px;
   padding: 12px 12px 6px 12px;
   display: flex;
@@ -407,7 +465,7 @@ body {
 }
 
 .msg-row:focus .msg-bubble {
-  box-shadow: 0 0 0 2px #f4f1ea;
+  box-shadow: 0 0 0 2px var(--focus);
 }
 
 .msg-muse {
@@ -431,14 +489,14 @@ body {
 }
 
 .msg-muse .msg-bubble {
-  background: #26282c;
-  color: #ffffff;
+  background: var(--surface-2);
+  color: var(--text);
   border-bottom-left-radius: 6px;
 }
 
 .msg-jeremy .msg-bubble {
-  background: #f4f1ea;
-  color: #20242a;
+  background: var(--invert-bg);
+  color: var(--invert-text);
   border-bottom-right-radius: 6px;
 }
 
@@ -457,13 +515,13 @@ body {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.5px;
-  color: #d9a441;
+  color: var(--accent);
   margin: 0 4px 2px 4px;
 }
 
 .msg-time {
   font-size: 11px;
-  color: #b0b3b8;
+  color: var(--muted);
   margin-top: 3px;
   padding: 0 4px;
 }
@@ -485,8 +543,8 @@ body {
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: #1c1e21;
-  border-color: #3a3f45;
+  background: var(--surface);
+  border-color: var(--border);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -502,8 +560,8 @@ body {
   min-width: 0;
   height: 56px;
   border-radius: 28px;
-  background: #1c1e21;
-  border: 2px solid #3a3f45;
+  background: var(--surface);
+  border: 2px solid var(--border);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -514,17 +572,17 @@ body {
 
 .composer-pill:focus {
   outline: none;
-  border-color: #f4f1ea;
-  background: #26282c;
+  border-color: var(--focus);
+  background: var(--surface-2);
 }
 
 .composer-pill:active {
-  background: #26282c;
+  background: var(--surface-2);
 }
 
 .composer-placeholder {
   font-size: 16px;
-  color: #b0b3b8;
+  color: var(--muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -535,8 +593,8 @@ body {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: #26282c;
-  color: #f4f1ea;
+  background: var(--surface-2);
+  color: var(--invert-bg);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -548,14 +606,14 @@ body {
   text-align: center;
   font-size: 13px;
   letter-spacing: 1px;
-  color: #b0b3b8;
+  color: var(--muted);
   padding-bottom: 2px;
 }
 
 .feed-wrap {
   flex: 1;
   min-height: 0;
-  background: #141518;
+  background: var(--well);
   border-radius: 16px;
   padding: 12px;
   display: flex;
@@ -573,18 +631,30 @@ body {
 .feed-card {
   width: 100%;
   text-align: left;
-  background: #1c1e21;
-  border: 2px solid #3a3f45;
+  background: var(--surface);
+  border: 2px solid var(--border);
   border-radius: 14px;
   padding: 12px 14px;
-  color: #ffffff;
+  color: var(--text);
   cursor: pointer;
 }
 
 .feed-card:focus {
   outline: none;
-  border-color: #f4f1ea;
-  background: #26282c;
+  border-color: var(--focus);
+  background: var(--surface-2);
+}
+
+/* Story image (build 12-11): rendered only when the unit carries
+   a stable https "image" URL in feed.json. The phone Feed leads
+   with the image, so it sits on top of the card, full width. */
+.feed-img {
+  display: block;
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
 }
 
 .feed-meta {
@@ -599,18 +669,17 @@ body {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.5px;
-  color: #d9a441;
+  color: var(--accent);
 }
 
 /* Category as a small outlined chip next to the kicker — the
-   phone Feed's card chrome (build 12-10). Story images wait on
-   an image field in feed.json (data lane). */
+   phone Feed's card chrome (build 12-10). */
 .feed-chip {
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.5px;
-  color: #e4e6eb;
-  border: 1px solid #4a4e54;
+  color: var(--text-2);
+  border: 1px solid var(--border-2);
   border-radius: 999px;
   padding: 1px 8px;
 }
@@ -624,14 +693,14 @@ body {
 .feed-why {
   font-size: 14px;
   line-height: 1.3;
-  color: #e4e6eb;
+  color: var(--text-2);
   margin-top: 4px;
 }
 
 .feed-empty {
   font-size: 16px;
   line-height: 1.35;
-  color: #b0b3b8;
+  color: var(--muted);
   padding: 16px 6px;
 }
 
@@ -639,8 +708,8 @@ body {
 .tab-bar {
   display: flex;
   gap: 8px;
-  background: #1c1e21;
-  border: 2px solid #3a3f45;
+  background: var(--surface);
+  border: 2px solid var(--border);
   border-radius: 16px;
   padding: 6px;
 }
@@ -656,23 +725,24 @@ body {
   background: transparent;
   border: 2px solid transparent;
   border-radius: 12px;
-  color: #b0b3b8;
+  color: var(--muted);
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
 }
 
-/* Active tab = cream filled pill with dark content — the
+/* Active tab = filled pill with inverted content — the
    phone-mimic tab look (build 12-10), same inversion language
-   as an armed decision button. */
+   as an armed decision button: cream in dark, charcoal in
+   light. */
 .tab-btn.active {
-  color: #20242a;
-  background: #f4f1ea;
+  color: var(--invert-text);
+  background: var(--invert-bg);
 }
 
 .tab-btn:focus {
   outline: none;
-  border-color: #f4f1ea;
+  border-color: var(--focus);
 }
 
 /* ---------- Overlays: options sheet + reader ---------- */
@@ -683,7 +753,7 @@ body {
   align-items: center;
   justify-content: center;
   padding: 16px;
-  background: rgba(8, 8, 10, 0.9);
+  background: var(--overlay-bg);
   z-index: 20;
 }
 
@@ -692,8 +762,8 @@ body {
 }
 
 .sheet-panel {
-  background: #1c1e21;
-  border: 2px solid #3a3f45;
+  background: var(--surface);
+  border: 2px solid var(--border);
   border-radius: 16px;
   padding: 16px;
   width: 100%;
@@ -705,7 +775,7 @@ body {
   font-size: 17px;
   font-weight: 700;
   line-height: 1.3;
-  color: #ffffff;
+  color: var(--text);
   margin-bottom: 10px;
 }
 
@@ -726,15 +796,15 @@ body {
 .sheet-status {
   font-size: 15px;
   font-weight: 600;
-  color: #7ee2a0;
+  color: var(--ok);
   padding: 8px 4px;
 }
 
 /* Reader — Style A (Pages): one chunk fills the page, big type,
    Prev/Next step through; nothing to scroll inside a page. */
 .reader-panel {
-  background: #141518;
-  border: 2px solid #3a3f45;
+  background: var(--well);
+  border: 2px solid var(--border);
   border-radius: 16px;
   padding: 18px;
   width: 100%;
@@ -747,7 +817,7 @@ body {
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.5px;
-  color: #b0b3b8;
+  color: var(--muted);
 }
 
 .reader-text {
@@ -756,7 +826,7 @@ body {
   overflow-y: auto;
   font-size: 18px;
   line-height: 1.4;
-  color: #ffffff;
+  color: var(--text);
   white-space: pre-wrap;
   overflow-wrap: break-word;
   padding-top: 12px;
@@ -765,7 +835,7 @@ body {
 .reader-page {
   text-align: center;
   font-size: 13px;
-  color: #b0b3b8;
+  color: var(--muted);
   padding: 8px 0;
 }
 
