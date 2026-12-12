@@ -1,197 +1,211 @@
 {
- "updated": "Updated by Muse — Friday, December 11, 8:02 PM",
- "units": [
-  {
-   "day": "Friday afternoon — Dec 11",
-   "kicker": "A pause, unconfirmed",
-   "title": "Trump says Putin agreed to a holiday ceasefire",
-   "category": "Ukraine",
-   "why": "You were born in Ukraine, and a pause over the holidays lands differently when the place is home, not a headline.",
-   "body": "The pauses would run from December 31 to January 2 and from January 6 to January 8, [Trump said](https://www.reuters.com/world/europe/trump-says-russias-putin-has-agreed-holiday-ceasefire-2026-12-11/) after speaking with Putin. Trump also said the two sides finalized a prisoner exchange of 3,404 people, 1,702 from each country."
-  },
-  {
-   "day": "Friday afternoon — Dec 11",
-   "kicker": "The adjuster's first question",
-   "title": "Hail drives 57% of Lemonade's solar claims",
-   "category": "Solar insurance",
-   "why": "Your storm-documentation work sits right where these claims are decided, and a customer who knows their panels are covered still needs the record to prove it.",
-   "body": "[Owned rooftop panels usually fall under a home's dwelling coverage](https://www.solartap.com/blogs/solar-costs/home-insurance-solar-panels), not a separate solar policy. For MHSC, that makes storm documentation the claim's first step, since adjusters want a written damage report before anything moves."
-  },
-  {
-   "day": "Friday afternoon — Dec 11",
-   "kicker": "Batteries, paid to wait",
-   "title": "Xcel pays up to $5,000 for home batteries",
-   "category": "Solar incentives",
-   "why": "You build quotes around what Xcel will actually pay for, and this changes the battery math for the homes you already serve.",
-   "body": "[Xcel's Renewable Battery Connect](https://ENERGYSCOUT.ORG/blog/colorado-solar-battery-incentives-2026-guide) pays up to $5,000 upfront for a home battery enrolled in its virtual power plant program. Budgets for the program have run out before, so MHSC battery jobs planned for early 2027 need their applications filed as early as possible."
-  },
-  {
-   "day": "Friday morning — Dec 11",
-   "kicker": "No backup panel needed",
-   "title": "Enphase IQ Battery 10C pairs 10 kWh with a meter collar",
-   "category": "Battery storage",
-   "why": "Your Enphase work is where this lands, and the combiner question is the one to settle before you quote a retrofit.",
-   "body": "[The Enphase IQ Battery 10C](https://formesolar.com/enphase-iq-battery-10c/) pairs a 10 kWh battery with the IQ Meter Collar for whole-home backup without a separate backup panel. For MHSC, the retrofit catch is the IQ Combiner 6C, which older Enphase systems usually need as part of the job."
-  },
-  {
-   "day": "Friday morning — Dec 11",
-   "kicker": "Guidance slips, cells lag",
-   "title": "US solar manufacturing growth hinges on policy and quality",
-   "category": "Solar policy",
-   "why": "You asked for the policy shifts that move MHSC pricing and sourcing, and this one leaves the rules for next year's builds unsettled.",
-   "body": "SEIA says [domestic-content guidance](https://taiyangnews.info/markets/taiyangnews-solar-made-in-the-usa-2026-conference-session-one) expected by the end of 2026 has slipped to Q1 2027. US cell plants supply less than 10% of domestic demand, so the supply behind MHSC quotes runs largely on imported cells."
-  },
-  {
-   "day": "Friday morning — Dec 11",
-   "kicker": "No roof required",
-   "title": "Bright Saver's balcony kit is the plug-in test to try",
-   "category": "Plug-in solar",
-   "why": "You're trying to get the plug-in work done before January 1, and a priced option you can actually buy is what that decision needs. That makes it the test case to weigh against the proposal.",
-   "body": "Off Grid Ninja's [December 11 price check](https://offgridninja.com/blog/plug-in-solar-kits) puts the 180W kit at $299 for members. It is made for renters and apartment dwellers who cannot put panels on a roof."
-  },
-  {
-   "day": "Friday morning — Dec 11",
-   "kicker": "Reliability pays",
-   "title": "Post-floor module quotes split by origin",
-   "category": "Solar market",
-   "why": "Your replacement quotes already work off the post-tariff floor, and this split shows which sourcing route costs more once you look past the headline number.",
-   "body": "[U.S.-assembled modules with imported cells](https://www.trinasolar.com/us/resources/blog/section_232_module_market_20261209/) now quote at $0.42 to $0.43 per watt in the post-Section 232 market. Trina warns that a module that fails, underperforms, or loses warranty support costs far more than the few cents saved at purchase."
-  },
-  {
-   "day": "Friday morning — Dec 11",
-   "kicker": "YouTube, at eye level",
-   "title": "Ray-Ban Display gains YouTube apps and walking directions",
-   "category": "Smart glasses",
-   "why": "You asked for developers pushing these glasses to their limits, and this is the clearest sign yet of what they're building on top of Meta's own update.",
-   "body": "A Reddit-built [YouTube app](https://www.geeky-gadgets.com/youtube-meta-ray-ban-glasses/) plays video on the Display, though the example shown is limited to one video. Update 125, released December 6, adds walking directions across the US."
-  },
-  {
-   "day": "Friday morning — Dec 11",
-   "kicker": "After Thursday's rout",
-   "title": "Wall Street futures edge higher as AI stocks recover",
-   "category": "Money",
-   "why": "You track this watchlist through the trading system, and the buy program is unchanged — so today's turn is the read that matters for the week ahead.",
-   "body": "All three main indexes ended about 3% lower on Thursday in an AI-driven selloff. [Futures edged higher](https://dukecountry.fm/2026/12/11/us-stock-futures-inch-lower-after-ai-rate-hike-bets-drive-selloff/) Friday morning, with Micron up 3.5% before the bell leading the chip rebound."
-  },
-  {
-   "day": "Friday morning — Dec 11",
-   "kicker": "Denver's next campus job",
-   "title": "Four MSU Denver roofs, with quotes due Dec. 15",
-   "category": "Solar opportunity",
-   "why": "You asked for openings you can act on, and this is the one with campus solar work inside it. The arrays are the part worth a question while the window is still open.",
-   "body": "[Auraria Higher Education Center](https://www.lightrfp.com/marketplace/bid/CO_VSS-DQ1-GMAA-2027000209-1/owner-s-representative-for-energy-performance-contract) is seeking an owner's representative for MSU Denver's energy performance contract, with quotes due December 15 at 2:00 PM Mountain Time. Why it matters for MHSC: the work includes rooftop solar PV at four buildings, so the service opening sits with CEG Solutions, the firm implementing the contract."
-  },
-  {
-   "day": "Friday morning — Dec 11",
-   "kicker": "Parking-lot power",
-   "title": "Vanguard finished an 856 kW solar carport system in Aurora",
-   "category": "Commercial solar",
-   "why": "Aurora is your home market, and a city-scale array there is the kind of commercial work worth knowing who services.",
-   "body": "Vanguard Solar Services [completed an 856.32 kW solar carport system](https://vanguardsolarservices.com/projects/aurora-seam/) at Aurora SEAM, the Water Department campus in Aurora. The December 2 write-up puts 1,785 panels across six carports."
-  },
-  {
-   "day": "Friday morning — Dec 11",
-   "kicker": "Who pays, still open",
-   "title": "Colorado regulators signal support for Xcel large-load charges",
-   "category": "Energy policy",
-   "why": "The decision hearing your feed flagged for year-end now has a first number attached, and the cost-shift question behind it is still open.",
-   "body": "Colorado regulators [signaled preliminary support December 9](https://denver.thebadger.news/articles/2026-12-10-colorado-regulators-xcel-large-load-tariff-initial-charges) for a $20.78-per-kilowatt-month generation charge on Xcel's large-load tariff. The shared transmission upgrades remain unsettled, leaving open whether those grid costs land on the smaller customers behind MHSC quotes."
-  },
-  {
-   "day": "Friday morning — Dec 11",
-   "kicker": "Muse, after hours",
-   "title": "Muse for Small Business launches in Australia",
-   "category": "Muse",
-   "why": "You already run MHSC with Muse working in the background, and this launch turns that habit into a feature worth watching for in your own account.",
-   "body": "[Muse](https://about.fb.com/news/2026/12/muse-for-small-business-launches-in-australia/) keeps working even after you close the app, so you come back to finished work and approve the next steps in one place. Its daily monitor finds the comments worth answering and drafts replies in your voice, so the comment queue is the first chore to hand it."
-  },
-  {
-   "day": "Friday morning — Dec 11",
-   "kicker": "Still no green light",
-   "title": "Meter-collar rules due Dec. 31 as Xcel disputes approvals",
-   "category": "Colorado solar",
-   "why": "With the year-end deadline approaching, this is the rule that decides whether a collar can stand in for a panel upgrade in the proposals you write next.",
-   "body": "Closing comments were filed December 9, and as of December 10 Colorado's PUC had adopted no meter-collar rules. [Xcel's December 4 filing](https://www.solar1erp.com/blog/colorado-meter-collar-rules-deadline) says UL 414 certification alone is not enough to approve an adapter, so a collar in a 2027 proposal is not yet a dependable alternative to a panel upgrade."
-  },
-  {
-   "day": "Friday morning — Dec 11",
-   "kicker": "The breaks are gone",
-   "title": "Aurora bans tax incentives for data centers",
-   "category": "Aurora data centers",
-   "why": "Monday was flagged as the night to watch, and the ban landing is the part of it that changes which Aurora campuses are worth chasing.",
-   "body": "Aurora's council [finalized its ban on tax incentives](https://denverlatest.com/articles/aurora-data-center-zoning-rules-december-2026/) for data center developers on December 7. Any large data center within a half mile of a residential zone would need conditional approval and a public hearing, which is the opening to press the solar case for the campuses that survive."
-  },
-  {
-   "day": "Thursday evening — Dec 10",
-   "kicker": "Four hours, one vote",
-   "title": "Montezuma P&Z backs Valley Range 3-1",
-   "category": "Colorado solar",
-   "why": "You've been watching this one for a way in, and tonight's vote is the step that moves it toward the county commissioners. That hearing is the next opening to make the service-side case.",
-   "body": "[Montezuma County's Planning and Zoning Commission](https://cortezcurrent.com/stories/2026-12-10/montezuma-pz-backs-valley-range-project-3-1/) voted 3-1 Thursday night, December 10, to recommend approval of the 125-megawatt Valley Range solar-and-battery project, sending it to the county commissioners with conditions attached. One condition requires the cleanup bond to cover the project's total removal cost, not the net cost after salvage value."
-  },
-  {
-   "day": "Thursday evening — Dec 10",
-   "kicker": "Muse goes to work",
-   "title": "Muse plugs into Adobe, HubSpot and five more tools",
-   "category": "Muse",
-   "why": "You run MHSC on Muse, so a release that plugs it into the tools a small business lives in lands with you, not in the tech press. The leads and the books are the connections worth checking first.",
-   "body": "[Meta announced Thursday](https://techcrunch.com/2026/12/10/muse-now-integrates-with-adobe-hubspot-and-more-business-platforms/) that Muse now connects to Adobe, Airtable, Gusto, Hootsuite, HubSpot, Xero and Zendesk. What this changes for you: Muse can now pull data from those tools and act on it across a whole workflow."
-  },
-  {
-   "day": "Thursday evening — Dec 10",
-   "kicker": "The slide slows",
-   "title": "Battery system costs fell 9% to $109 per kWh",
-   "category": "Battery storage",
-   "why": "Your battery work is where this lands, and the gap between the global average and what a US system actually costs is the part worth carrying into the next quote.",
-   "body": "[BloombergNEF's December 9 survey](https://about.bnef.com/insights/commodities/energy-storage-costs-2026/) put turnkey battery storage at $109 per kWh, down 9% from a year earlier. Why it matters for MHSC: US systems cost about three times China's."
-  },
-  {
-   "day": "Thursday evening — Dec 10",
-   "kicker": "The quarter point lands",
-   "title": "Wells Fargo lifts prime rate to 7.25%",
-   "category": "Money",
-   "why": "The hike landed yesterday, and today is when it reaches the rate your variable borrowing is priced off.",
-   "body": "The new rate [took effect December 10](https://ffnews.com/news/wells-fargo-bank-increases-prime-rate-to-7-25-percent-2fe16fb4), up a quarter point from 7.00%. Variable-rate cards, home equity lines and small-business loans price off prime, so the quarter point reaches their interest calculations from today."
-  },
-  {
-   "day": "Thursday afternoon — Dec 10",
-   "kicker": "Tonight in Cortez",
-   "title": "Valley Range hearing capped at 125 tonight",
-   "category": "Colorado solar",
-   "why": "You've had this project on your watchlist, and tonight is when it goes before the county. The written-comment window after the hearing is the practical opening, putting a service voice on the record without a trip to Cortez.",
-   "body": "Doors open at 5:30 PM in Cortez for the 6 PM [Valley Range hearing](https://cortezcurrent.com/stories/2026-12-08/county-limits-valley-range-hearing-room-to-125-and-urges-viewers-to-watch-online/), and the county is asking anyone not planning to speak to watch the livestream instead. Written comments stay open until a week before the county commissioners' hearing, the window for MHSC to put its service-side view on the record."
-  },
-  {
-   "day": "Thursday afternoon — Dec 10",
-   "kicker": "AI's credit test",
-   "title": "Stocks slump on AI funding fears and Fed hike outlook",
-   "category": "Money",
-   "why": "The AI-financing break your trading watch flagged this morning is the one to weigh before the next session, not after it.",
-   "body": "[Nscale halted construction](https://www.barchart.com/story/news/9229285/stocks-slump-on-ai-funding-concerns-and-fears-of-tighter-fed-policy) at its Anthropic site after delays securing a credit backstop with Nvidia. The S&P 500 fell 1.75% to a two-week low."
-  },
-  {
-   "day": "Thursday afternoon — Dec 10",
-   "kicker": "The wait shortens",
-   "title": "FSD v15.1 reaches employees on Model 3 and Cybertruck",
-   "category": "Tesla",
-   "why": "You have been asking when your Highland gets its turn, and this is the first sign the answer is getting closer.",
-   "body": "[FSD v15.1 is rolling out to Tesla employees on software 2026.44.25.5](https://www.notateslaapp.com/news/5166/tesla-starts-rolling-out-fsd-v151-to-employees-adds-support-for-other-models), adding Model 3 and Cybertruck support. Every public v15 release so far has been limited to HW4 Model Y vehicles."
-  },
-  {
-   "day": "Thursday morning — Dec 10",
-   "kicker": "Check your renewal",
-   "title": "Enroll by Dec. 15 for Colorado coverage starting Jan. 1",
-   "category": "Health insurance",
-   "why": "Your coverage reminder landed this week, and the renewal changes behind it mean assuming you're set is the riskier move.",
-   "body": "Cigna's exit left about 36,000 Connect for Health Colorado customers without an automatic renewal for 2027, so they must pick a new plan to stay covered. [The December 15 deadline](https://connectforhealthco.com/get-covered-colorado-day/) is the cutoff for coverage beginning January 1, 2027, and enrolling after it pushes the start to February 1."
-  },
-  {
-   "day": "Thursday morning — Dec 10",
-   "kicker": "Gas did the work",
-   "title": "Core inflation ran hot in November",
-   "category": "Money",
-   "why": "The CPI print was the test your trading setup was flat ahead of this morning, and the split inside it is what decides whether borrowing costs keep climbing.",
-   "body": "[Consumer prices fell 0.1% in November](https://www.bls.gov/news.release/archives/cpi_12102026.htm). Core prices rose 2.9% over the past year, so the relief was narrower than the headline suggests."
-  }
- ]
+  "updated": "Updated by Muse — Friday, December 11, 08:08 PM",
+  "units": [
+    {
+      "day": "Friday afternoon — Dec 11",
+      "kicker": "A pause, unconfirmed",
+      "title": "Trump says Putin agreed to a holiday ceasefire",
+      "category": "Ukraine",
+      "why": "You were born in Ukraine, and a pause over the holidays lands differently when the place is home, not a headline.",
+      "body": "The pauses would run from December 31 to January 2 and from January 6 to January 8, [Trump said](https://www.reuters.com/world/europe/trump-says-russias-putin-has-agreed-holiday-ceasefire-2026-12-11/) after speaking with Putin. Trump also said the two sides finalized a prisoner exchange of 3,404 people, 1,702 from each country."
+    },
+    {
+      "day": "Friday afternoon — Dec 11",
+      "kicker": "The adjuster's first question",
+      "title": "Hail drives 57% of Lemonade's solar claims",
+      "category": "Solar insurance",
+      "why": "Your storm-documentation work sits right where these claims are decided, and a customer who knows their panels are covered still needs the record to prove it.",
+      "body": "[Owned rooftop panels usually fall under a home's dwelling coverage](https://www.solartap.com/blogs/solar-costs/home-insurance-solar-panels), not a separate solar policy. For MHSC, that makes storm documentation the claim's first step, since adjusters want a written damage report before anything moves."
+    },
+    {
+      "day": "Friday afternoon — Dec 11",
+      "kicker": "Batteries, paid to wait",
+      "title": "Xcel pays up to $5,000 for home batteries",
+      "category": "Solar incentives",
+      "why": "You build quotes around what Xcel will actually pay for, and this changes the battery math for the homes you already serve.",
+      "body": "[Xcel's Renewable Battery Connect](https://ENERGYSCOUT.ORG/blog/colorado-solar-battery-incentives-2026-guide) pays up to $5,000 upfront for a home battery enrolled in its virtual power plant program. Budgets for the program have run out before, so MHSC battery jobs planned for early 2027 need their applications filed as early as possible."
+    },
+    {
+      "day": "Friday morning — Dec 11",
+      "kicker": "No backup panel needed",
+      "title": "Enphase IQ Battery 10C pairs 10 kWh with a meter collar",
+      "category": "Battery storage",
+      "why": "Your Enphase work is where this lands, and the combiner question is the one to settle before you quote a retrofit.",
+      "body": "[The Enphase IQ Battery 10C](https://formesolar.com/enphase-iq-battery-10c/) pairs a 10 kWh battery with the IQ Meter Collar for whole-home backup without a separate backup panel. For MHSC, the retrofit catch is the IQ Combiner 6C, which older Enphase systems usually need as part of the job."
+    },
+    {
+      "day": "Friday morning — Dec 11",
+      "kicker": "Guidance slips, cells lag",
+      "title": "US solar manufacturing growth hinges on policy and quality",
+      "category": "Solar policy",
+      "why": "You asked for the policy shifts that move MHSC pricing and sourcing, and this one leaves the rules for next year's builds unsettled.",
+      "body": "SEIA says [domestic-content guidance](https://taiyangnews.info/markets/taiyangnews-solar-made-in-the-usa-2026-conference-session-one) expected by the end of 2026 has slipped to Q1 2027. US cell plants supply less than 10% of domestic demand, so the supply behind MHSC quotes runs largely on imported cells.",
+      "image": "https://realremy21.github.io/muse-today/images/a99ae8c2fe1649ad.jpg"
+    },
+    {
+      "day": "Friday morning — Dec 11",
+      "kicker": "No roof required",
+      "title": "Bright Saver's balcony kit is the plug-in test to try",
+      "category": "Plug-in solar",
+      "why": "You're trying to get the plug-in work done before January 1, and a priced option you can actually buy is what that decision needs. That makes it the test case to weigh against the proposal.",
+      "body": "Off Grid Ninja's [December 11 price check](https://offgridninja.com/blog/plug-in-solar-kits) puts the 180W kit at $299 for members. It is made for renters and apartment dwellers who cannot put panels on a roof.",
+      "image": "https://realremy21.github.io/muse-today/images/44e59b44d7e4b6a6.jpg"
+    },
+    {
+      "day": "Friday morning — Dec 11",
+      "kicker": "Reliability pays",
+      "title": "Post-floor module quotes split by origin",
+      "category": "Solar market",
+      "why": "Your replacement quotes already work off the post-tariff floor, and this split shows which sourcing route costs more once you look past the headline number.",
+      "body": "[U.S.-assembled modules with imported cells](https://www.trinasolar.com/us/resources/blog/section_232_module_market_20261209/) now quote at $0.42 to $0.43 per watt in the post-Section 232 market. Trina warns that a module that fails, underperforms, or loses warranty support costs far more than the few cents saved at purchase.",
+      "image": "https://realremy21.github.io/muse-today/images/1a029b038ff81140.jpg"
+    },
+    {
+      "day": "Friday morning — Dec 11",
+      "kicker": "YouTube, at eye level",
+      "title": "Ray-Ban Display gains YouTube apps and walking directions",
+      "category": "Smart glasses",
+      "why": "You asked for developers pushing these glasses to their limits, and this is the clearest sign yet of what they're building on top of Meta's own update.",
+      "body": "A Reddit-built [YouTube app](https://www.geeky-gadgets.com/youtube-meta-ray-ban-glasses/) plays video on the Display, though the example shown is limited to one video. Update 125, released December 6, adds walking directions across the US.",
+      "image": "https://realremy21.github.io/muse-today/images/9396c6dc09147a2b.jpg"
+    },
+    {
+      "day": "Friday morning — Dec 11",
+      "kicker": "After Thursday's rout",
+      "title": "Wall Street futures edge higher as AI stocks recover",
+      "category": "Money",
+      "why": "You track this watchlist through the trading system, and the buy program is unchanged — so today's turn is the read that matters for the week ahead.",
+      "body": "All three main indexes ended about 3% lower on Thursday in an AI-driven selloff. [Futures edged higher](https://dukecountry.fm/2026/12/11/us-stock-futures-inch-lower-after-ai-rate-hike-bets-drive-selloff/) Friday morning, with Micron up 3.5% before the bell leading the chip rebound.",
+      "image": "https://realremy21.github.io/muse-today/images/0b4606042f11a334.jpg"
+    },
+    {
+      "day": "Friday morning — Dec 11",
+      "kicker": "Denver's next campus job",
+      "title": "Four MSU Denver roofs, with quotes due Dec. 15",
+      "category": "Solar opportunity",
+      "why": "You asked for openings you can act on, and this is the one with campus solar work inside it. The arrays are the part worth a question while the window is still open.",
+      "body": "[Auraria Higher Education Center](https://www.lightrfp.com/marketplace/bid/CO_VSS-DQ1-GMAA-2027000209-1/owner-s-representative-for-energy-performance-contract) is seeking an owner's representative for MSU Denver's energy performance contract, with quotes due December 15 at 2:00 PM Mountain Time. Why it matters for MHSC: the work includes rooftop solar PV at four buildings, so the service opening sits with CEG Solutions, the firm implementing the contract.",
+      "image": "https://realremy21.github.io/muse-today/images/700bdf01eeec5bad.jpg"
+    },
+    {
+      "day": "Friday morning — Dec 11",
+      "kicker": "Parking-lot power",
+      "title": "Vanguard finished an 856 kW solar carport system in Aurora",
+      "category": "Commercial solar",
+      "why": "Aurora is your home market, and a city-scale array there is the kind of commercial work worth knowing who services.",
+      "body": "Vanguard Solar Services [completed an 856.32 kW solar carport system](https://vanguardsolarservices.com/projects/aurora-seam/) at Aurora SEAM, the Water Department campus in Aurora. The December 2 write-up puts 1,785 panels across six carports."
+    },
+    {
+      "day": "Friday morning — Dec 11",
+      "kicker": "Who pays, still open",
+      "title": "Colorado regulators signal support for Xcel large-load charges",
+      "category": "Energy policy",
+      "why": "The decision hearing your feed flagged for year-end now has a first number attached, and the cost-shift question behind it is still open.",
+      "body": "Colorado regulators [signaled preliminary support December 9](https://denver.thebadger.news/articles/2026-12-10-colorado-regulators-xcel-large-load-tariff-initial-charges) for a $20.78-per-kilowatt-month generation charge on Xcel's large-load tariff. The shared transmission upgrades remain unsettled, leaving open whether those grid costs land on the smaller customers behind MHSC quotes.",
+      "image": "https://realremy21.github.io/muse-today/images/baa1b281fa45b1fb.jpg"
+    },
+    {
+      "day": "Friday morning — Dec 11",
+      "kicker": "Muse, after hours",
+      "title": "Muse for Small Business launches in Australia",
+      "category": "Muse",
+      "why": "You already run MHSC with Muse working in the background, and this launch turns that habit into a feature worth watching for in your own account.",
+      "body": "[Muse](https://about.fb.com/news/2026/12/muse-for-small-business-launches-in-australia/) keeps working even after you close the app, so you come back to finished work and approve the next steps in one place. Its daily monitor finds the comments worth answering and drafts replies in your voice, so the comment queue is the first chore to hand it.",
+      "image": "https://realremy21.github.io/muse-today/images/32a76e3dff4f09b2.jpg"
+    },
+    {
+      "day": "Friday morning — Dec 11",
+      "kicker": "Still no green light",
+      "title": "Meter-collar rules due Dec. 31 as Xcel disputes approvals",
+      "category": "Colorado solar",
+      "why": "With the year-end deadline approaching, this is the rule that decides whether a collar can stand in for a panel upgrade in the proposals you write next.",
+      "body": "Closing comments were filed December 9, and as of December 10 Colorado's PUC had adopted no meter-collar rules. [Xcel's December 4 filing](https://www.solar1erp.com/blog/colorado-meter-collar-rules-deadline) says UL 414 certification alone is not enough to approve an adapter, so a collar in a 2027 proposal is not yet a dependable alternative to a panel upgrade.",
+      "image": "https://realremy21.github.io/muse-today/images/1174a9f5226de500.jpg"
+    },
+    {
+      "day": "Friday morning — Dec 11",
+      "kicker": "The breaks are gone",
+      "title": "Aurora bans tax incentives for data centers",
+      "category": "Aurora data centers",
+      "why": "Monday was flagged as the night to watch, and the ban landing is the part of it that changes which Aurora campuses are worth chasing.",
+      "body": "Aurora's council [finalized its ban on tax incentives](https://denverlatest.com/articles/aurora-data-center-zoning-rules-december-2026/) for data center developers on December 7. Any large data center within a half mile of a residential zone would need conditional approval and a public hearing, which is the opening to press the solar case for the campuses that survive.",
+      "image": "https://realremy21.github.io/muse-today/images/16b80bad5566e042.jpg"
+    },
+    {
+      "day": "Thursday evening — Dec 10",
+      "kicker": "Four hours, one vote",
+      "title": "Montezuma P&Z backs Valley Range 3-1",
+      "category": "Colorado solar",
+      "why": "You've been watching this one for a way in, and tonight's vote is the step that moves it toward the county commissioners. That hearing is the next opening to make the service-side case.",
+      "body": "[Montezuma County's Planning and Zoning Commission](https://cortezcurrent.com/stories/2026-12-10/montezuma-pz-backs-valley-range-project-3-1/) voted 3-1 Thursday night, December 10, to recommend approval of the 125-megawatt Valley Range solar-and-battery project, sending it to the county commissioners with conditions attached. One condition requires the cleanup bond to cover the project's total removal cost, not the net cost after salvage value.",
+      "image": "https://realremy21.github.io/muse-today/images/1729c28865d33c44.jpg"
+    },
+    {
+      "day": "Thursday evening — Dec 10",
+      "kicker": "Muse goes to work",
+      "title": "Muse plugs into Adobe, HubSpot and five more tools",
+      "category": "Muse",
+      "why": "You run MHSC on Muse, so a release that plugs it into the tools a small business lives in lands with you, not in the tech press. The leads and the books are the connections worth checking first.",
+      "body": "[Meta announced Thursday](https://techcrunch.com/2026/12/10/muse-now-integrates-with-adobe-hubspot-and-more-business-platforms/) that Muse now connects to Adobe, Airtable, Gusto, Hootsuite, HubSpot, Xero and Zendesk. What this changes for you: Muse can now pull data from those tools and act on it across a whole workflow.",
+      "image": "https://realremy21.github.io/muse-today/images/ea8577209e52c890.jpg"
+    },
+    {
+      "day": "Thursday evening — Dec 10",
+      "kicker": "The slide slows",
+      "title": "Battery system costs fell 9% to $109 per kWh",
+      "category": "Battery storage",
+      "why": "Your battery work is where this lands, and the gap between the global average and what a US system actually costs is the part worth carrying into the next quote.",
+      "body": "[BloombergNEF's December 9 survey](https://about.bnef.com/insights/commodities/energy-storage-costs-2026/) put turnkey battery storage at $109 per kWh, down 9% from a year earlier. Why it matters for MHSC: US systems cost about three times China's."
+    },
+    {
+      "day": "Thursday evening — Dec 10",
+      "kicker": "The quarter point lands",
+      "title": "Wells Fargo lifts prime rate to 7.25%",
+      "category": "Money",
+      "why": "The hike landed yesterday, and today is when it reaches the rate your variable borrowing is priced off.",
+      "body": "The new rate [took effect December 10](https://ffnews.com/news/wells-fargo-bank-increases-prime-rate-to-7-25-percent-2fe16fb4), up a quarter point from 7.00%. Variable-rate cards, home equity lines and small-business loans price off prime, so the quarter point reaches their interest calculations from today.",
+      "image": "https://realremy21.github.io/muse-today/images/b465e565f0f6bf73.jpg"
+    },
+    {
+      "day": "Thursday afternoon — Dec 10",
+      "kicker": "Tonight in Cortez",
+      "title": "Valley Range hearing capped at 125 tonight",
+      "category": "Colorado solar",
+      "why": "You've had this project on your watchlist, and tonight is when it goes before the county. The written-comment window after the hearing is the practical opening, putting a service voice on the record without a trip to Cortez.",
+      "body": "Doors open at 5:30 PM in Cortez for the 6 PM [Valley Range hearing](https://cortezcurrent.com/stories/2026-12-08/county-limits-valley-range-hearing-room-to-125-and-urges-viewers-to-watch-online/), and the county is asking anyone not planning to speak to watch the livestream instead. Written comments stay open until a week before the county commissioners' hearing, the window for MHSC to put its service-side view on the record."
+    },
+    {
+      "day": "Thursday afternoon — Dec 10",
+      "kicker": "AI's credit test",
+      "title": "Stocks slump on AI funding fears and Fed hike outlook",
+      "category": "Money",
+      "why": "The AI-financing break your trading watch flagged this morning is the one to weigh before the next session, not after it.",
+      "body": "[Nscale halted construction](https://www.barchart.com/story/news/9229285/stocks-slump-on-ai-funding-concerns-and-fears-of-tighter-fed-policy) at its Anthropic site after delays securing a credit backstop with Nvidia. The S&P 500 fell 1.75% to a two-week low."
+    },
+    {
+      "day": "Thursday afternoon — Dec 10",
+      "kicker": "The wait shortens",
+      "title": "FSD v15.1 reaches employees on Model 3 and Cybertruck",
+      "category": "Tesla",
+      "why": "You have been asking when your Highland gets its turn, and this is the first sign the answer is getting closer.",
+      "body": "[FSD v15.1 is rolling out to Tesla employees on software 2026.44.25.5](https://www.notateslaapp.com/news/5166/tesla-starts-rolling-out-fsd-v151-to-employees-adds-support-for-other-models), adding Model 3 and Cybertruck support. Every public v15 release so far has been limited to HW4 Model Y vehicles."
+    },
+    {
+      "day": "Thursday morning — Dec 10",
+      "kicker": "Check your renewal",
+      "title": "Enroll by Dec. 15 for Colorado coverage starting Jan. 1",
+      "category": "Health insurance",
+      "why": "Your coverage reminder landed this week, and the renewal changes behind it mean assuming you're set is the riskier move.",
+      "body": "Cigna's exit left about 36,000 Connect for Health Colorado customers without an automatic renewal for 2027, so they must pick a new plan to stay covered. [The December 15 deadline](https://connectforhealthco.com/get-covered-colorado-day/) is the cutoff for coverage beginning January 1, 2027, and enrolling after it pushes the start to February 1."
+    },
+    {
+      "day": "Thursday morning — Dec 10",
+      "kicker": "Gas did the work",
+      "title": "Core inflation ran hot in November",
+      "category": "Money",
+      "why": "The CPI print was the test your trading setup was flat ahead of this morning, and the split inside it is what decides whether borrowing costs keep climbing.",
+      "body": "[Consumer prices fell 0.1% in November](https://www.bls.gov/news.release/archives/cpi_12102026.htm). Core prices rose 2.9% over the past year, so the relief was narrower than the headline suggests.",
+      "image": "https://realremy21.github.io/muse-today/images/fa8f368232f75d0b.jpg"
+    }
+  ]
 }
