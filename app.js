@@ -1,6 +1,32 @@
 "use strict";
 
-/* Build 12-13 (Dec 11, 2026): STRIP THE EXTRAS, RESTORE MUSE,
+/* Build 12-14 (Dec 11, 2026): DECISIONS JOIN THE CONVERSATION.
+   Jeremy on 12-13: "Why'd you leave the decision waiting thing
+   there? … That's not something I'm used to seeing. I just open
+   it up and we have our main conversation flow." He was right:
+   the lens still rendered a pending decision as a standalone
+   DECISION WAITING card bolted above the thread, and his real
+   Muse app has no such element — Muse asks a question as an
+   ordinary message in the thread and the tappable options are
+   part of that message. So:
+   - The standalone decision card is GONE from the markup; no
+     decision-shaped element exists outside the message flow,
+     and the header status line carries only Muse's activity.
+   - A pending decision (data.decisionCard) now renders as a
+     normal Muse message bubble at the END of the thread —
+     chronologically the newest message — with its options as
+     buttons inside the bubble. The thread opens at the tail,
+     so the question is what he sees on open, like his app.
+   - The plain data.decision summary line is no longer rendered
+     anywhere: it duplicated what the thread already says, and
+     a decision without options is not actionable on the lens.
+   - The two-step confirm mechanic is byte-for-byte the same
+     (first tap arms, second tap commits, exactly one POST,
+     optimistic confirm + retry queue). Only presentation moved.
+   Everything else — presence header, sampled colors, composer
+   pill, floating nav, Feed layout, theme engine, self-update,
+   tap-to-read, Reader, scroll behavior — is exactly as 12-13.
+   Build 12-13 (Dec 11, 2026): STRIP THE EXTRAS, RESTORE MUSE,
    MATCH HIS FEED. Jeremy on 12-12: the lens still missed "your
    usual cute Muse" and had "extra stuff like the time, the
    weather, next decision" bolted on. So:
@@ -137,7 +163,7 @@ const MUSE_DATA = {
 /* The running build tag. The index.html bootstrap sets
    window.__MUSE_BUILD before this file loads; the literal is
    the fallback if app.js is ever served without it. */
-const BUILD = window.__MUSE_BUILD || "12-13";
+const BUILD = window.__MUSE_BUILD || "12-14";
 
 /* ---------- Theme (build 12-11) ----------
    Mirror the Muse phone app: light in the day, dark at night.
@@ -372,9 +398,9 @@ function deliver(body) {
 }
 
 /* Retry everything still queued. A decision answer that fails
-   its retry is un-answered on screen (the card comes back with
-   a "couldn't send" note) so Jeremy can answer it again —
-   nothing is ever silently lost. */
+   its retry is un-answered on screen (the decision bubble asks
+   again, with a "couldn't send" note) so Jeremy can answer it
+   again — nothing is ever silently lost. */
 let flushing = false;
 async function flushPending() {
   if (flushing) {
@@ -400,7 +426,7 @@ async function flushPending() {
 }
 
 /* Undo the optimistic answered state for one decision after a
-   failed retry, so its card asks again. */
+   failed retry, so its bubble asks again. */
 function restoreFailedDecision(decisionId) {
   try {
     const raw = localStorage.getItem(ANSWERED_KEY);
@@ -417,8 +443,9 @@ function restoreFailedDecision(decisionId) {
   }
 }
 
-/* Set when a queued decision answer failed delivery; the card
-   shows the note once so he knows to answer again. */
+/* Set when a queued decision answer failed delivery; the
+   decision bubble shows the note once so he knows to answer
+   again. */
 let sendFailedNote = false;
 
 /* ---------- Rendering ---------- */
@@ -433,10 +460,12 @@ function renderDashboard() {
      rendered anywhere (NEXT UP card and weather line removed
      at Jeremy's word). The fields still arrive in data.json —
      the sync is untouched — they just don't bolt extra chrome
-     onto his chat view. */
+     onto his chat view.
+     Build 12-14: no separate decision render either — the
+     thread render appends the pending decision as a bubble at
+     the end of the thread (see buildDecisionRow). */
   renderStatus(data);
-  renderDecision(data);
-  renderThread(data.thread);
+  renderThread(data.thread, data);
 }
 
 /* Header status — mirrors what Muse is actually doing, from
@@ -455,68 +484,88 @@ function renderStatus(data) {
   }
 }
 
-/* The option currently ARMED (selected by a first tap) on the
-   decision card, or null. Arming never sends anything — only a
-   second tap on the same option commits. Reset on every render
-   so a refresh can never leave a stale arm behind. */
+/* The option currently ARMED (selected by a first tap) in the
+   decision bubble, or null. Arming never sends anything — only
+   a second tap on the same option commits. Reset on every
+   render so a refresh can never leave a stale arm behind. */
 let armedOption = null;
 
-/* Decision card — interactive when data.decisionCard is present
-   (question + up to 3 option buttons); otherwise the plain
-   decision line renders exactly as before. Absence of the field
-   must never break the dashboard.
+/* Build ONE thread row for the pending decision, or return
+   null when there is nothing to ask. Build 12-14: the decision
+   is NOT a separate card above the thread anymore — Jeremy's
+   real Muse app has no "decision waiting" element; Muse asks
+   a question as an ordinary message in the thread and the
+   options are part of that message. So the decision renders
+   here as a normal Muse message row (the same charcoal
+   bubble as any Muse message) at the END of the thread, where
+   the question sits chronologically, with its option buttons
+   inside the bubble. renderThread appends it after the last
+   message, and the thread opens at the tail — the question is
+   what he sees on open, exactly like his app.
+
+   Interactive only when data.decisionCard is present (question
+   + up to 3 option buttons). The plain data.decision summary
+   line is no longer rendered anywhere: it duplicated what the
+   thread already says, and a decision without options is not
+   actionable on the lens. Absence of the field must never
+   break the dashboard.
 
    TWO-STEP CONFIRM (build 12-07, Jeremy's directive Dec 11,
-   2026): a single tap on an option only arms it — the button
-   fills cream and the status line names what a second tap will
-   send. A second tap on that same option sends the answer.
-   Tapping a different option moves the arm. No single tap, and
-   no focus landing on a button, can ever submit an answer. */
-function renderDecision(data) {
-  const textEl = document.getElementById("decisionText");
-  const questionEl = document.getElementById("decisionQuestion");
-  const noteEl = document.getElementById("decisionNote");
-  const optionsEl = document.getElementById("decisionOptions");
-  const hintEl = document.getElementById("decisionHint");
-  const statusEl = document.getElementById("decisionStatus");
-  if (!textEl || !questionEl || !optionsEl || !statusEl) {
-    return;
-  }
+   2026 — mechanic unchanged in 12-14): a single tap on an
+   option only arms it — the button fills with Jeremy's tan and
+   the status line names what a second tap will send. A second
+   tap on that same option sends the answer. Tapping a
+   different option moves the arm. No single tap, and no focus
+   landing on a button, can ever submit an answer. */
+function buildDecisionRow(data) {
   armedOption = null;
 
   const card = data.decisionCard;
   const valid = card && typeof card.id === "string" && typeof card.question === "string" &&
     Array.isArray(card.options) && card.options.length > 0;
-  const section = document.getElementById("decisionCard");
   if (!valid) {
-    textEl.textContent = data.decision;
-    questionEl.textContent = "";
-    if (noteEl) noteEl.textContent = "";
-    optionsEl.textContent = "";
-    if (hintEl) hintEl.textContent = "";
-    statusEl.textContent = "";
-    if (section) {
-      section.style.display = data.decision ? "" : "none";
-    }
-    return;
-  }
-  if (section) {
-    section.style.display = "";
+    return null;
   }
 
-  textEl.textContent = "";
+  const row = document.createElement("div");
+  row.className = "msg-row msg-muse msg-decision";
+
+  const bubble = document.createElement("div");
+  bubble.className = "msg-bubble";
+
+  const questionEl = document.createElement("div");
+  questionEl.className = "decision-question";
   questionEl.textContent = card.question;
-  if (noteEl) {
-    noteEl.textContent = typeof card.note === "string" ? card.note : "";
-  }
-  optionsEl.textContent = "";
-  statusEl.textContent = "";
-  if (hintEl) {
-    hintEl.textContent = "Tap once to select, again to send.";
+  bubble.appendChild(questionEl);
+
+  if (typeof card.note === "string" && card.note) {
+    const noteEl = document.createElement("div");
+    noteEl.className = "decision-note";
+    noteEl.textContent = card.note;
+    bubble.appendChild(noteEl);
   }
 
-  /* Already answered this decision (from a previous open)? Show
-     the answered state instead of asking again. */
+  const optionsEl = document.createElement("div");
+  optionsEl.className = "decision-options";
+  optionsEl.id = "decisionOptions";
+  bubble.appendChild(optionsEl);
+
+  const hintEl = document.createElement("div");
+  hintEl.className = "decision-hint";
+  hintEl.id = "decisionHint";
+  bubble.appendChild(hintEl);
+
+  const statusEl = document.createElement("div");
+  statusEl.className = "decision-status";
+  statusEl.id = "decisionStatus";
+  statusEl.setAttribute("role", "status");
+  bubble.appendChild(statusEl);
+
+  row.appendChild(bubble);
+
+  /* Already answered this decision (from a previous open)? The
+     bubble stays in the flow with the outcome noted under the
+     question, instead of asking again. */
   let answered = null;
   try {
     const raw = localStorage.getItem(ANSWERED_KEY);
@@ -530,10 +579,11 @@ function renderDecision(data) {
     /* no stored answer — fall through to the buttons */
   }
   if (answered) {
-    if (hintEl) hintEl.textContent = "";
     statusEl.textContent = "Answer sent to Muse: " + answered.option;
-    return;
+    return row;
   }
+
+  hintEl.textContent = "Tap once to select, again to send.";
 
   if (sendFailedNote) {
     sendFailedNote = false;
@@ -553,6 +603,8 @@ function renderDecision(data) {
     });
     optionsEl.appendChild(btn);
   });
+
+  return row;
 }
 
 /* One tap on a decision option. First tap arms the option (and
@@ -667,9 +719,14 @@ function splitMessage(text) {
    position — it sticks to the bottom only when he was already
    at/near the bottom (or on first render). A refresh must never
    yank him away from a message he scrolled up to read.
+   DECISION (build 12-14): when data carries a pending
+   decisionCard, its bubble is appended after the last message
+   — chronologically the newest thing in the conversation — so
+   opening at the tail puts the question on screen, like his
+   app. There is no decision element anywhere outside this list.
    Missing/empty thread renders an empty list so older data.json
    copies never break the dashboard. */
-function renderThread(thread) {
+function renderThread(thread, data) {
   const list = document.getElementById("threadList");
   if (!list) {
     return;
@@ -741,6 +798,17 @@ function renderThread(thread) {
       list.appendChild(row);
     });
   });
+
+  /* The pending decision, as the newest Muse bubble in the
+     flow (build 12-14). Appended before the scroll settle so
+     the tail position includes it. */
+  if (data) {
+    const decisionRow = buildDecisionRow(data);
+    if (decisionRow) {
+      list.appendChild(decisionRow);
+    }
+  }
+
   /* Stick to the newest message only when he was already there;
      otherwise restore his reading position. */
   if (wasAtBottom) {
