@@ -10,7 +10,16 @@
   <title>Muse</title>
   <link rel="icon" href="data:,">
   <script>
-  /* Build 12-17 bootstrap — runs before anything else paints.
+  /* Build 12-18 bootstrap — runs before anything else paints.
+     (12-18 fixes two defects from Jeremy's live 12-17 test:
+     message taps were dead on every continuation chunk of a
+     long message — only the first chunk row carried the tap
+     handler, and the thread opens at the tail where the LAST
+     chunk is what's visible — so now every bubble of every
+     message opens its options; and the chat thread now shows
+     Muse's live activity at its tail (statusText verbatim +
+     a working indicator while busy), like his phone app.
+     Everything below is as 12-17.)
      (12-17 fixes the empty-lens bug: app.js's payload gate
      required a TRUTHY `decision`, but the sync writes
      decision:"" whenever no decision is pending — so the real
@@ -70,7 +79,7 @@
         bootstrap can never run it — that copy needs one manual
         reopen/re-add on the glasses. */
   (function () {
-    var BUILD = "12-17";
+    var BUILD = "12-18";
     window.__MUSE_BUILD = BUILD;
     function themeNow() {
       try {
@@ -112,7 +121,7 @@
     } catch (e) {}
   })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=17">
+  <link rel="stylesheet" href="styles.css?v=18">
 </head>
 <body>
   <main class="screen" aria-label="Muse chat">
@@ -245,6 +254,6 @@
     </div>
 
   </main>
-  <script src="app.js?v=17"></script>
+  <script src="app.js?v=18"></script>
 </body>
 </html>
