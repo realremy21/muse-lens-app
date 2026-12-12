@@ -1,6 +1,15 @@
 "use strict";
 
-/* Build 12-11 (Dec 11, 2026): theme adaptation + self-update +
+/* Build 12-12 (Dec 11, 2026): VISUAL-MATCH REBUILD — no behavior
+   change in this file beyond the build tag. Jeremy sent a
+   screenshot of his real Muse phone app; the lens CSS/markup
+   now match it (tan #857252 Jeremy bubbles, wide #202020 Muse
+   bubbles on pure black, #252525 composer pill with '+' and mic
+   glyphs, floating #252525 nav pill with a near-black active
+   highlight, slim header bar). All 12-11 machinery below —
+   theme engine, self-update, feed images, two-step decision
+   confirm, optimistic send — is exactly as it was.
+   Build 12-11 (Dec 11, 2026): theme adaptation + self-update +
    feed images.
    - THEME: like the Muse phone app, the lens now runs light
      in the day and dark at night. desiredTheme() follows the
@@ -93,7 +102,7 @@ const MUSE_DATA = {
 /* The running build tag. The index.html bootstrap sets
    window.__MUSE_BUILD before this file loads; the literal is
    the fallback if app.js is ever served without it. */
-const BUILD = window.__MUSE_BUILD || "12-11";
+const BUILD = window.__MUSE_BUILD || "12-12";
 
 /* ---------- Theme (build 12-11) ----------
    Mirror the Muse phone app: light in the day, dark at night.
