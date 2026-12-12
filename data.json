@@ -9,16 +9,6 @@
   "thread": [
     {
       "from": "jeremy",
-      "text": "It also isn't in sync with what you're doing — my phone shows you working, improving navigation, working on a computer, but the glasses show none of that.",
-      "time": "8:55 PM"
-    },
-    {
-      "from": "muse",
-      "text": "Build 12-18 fixes both, and it's live. The dead taps: only the first piece of each long message was tappable — the end of the message, the part you actually see and tap, was inert. Now the whole bubble is the target. And the chat now carries a live activity line at the end of the thread — my real activity with a pulsing gold dot while I work, and nothing when I'm idle — mirroring your phone. Leave the app open about 30 seconds and it updates itself to 12-18.",
-      "time": "9:05 PM"
-    },
-    {
-      "from": "jeremy",
       "text": "Messages still aren't syncing — the latest ones aren't in the glasses app, and the glasses say you're improving lens navigation, but that's not what the app shows you're doing.",
       "time": "9:07 PM"
     },
@@ -36,8 +26,18 @@
       "from": "muse",
       "text": "Fair — and the difference matters. In the earlier builds a build was genuinely running while you looked, and the status named that work, so it matched. Tonight 'Fixing the lens sync' stayed up after the sync was already fixed — a stale label, and stale is a lie. The phone's activity line is generated live by the app from my session; there's no feed I can tap to copy it word-for-word. What I can do — and didn't — is set the status when work starts and clear it the second it ends. It's cleared now: no build is running, so the lens shows no activity, which is the truth. That discipline is the fix, and it's on me every time.",
       "time": "9:14 PM"
+    },
+    {
+      "from": "jeremy",
+      "text": "Earlier builds synced live — whatever the avatar was doing in my app showed up in the glasses. I don't know if you used the Mac or what, but you made it work earlier.",
+      "time": "9:19 PM"
+    },
+    {
+      "from": "muse",
+      "text": "You were right, and I found it. The earlier fork ran through a bridge on your Mac that's paired with me — it holds a live subscription to my activity stream, so your avatar animated and the status line updated the moment I started or stopped anything. Proof: the bridge captured tonight's investigation of itself in real time — 'Investigating fork app,' '1 helper working.' It's all still running: bridge, tunnel, pairing. The fork's last build is still served at the old address. Restoring it is mostly a glasses-side act — open the fork app and tell me what you see. The static app can never do this; a web page can't pair with me. The bridge is the price of live.",
+      "time": "9:24 PM"
     }
   ],
   "weather": "Friday night: cold and clear. Saturday: high near 36°F, feels-like around 17°F mid-morning, gusty NW wind; snow possible Saturday night.",
-  "updated": "Updated by Muse — Friday, December 11, 9:13 PM"
+  "updated": "Updated by Muse — Friday, December 11, 9:24 PM"
 }
