@@ -10,7 +10,20 @@
   <title>Muse</title>
   <link rel="icon" href="data:,">
   <script>
-  /* Build 12-14 bootstrap — runs before anything else paints.
+  /* Build 12-15 bootstrap — runs before anything else paints.
+     (12-15, from Jeremy's first session inside the app at the
+     new URL: the header's Latest (download-arrow) and Refresh
+     round buttons are GONE — his phone app has no such chrome,
+     and freshness is automatic now: app.js polls data.json /
+     feed.json / version.json every 30 s with no-store fetches,
+     so nothing needs a button. The status line under "Muse"
+     is truthful or ABSENT — it renders only when data.json
+     carries a real statusText; the "Here with you" placeholder
+     is deleted. The floating pill nav stays visible and
+     tappable everywhere, including over the Reader, and the
+     Reader gains an explicit "‹ Back" button. Feed re-renders
+     from the poll in delivered order — the lens Feed is the
+     phone Feed, same stories, same order, never stale.)
      (12-14 removes the standalone decision card: in Jeremy's
      real Muse app there is no "decision waiting" element —
      Muse asks a question as an ordinary message in the thread
@@ -44,7 +57,7 @@
         bootstrap can never run it — that copy needs one manual
         reopen/re-add on the glasses. */
   (function () {
-    var BUILD = "12-14";
+    var BUILD = "12-15";
     window.__MUSE_BUILD = BUILD;
     function themeNow() {
       try {
@@ -86,39 +99,36 @@
     } catch (e) {}
   })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=14">
+  <link rel="stylesheet" href="styles.css?v=15">
 </head>
 <body>
   <main class="screen" aria-label="Muse chat">
 
-    <!-- Presence header (build 12-13) — SHARED by both tabs,
-         modeled on Jeremy's real Muse app: Muse's avatar
-         centered in a circle, a pill under it with the name
-         "Muse" and a live status line (data.json statusText —
-         what Muse is actually doing; a neutral "Here with you"
-         when no activity is known, never a faked one). The
-         Latest / Refresh round buttons flank it like the app's
-         corner buttons. The avatar is Muse's REAL avatar image
-         (avatar.webp, from the active Muse avatar) — not a
-         placeholder. The clock, weather line, and NEXT UP card
-         are GONE (12-13): the chat view is header, thread,
-         composer, nav — like his app. -->
+    <!-- Presence header (build 12-13, trimmed 12-15) — SHARED
+         by both tabs, modeled on Jeremy's real Muse app:
+         Muse's avatar centered in a circle, a pill under it
+         with the name "Muse" and a live status line. Build
+         12-15: the Latest / Refresh round buttons that flanked
+         it are REMOVED (Jeremy, in the app: "what are those
+         download and refresh buttons up top for" — his phone
+         app has no such chrome, and freshness is automatic via
+         the 30 s poll, so no button is needed). The status
+         line is TRUTHFUL OR ABSENT: it renders only when
+         data.json carries a real statusText (what Muse is
+         actually doing, like "Researching Muse" in his app);
+         with none, the pill carries the name alone — there is
+         no placeholder phrase. The avatar is Muse's REAL
+         avatar image (avatar.webp) — not a placeholder. -->
     <header class="app-header">
-      <button class="header-icon-btn" id="latestBtn" type="button" aria-label="Jump to latest">
-        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M12 4v13m0 0l-6-6m6 6l6-6M5 21h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
       <div class="presence">
         <div class="presence-avatar">
           <img src="avatar.webp" alt="" width="88" height="88">
         </div>
         <div class="presence-pill">
           <span class="header-name">Muse</span>
-          <span class="header-status"><span class="status-dot" id="statusDot"></span><span id="statusText">Here with you</span></span>
+          <span class="header-status" id="statusLine" hidden><span class="status-dot" id="statusDot"></span><span id="statusText"></span></span>
         </div>
       </div>
-      <button class="header-icon-btn" id="refreshBtn" type="button" aria-label="Refresh">
-        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 3v4h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
     </header>
 
     <!-- ============ CHAT VIEW ============ -->
@@ -140,7 +150,8 @@
            pill can't take typed text on the glasses (no keyboard
            or mic in a web app) — the look is the reference's, and
            one tap on it still opens quick replies aimed at the
-           newest message. Latest / Refresh live in the header. -->
+           newest message. (Jump-to-latest lives in each
+           message's options sheet; refresh is automatic.) -->
       <footer class="composer-bar">
         <button class="composer-pill" id="composerPill" type="button" aria-label="Reply to Muse with a quick reply">
           <span class="composer-plus" aria-hidden="true">+</span>
@@ -168,18 +179,24 @@
       </section>
     </section>
 
-    <!-- Bottom nav (build 12-12) — Jeremy's real app nav is a
-         FLOATING dark pill with white outline icons and no text
-         labels; the active tab sits in a near-black pill
-         highlight. The real app has five icons; the lens keeps
-         its two (Chat / Feed) in the same style. Real buttons in
-         normal focus order; aria-labels carry the names. -->
+    <!-- Bottom nav (build 12-12; clarified 12-15) — Jeremy's
+         real app nav is a FLOATING dark pill with white outline
+         icons and no text labels; the active tab sits in a
+         near-black pill highlight. The real app has five icons;
+         the lens keeps its two (Chat / Feed) in the same style.
+         Build 12-15 (Jeremy: leaving the Feed for chat "is not
+         really clear"): the pill is BIGGER, the inactive icon
+         is dimmer so the active tab reads at a glance, and the
+         bar rides ABOVE the overlays (z-index) so it stays
+         visible and tappable even with the Reader or a sheet
+         open — tapping a tab always gets him out. Real buttons
+         in normal focus order; aria-labels carry the names. -->
     <nav class="tab-bar" aria-label="Views">
       <button class="tab-btn active" id="tabChat" type="button" aria-selected="true" aria-label="Chat">
-        <svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H9l-5 4V6a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H9l-5 4V6a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
       </button>
       <button class="tab-btn" id="tabFeed" type="button" aria-selected="false" aria-label="Feed">
-        <svg viewBox="0 0 24 24" width="27" height="27" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 9h8M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 9h8M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       </button>
     </nav>
 
@@ -193,9 +210,15 @@
       </div>
     </div>
 
-    <!-- Reader — Style A (Pages): one chunk per page, Prev/Next. -->
+    <!-- Reader — Style A (Pages): one chunk per page, Prev/Next.
+         Build 12-15: an explicit "‹ Back" button leads the panel
+         (its label names where it goes — "‹ Back to Feed" for a
+         story, "‹ Back to chat" for a message) so the way out
+         is never a mystery; the bottom Done button stays too,
+         and the pill nav below remains reachable throughout. -->
     <div class="overlay" id="readerOverlay" hidden>
       <div class="reader-panel" role="dialog" aria-label="Reader">
+        <button class="reader-back" id="readerBack" type="button">‹ Back</button>
         <div class="reader-title" id="readerTitle">Muse</div>
         <div class="reader-text" id="readerText"></div>
         <div class="reader-page" id="readerPage"></div>
@@ -209,6 +232,6 @@
     </div>
 
   </main>
-  <script src="app.js?v=14"></script>
+  <script src="app.js?v=15"></script>
 </body>
 </html>
