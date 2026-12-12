@@ -1,4 +1,17 @@
-/* Muse — Meta Ray-Ban Display Web App styles (build 12-14).
+/* Muse — Meta Ray-Ban Display Web App styles (build 12-15).
+   Build 12-15 (Dec 11, 2026): EASY, PRETTY, FAMILIAR — from
+   Jeremy's first session inside the app. The header's Latest /
+   Refresh round buttons are DELETED (his app has no such
+   chrome; the .header-icon-btn rules go with them) and the
+   header is presence only: avatar + name + a status line that
+   renders only when data carries a real one. The floating
+   pill nav gets watch-form-factor sizing — wider pill, 60 px
+   targets, 30 px icons — and a DIMMER inactive icon so the
+   active tab reads at a glance; it also rides above the
+   overlays (position + z-index) with the overlay panels
+   stopping short of it, so the way out of the Feed / Reader
+   is always on screen. The Reader gains a full-width
+   "‹ Back" button at its top. No color or bubble changes.
    Build 12-14 (Dec 11, 2026): DECISIONS JOIN THE CONVERSATION.
    The standalone .decision-card block above the thread is
    DELETED — Jeremy's real Muse app has no "decision waiting"
@@ -87,6 +100,7 @@
   --nav-bg: #252525;
   --nav-active-bg: #050505;
   --nav-icon: #e8e8e8;
+  --nav-icon-inactive: #8a8a8a; /* dimmer, so the active tab reads at a glance (12-15) */
   --accent: #d9a441;
   --ok: #7ee2a0;
   --link: #3d9bff; /* his Feed's blue link phrases, by eye from the screenshot */
@@ -114,6 +128,7 @@ html[data-theme="light"] {
   --nav-bg: #f0f0f0;
   --nav-active-bg: #ffffff;
   --nav-icon: #3a3a3a;
+  --nav-icon-inactive: #9a9a9a;
   --accent: #96690f;
   --ok: #177245;
   --link: #0b6bcb;
@@ -162,19 +177,20 @@ body {
   display: none;
 }
 
-/* ---------- Presence header (build 12-13) ----------
+/* ---------- Presence header (build 12-13, trimmed 12-15) ----------
    Shared by BOTH tabs, modeled on Jeremy's real Muse app
    (his Feed page shows it in full): Muse's avatar centered
    in a circle, overlapping a pill that carries the name
-   "Muse" and a live status line under it. The Latest /
-   Refresh round buttons flank the block like the app's
-   hamburger / sliders corner buttons. The avatar is the REAL
-   Muse avatar image — the "usual cute Muse" Jeremy asked
-   for — not the old drawn SVG face. No clock (12-13). */
+   "Muse" and a live status line under it. Build 12-15: the
+   Latest / Refresh round buttons that flanked the block are
+   REMOVED — his app carries no such chrome on this block and
+   freshness is automatic — so the presence centers alone.
+   The avatar is the REAL Muse avatar image — the "usual
+   cute Muse" Jeremy asked for — not the old drawn SVG face. */
 .app-header {
   display: flex;
   align-items: flex-start;
-  justify-content: space-between;
+  justify-content: center;
   padding: 2px 6px 0 6px;
 }
 
@@ -242,6 +258,12 @@ body {
   overflow: hidden;
   text-overflow: ellipsis;
   max-width: 340px;
+}
+
+/* Truthful or absent (12-15): with no real statusText in the
+   data, the line is hidden outright — the pill is name-only. */
+.header-status[hidden] {
+  display: none;
 }
 
 .status-dot {
@@ -314,13 +336,15 @@ body {
 }
 
 /* Shared big-button look: decision options, sheet buttons,
-   reader nav and header action buttons all use it so focus and
-   size behave identically everywhere on the small display. */
+   reader nav and the reader back button all use it so focus
+   and size behave identically everywhere on the small
+   display. (The header action buttons that used to share it
+   were removed in 12-15.) */
 .decision-btn,
 .sheet-btn,
 .reader-btn,
 .reader-reply-btn,
-.header-icon-btn {
+.reader-back {
   border: 1px solid var(--border-2);
   border-radius: 14px;
   background: var(--btn-bg);
@@ -334,7 +358,7 @@ body {
 .sheet-btn:focus,
 .reader-btn:focus,
 .reader-reply-btn:focus,
-.header-icon-btn:focus {
+.reader-back:focus {
   outline: none;
   border-color: var(--focus);
   background: var(--btn-bg-focus);
@@ -344,7 +368,7 @@ body {
 .sheet-btn:active,
 .reader-btn:active,
 .reader-reply-btn:active,
-.header-icon-btn:active {
+.reader-back:active {
   background: var(--btn-bg-focus);
 }
 
@@ -352,7 +376,7 @@ body {
 .sheet-btn:disabled,
 .reader-btn:disabled,
 .reader-reply-btn:disabled,
-.header-icon-btn:disabled {
+.reader-back:disabled {
   opacity: 0.5;
   cursor: default;
 }
@@ -517,8 +541,7 @@ body {
    pill: '+' glyph at left, gray "Message" placeholder, mic
    glyph at right. It can't take typed text on the glasses (no
    keyboard/mic in a web app) — one tap on it opens quick
-   replies aimed at the newest message, as before. The Latest /
-   Refresh actions live in the presence header (build 12-13). */
+   replies aimed at the newest message, as before. */
 .composer-bar {
   display: flex;
   align-items: center;
@@ -571,26 +594,6 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-/* Header action buttons (Latest / Refresh) — round ghost
-   buttons flanking the presence block, like the app's corner
-   buttons. */
-.header-icon-btn {
-  flex: none;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: var(--surface);
-  border-color: var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-}
-
-.header-icon-btn:focus {
-  transform: scale(0.97);
 }
 
 /* ---------- Feed view (build 12-13) ----------
@@ -773,27 +776,38 @@ body {
    in the normal focus flow (a position:fixed floater trapped
    focus in an earlier build) — the float is visual: side
    margins, full rounding, a soft shadow. The lens keeps its
-   two tabs (Chat / Feed); aria-labels carry the names. */
+   two tabs (Chat / Feed); aria-labels carry the names.
+   Build 12-15 — clarity pass (Jeremy couldn't tell how to get
+   out of the Feed): the pill is WIDER with 60 px targets and
+   30 px icons (watch-form-factor sizing: generous,
+   pinch-friendly), the INACTIVE icon is dimmer so the active
+   tab's full-bright icon inside its near-black pill reads at
+   a glance, and the bar carries position + z-index so it
+   paints ABOVE the sheet/reader overlays — combined with the
+   overlays' extra bottom padding, the nav stays visible and
+   tappable from everywhere, Reader included. */
 .tab-bar {
   display: flex;
   gap: 6px;
   background: var(--nav-bg);
   border-radius: 999px;
   padding: 6px;
-  margin: 2px 108px 4px 108px;
+  margin: 2px 84px 4px 84px;
   box-shadow: 0 4px 18px var(--shadow);
+  position: relative;
+  z-index: 30;
 }
 
 .tab-btn {
   flex: 1;
-  height: 52px;
+  height: 60px;
   display: flex;
   align-items: center;
   justify-content: center;
   background: transparent;
   border: 2px solid transparent;
   border-radius: 999px;
-  color: var(--nav-icon);
+  color: var(--nav-icon-inactive);
   cursor: pointer;
 }
 
@@ -814,7 +828,10 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  /* Bottom padding (12-15) stops the panel short of the
+     floating pill nav, which paints above the overlay — the
+     nav is never covered, so the way out is always visible. */
+  padding: 16px 16px 96px 16px;
   background: var(--overlay-bg);
   z-index: 20;
 }
@@ -873,6 +890,20 @@ body {
   height: 100%;
   display: flex;
   flex-direction: column;
+}
+
+/* The Reader's explicit way out (12-15) — a full-width back
+   button leading the panel, labeled with where it goes
+   ("‹ Back to Feed" / "‹ Back to chat", set by app.js). Big
+   and unambiguous; the bottom Done button remains as well. */
+.reader-back {
+  width: 100%;
+  min-height: 52px;
+  padding: 9px 14px;
+  font-size: 17px;
+  text-align: left;
+  margin-bottom: 10px;
+  flex: none;
 }
 
 .reader-title {
