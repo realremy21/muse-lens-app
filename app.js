@@ -1,6 +1,33 @@
 "use strict";
 
-/* Build 12-10 (Dec 11, 2026): carbon-copy pass — the layout now
+/* Build 12-11 (Dec 11, 2026): theme adaptation + self-update +
+   feed images.
+   - THEME: like the Muse phone app, the lens now runs light
+     in the day and dark at night. desiredTheme() follows the
+     device's prefers-color-scheme when the browser reports one;
+     when it reports neither, it falls back to America/Denver
+     time of day (light 7:00 AM–7:00 PM). applyTheme() sets
+     data-theme on <html>; styles.css holds both palettes as CSS
+     variables — the dark palette is the approved pre-12-07 look
+     verbatim, light is its phone-app light-mode counterpart.
+     Same layout, same components — only colors adapt. The check
+     re-runs on every data refresh, on scheme-change events, and
+     once a minute, so it flips without a manual reload. The
+     index.html bootstrap sets the initial theme before paint.
+   - SELF-UPDATE: checkForUpdate() fetches version.json
+     (no-store) on every refresh; if the live build differs from
+     the running build, the page reloads once with a cache-
+     busting ?v= (sessionStorage-guarded against loops), so a
+     stale cached copy heals itself instead of silently running
+     an old build (Jeremy's glasses showed 12-06M while 12-10
+     was live). The bootstrap in index.html runs the same check
+     at load. Honest limit: a copy whose cached index.html
+     predates the bootstrap never runs any of this — it needs
+     one manual reopen/re-add on the glasses.
+   - FEED IMAGES: a story card leads with its image when the
+     unit carries a stable https "image" URL in feed.json.
+     Units without one render exactly as before.
+   Build 12-10 (Dec 11, 2026): carbon-copy pass — the layout now
    mirrors the Muse phone app's chat screen (header / thread /
    composer row), same approved palette. What this build adds:
    - Composer row: a "Message Muse…" pill (tap = quick replies
@@ -63,6 +90,107 @@ const MUSE_DATA = {
   thread: []
 };
 
+/* The running build tag. The index.html bootstrap sets
+   window.__MUSE_BUILD before this file loads; the literal is
+   the fallback if app.js is ever served without it. */
+const BUILD = window.__MUSE_BUILD || "12-11";
+
+/* ---------- Theme (build 12-11) ----------
+   Mirror the Muse phone app: light in the day, dark at night.
+   The device's own scheme wins when the browser reports one;
+   otherwise America/Denver time of day decides (light
+   7:00 AM–7:00 PM). applyTheme() only writes data-theme when it
+   actually changes, and it re-runs on refresh, on scheme-change
+   events, and once a minute — the flip needs no reload. */
+function desiredTheme() {
+  try {
+    if (window.matchMedia) {
+      if (window.matchMedia("(prefers-color-scheme: light)").matches) {
+        return "light";
+      }
+      if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        return "dark";
+      }
+    }
+  } catch (e) {
+    /* fall through to the time-of-day fallback */
+  }
+  try {
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Denver",
+      hour: "numeric",
+      hour12: false
+    }).formatToParts(new Date());
+    for (const part of parts) {
+      if (part.type === "hour") {
+        const hour = parseInt(part.value, 10) % 24;
+        return hour >= 7 && hour < 19 ? "light" : "dark";
+      }
+    }
+  } catch (e) {
+    /* fall through to dark */
+  }
+  return "dark";
+}
+
+function applyTheme() {
+  const theme = desiredTheme();
+  if (document.documentElement.getAttribute("data-theme") !== theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+  }
+}
+
+try {
+  ["light", "dark"].forEach(function (scheme) {
+    const mq = window.matchMedia("(prefers-color-scheme: " + scheme + ")");
+    if (mq.addEventListener) {
+      mq.addEventListener("change", applyTheme);
+    } else if (mq.addListener) {
+      mq.addListener(applyTheme);
+    }
+  });
+} catch (e) {
+  /* no scheme events — the minute timer below still applies */
+}
+setInterval(applyTheme, 60000);
+
+/* ---------- Self-update (build 12-11) ----------
+   Ask version.json (never cached) whether a newer build is
+   live; if so, reload once toward it with a cache-busting ?v=.
+   The sessionStorage guard + the ?v= check keep it to a single
+   reload per target build — never a loop. The index.html
+   bootstrap runs the same check at load; this copy catches a
+   build published while the app sits open. */
+async function checkForUpdate() {
+  try {
+    const response = await fetch("version.json?ts=" + Date.now(), { cache: "no-store" });
+    if (!response.ok) {
+      return;
+    }
+    const live = await response.json();
+    if (!live || !live.build || live.build === BUILD) {
+      return;
+    }
+    const key = "museLensReloadedFor";
+    try {
+      if (sessionStorage.getItem(key) === live.build) {
+        return;
+      }
+      sessionStorage.setItem(key, live.build);
+    } catch (e) {
+      /* storage unavailable — the ?v= check below still guards */
+    }
+    const url = new URL(location.href);
+    if (url.searchParams.get("v") === live.build) {
+      return;
+    }
+    url.searchParams.set("v", live.build);
+    location.replace(url.toString());
+  } catch (e) {
+    /* offline or unparseable — stay on the running build */
+  }
+}
+
 /* The data currently on screen. Starts as the fallback chain;
    refreshData() replaces it with the fetched data.json copy. */
 let currentData = null;
@@ -121,6 +249,8 @@ async function fetchLiveData() {
    fallback if the fetch fails. Runs on load and on Refresh.
    Also gives the pending-send queue another delivery attempt. */
 async function refreshData() {
+  applyTheme();
+  checkForUpdate();
   const live = await fetchLiveData();
   currentData = live || loadData();
   renderDashboard();
@@ -252,7 +382,7 @@ let sendFailedNote = false;
 function renderDashboard() {
   const versionEl = document.getElementById("versionTag");
   if (versionEl) {
-    versionEl.textContent = "12-10";
+    versionEl.textContent = BUILD;
   }
   const data = currentData || loadData();
   document.getElementById("nextTitle").textContent = data.nextJob.title;
@@ -645,6 +775,17 @@ function renderFeed() {
     const card = document.createElement("button");
     card.type = "button";
     card.className = "feed-card";
+    /* Story image (build 12-11): only a stable https URL from
+       feed.json renders — never a local path or a signed/expiring
+       link. No image field, no <img>: the card is unchanged. */
+    if (typeof unit.image === "string" && unit.image.indexOf("https://") === 0) {
+      const img = document.createElement("img");
+      img.className = "feed-img";
+      img.src = unit.image;
+      img.alt = "";
+      img.loading = "lazy";
+      card.appendChild(img);
+    }
     const kickerText = [unit.day, unit.kicker]
       .filter(function (s) { return typeof s === "string" && s; })
       .join(" · ");
@@ -1107,6 +1248,7 @@ document.addEventListener("keydown", function (event) {
 });
 
 /* ---------- Go ---------- */
+applyTheme();
 renderDashboard();
 refreshData().then(function () {
   /* Start focus on the first decision button when one is showing
