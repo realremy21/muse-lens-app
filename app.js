@@ -1,6 +1,38 @@
 "use strict";
 
-/* Build 12-14 (Dec 11, 2026): DECISIONS JOIN THE CONVERSATION.
+/* Build 12-15 (Dec 11, 2026): JEREMY'S FIRST SESSION INSIDE
+   THE APP — his words: "make it easy to use, make it pretty,
+   and make it what I'm used to." Four fixes + one directive:
+   - HEADER CHROME REMOVED: the Latest (download-arrow) and
+     Refresh round buttons are gone from the markup. His phone
+     app has no such buttons; freshness is the app's job, not
+     his (see polling below).
+   - STATUS IS TRUTHFUL OR ABSENT: renderStatus shows the line
+     under "Muse" ONLY when data.json carries a non-empty
+     statusText (his app shows Muse's real activity there —
+     "Researching Muse"). No statusText, no line at all. The
+     "Here with you" placeholder is deleted everywhere.
+   - NAVIGATION IS OBVIOUS: the floating pill nav is bigger,
+     its inactive icon dimmer (active state reads at a glance),
+     and it rides ABOVE the overlays so it stays visible and
+     tappable with the Reader or a sheet open — tapping a tab
+     closes the overlay and switches. The Reader gains an
+     explicit "‹ Back to Feed" / "‹ Back to chat" button.
+   - ALWAYS CURRENT: a 30 s poll (POLL_MS) re-fetches data.json
+     and feed.json with no-store + cache-busting, and
+     refreshData's version check rides the same cadence, so a
+     new build self-updates while the app sits open. No UI.
+   - FEED PARITY (hard requirement): the Feed view re-renders
+     from every polled feed.json — same stories, same order,
+     same content as his phone Feed (same units pipeline) —
+     never a stale cached list, no manual refresh. Image
+     fields render exactly as before when present.
+   Watch-form-factor pass (sizing/glanceability only — his
+   phone screenshots still govern look/feel): generous
+   pinch-friendly targets (nav buttons 60 px, reader back
+   52 px), avatar-first presence, minimal chrome, two-tap
+   confirm ritual untouched.
+   Build 12-14 (Dec 11, 2026): DECISIONS JOIN THE CONVERSATION.
    Jeremy on 12-13: "Why'd you leave the decision waiting thing
    there? … That's not something I'm used to seeing. I just open
    it up and we have our main conversation flow." He was right:
@@ -142,13 +174,14 @@
 /* ============================================================
    Muse Today — data
    ------------------------------------------------------------
-   On load (and on Refresh) the app fetches `data.json` from the
-   same directory it is served from, with a cache-busting query
-   param, and renders from that. Muse updates the glasses by
-   editing data.json in the repo — no code redeploy needed.
-   If the fetch fails (offline, 404, bad JSON), the app falls
-   back to the built-in placeholder MUSE_DATA below (via the
-   localStorage stash, if one exists).
+   On load (and then on the 30 s poll — build 12-15) the app
+   fetches `data.json` from the same directory it is served
+   from, with a cache-busting query param, and renders from
+   that. Muse updates the glasses by editing data.json in the
+   repo — no code redeploy needed. If the fetch fails
+   (offline, 404, bad JSON), the app falls back to the built-in
+   placeholder MUSE_DATA below (via the localStorage stash, if
+   one exists).
    ============================================================ */
 const MUSE_DATA = {
   nextJob: {
@@ -163,7 +196,7 @@ const MUSE_DATA = {
 /* The running build tag. The index.html bootstrap sets
    window.__MUSE_BUILD before this file loads; the literal is
    the fallback if app.js is ever served without it. */
-const BUILD = window.__MUSE_BUILD || "12-14";
+const BUILD = window.__MUSE_BUILD || "12-15";
 
 /* ---------- Theme (build 12-11) ----------
    Mirror the Muse phone app: light in the day, dark at night.
@@ -316,8 +349,10 @@ async function fetchLiveData() {
 }
 
 /* Refresh the on-screen data: live data.json first, placeholder
-   fallback if the fetch fails. Runs on load and on Refresh.
-   Also gives the pending-send queue another delivery attempt. */
+   fallback if the fetch fails. Runs on load and on the 30 s
+   poll (build 12-15 — the Refresh button is gone; freshness is
+   automatic). Also gives the pending-send queue another
+   delivery attempt. */
 async function refreshData() {
   applyTheme();
   checkForUpdate();
@@ -326,6 +361,26 @@ async function refreshData() {
   renderDashboard();
   flushPending();
 }
+
+/* ---------- Always current (build 12-15) ----------
+   Jeremy's rule: the lens is always in sync with what his
+   phone app shows — never a stale screen he has to refresh by
+   hand. Every POLL_MS the app re-fetches data.json and
+   feed.json with no-store + a cache-busting query (see
+   fetchLiveData / fetchFeed), and refreshData's version.json
+   check rides the same tick, so a newly published build
+   self-updates while the app sits open. There is NO visible
+   UI for any of this. While the app is hidden the tick is
+   skipped — the visibilitychange handler below already
+   refreshes the moment it comes back to the front. */
+const POLL_MS = 30000;
+setInterval(function () {
+  if (document.hidden) {
+    return;
+  }
+  refreshData();
+  refreshFeed();
+}, POLL_MS);
 
 /* ---------- Submission delivery (optimistic + retry queue) ---------- */
 
@@ -468,19 +523,28 @@ function renderDashboard() {
   renderThread(data.thread, data);
 }
 
-/* Header status — mirrors what Muse is actually doing, from
-   data.json: statusText names it ("Working on your closeouts",
-   "All caught up"); busy=true turns the dot gold while Muse is
-   working, green when present/idle. Absent fields keep the
-   original "Here with you". */
+/* Header status — TRUTHFUL OR ABSENT (build 12-15). Jeremy's
+   real app shows Muse's actual live activity under the name
+   ("Researching Muse"); a placeholder like the old "Here
+   with you" is not anything his app would say, so it is gone.
+   The line renders ONLY when data.json carries a non-empty
+   statusText; otherwise the whole line (dot included) is
+   hidden and the pill carries the name alone. busy=true turns
+   the dot gold while Muse is working, green when the status
+   is a resting one. */
 function renderStatus(data) {
+  const line = document.getElementById("statusLine");
   const textEl = document.getElementById("statusText");
-  if (textEl && typeof data.statusText === "string" && data.statusText) {
-    textEl.textContent = data.statusText;
+  const has = typeof data.statusText === "string" && data.statusText.trim() !== "";
+  if (line) {
+    line.hidden = !has;
+  }
+  if (textEl) {
+    textEl.textContent = has ? data.statusText : "";
   }
   const dot = document.getElementById("statusDot");
   if (dot) {
-    dot.classList.toggle("busy", data.busy === true);
+    dot.classList.toggle("busy", has && data.busy === true);
   }
 }
 
@@ -872,6 +936,37 @@ async function loadFeed() {
   }
 }
 
+/* Feed parity (build 12-15, hard requirement): the lens Feed
+   IS his phone Feed — same stories, same order, same content,
+   from the same units pipeline. Every poll re-fetches
+   feed.json (no-store, cache-busted — never a cached copy);
+   when the units differ from what's on screen, the list
+   re-renders IN THE DELIVERED ORDER with no manual refresh.
+   His reading position survives when he is scrolled into the
+   list; when he sits at the top, the newest list simply
+   replaces the old. Image fields ride along untouched and
+   render by the standing https rule in renderFeed. A failed
+   fetch keeps the current list — a network blip must never
+   blank his Feed. */
+async function refreshFeed() {
+  const units = await fetchFeed();
+  if (units === null) {
+    return;
+  }
+  const changed = JSON.stringify(units) !== JSON.stringify(feedUnits || []);
+  feedUnits = units;
+  feedLoaded = true;
+  if (changed && currentView === "feed" && !readerIsOpen() && !sheetIsOpen()) {
+    const list = document.getElementById("feedList");
+    const prevTop = list ? list.scrollTop : 0;
+    renderFeed();
+    if (list) {
+      const max = list.scrollHeight - list.clientHeight;
+      list.scrollTop = Math.min(prevTop, Math.max(max, 0));
+    }
+  }
+}
+
 /* Render one Feed body into an element, his app's way: plain
    text, with the phrases the unit carries as markdown links
    shown in the app's blue. They are styled SPANS, never real
@@ -1109,7 +1204,7 @@ function showView(name, moveFocus) {
       ? document.querySelector(".feed-card") || tabFeed
       : document.querySelector(".decision-btn") ||
         document.querySelector(".msg-row[tabindex]") ||
-        document.getElementById("refreshBtn");
+        document.getElementById("composerPill");
     if (target) {
       target.focus();
     }
@@ -1299,6 +1394,13 @@ function openReader(title, text, invoker, replyContext) {
   reader.idx = 0;
   reader.invoker = invoker || document.activeElement;
   reader.replyContext = replyContext || null;
+  /* The way out, named (build 12-15): a Feed story's reader
+     says "‹ Back to Feed", a message's says "‹ Back to chat" —
+     Jeremy never has to guess how to leave. */
+  const backBtn = document.getElementById("readerBack");
+  if (backBtn) {
+    backBtn.textContent = reader.replyContext ? "‹ Back to Feed" : "‹ Back to chat";
+  }
   const replyBtn = document.getElementById("readerReply");
   if (replyBtn) {
     replyBtn.hidden = !reader.replyContext;
@@ -1373,17 +1475,33 @@ document.addEventListener("visibilitychange", function () {
    The Back gesture (thumb + middle finger, or Escape) closes an
    open sheet or reader first; with nothing open it maps to
    history.back(), as before. */
-document.getElementById("refreshBtn").addEventListener("click", function () {
-  refreshData();
-});
-document.getElementById("latestBtn").addEventListener("click", function () {
-  jumpToLatest();
-});
+/* Build 12-15: there are NO header buttons anymore — the
+   Latest / Refresh listeners are gone with their buttons.
+   Freshness is the 30 s poll's job; jump-to-latest lives in
+   every message's options sheet. The tab buttons double as
+   the universal way out: the pill nav rides above the
+   overlays, and a tab tap closes any open reader/sheet first,
+   then switches — Jeremy is never stuck inside a view. */
 document.getElementById("tabChat").addEventListener("click", function () {
+  if (readerIsOpen()) {
+    closeReader();
+  }
+  if (sheetIsOpen()) {
+    closeSheet();
+  }
   showView("chat", true);
 });
 document.getElementById("tabFeed").addEventListener("click", function () {
+  if (readerIsOpen()) {
+    closeReader();
+  }
+  if (sheetIsOpen()) {
+    closeSheet();
+  }
   showView("feed", true);
+});
+document.getElementById("readerBack").addEventListener("click", function () {
+  closeReader();
 });
 document.getElementById("readerPrev").addEventListener("click", function () {
   if (reader.idx > 0) {
@@ -1455,11 +1573,11 @@ renderDashboard();
 refreshData().then(function () {
   /* Start focus on the first decision button when one is showing
      (a pinch there only arms it — a second pinch on it sends);
-     otherwise on Refresh. */
+     otherwise on the composer pill. */
   const firstBtn = document.querySelector(".decision-btn");
   if (firstBtn) {
     firstBtn.focus();
   } else {
-    document.getElementById("refreshBtn").focus();
+    document.getElementById("composerPill").focus();
   }
 });
